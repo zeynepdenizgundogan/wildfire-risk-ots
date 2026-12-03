@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.log
+gurobi.log
+.ipynb_checkpoints/
+.DS_Store
+~$*
