@@ -228,11 +228,167 @@ yapabilir. Çözücünün ayırt edebildiği en küçük risk farkı:
 \frac{\texttt{MIPGap}\cdot|C^{\star}_1| + \texttt{MIPGapAbs}}{\varepsilon}.
 \]
 
+\subsection*{Aşamalar arasında sabit tutulan ve tutulmayan öğeler}
+
+Aşama 1'den Aşama 2'ye geçerken model yeniden kurulmaz; aynı Gurobi modeli
+üzerinde yalnızca amaç fonksiyonu değiştirilir ve $z,y$ için başlangıç değeri
+verilir. \textbf{Aşama 2'de hiçbir değişken sabitlenmez ve hiçbir kısıt
+eklenmez.} Değişken sabitleme yalnızca polish adımında yapılır.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}
+                >{\raggedright\arraybackslash}p{2.6cm}
+                >{\raggedright\arraybackslash}p{4.6cm}
+                >{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+Öğe & Aşama 1 & Aşama 2 & Polish\\
+\midrule
+Amaç fonksiyonu
+& $C^{\mathrm{op}}$
+& \textbf{değişir:} $C^{\mathrm{op}}+\varepsilon\mathcal{R}$
+& $C^{\mathrm{op}}$ (geri döner)\\
+$z_{\ell,t}$ (hat durumu)
+& serbest (ikili)
+& \textbf{serbest}; Aşama-1 değeri yalnızca \emph{başlangıç} (\texttt{Start})
+& \textbf{sabit} ($\mathrm{LB}=\mathrm{UB}$)\\
+$y_{\ell,t}$ (anahtarlama)
+& serbest (ikili)
+& \textbf{serbest}; Aşama-1 değeri yalnızca \emph{başlangıç}
+& \textbf{sabit}\\
+$p_{g,t}$, $\theta_{i,t}$, $f_{\ell,t}$, $q^\pm_{\ell,t}$, $s^{\mathrm{term}}_\ell$
+& serbest
+& serbest; açıkça başlangıç verilmez
+& serbest\\
+$LS_{i,t}$
+& serbest, $[0,D^{\mathrm{pu}}_{i,t}]$
+& serbest, $[0,D^{\mathrm{pu}}_{i,t}]$
+& $\mathcal{Z}_0$'da \textbf{0'a sabit}, diğerleri serbest\\
+Kısıt kümesi
+& Bölüm~\ref{sec:kisitlar}
+& \textbf{aynı}; yeni kısıt yok
+& aynı + yukarıdaki sabitlemeler\\
+Aşama-1 maliyeti $C^\star_1$
+& hesaplanır
+& \textbf{kısıt olarak eklenmez}; yalnızca $\Delta\mathcal{R}^{\mathrm{res}}$ ve sonraki doğrulamada kullanılır
+& doğrulamada: $C^{\mathrm{op}}_{\mathrm{final}}\le C^\star_1+\varepsilon_{\$}$ kontrolü\\
+$\varepsilon$
+& --
+& sabit; yalnızca $q_\ell$, $|\Tset|$, $\varepsilon_{\$}$'a bağlı (Aşama-1 sonucuna bağlı değil)
+& kullanılmaz\\
+Girdi parametreleri ($\tau_t$, $K$, $c^{\mathrm{sw}}$, $c^{\mathrm{LS}}$, $q_\ell$, $D_i$, $\alpha_t$, ramp, limitler)
+& --
+& \textbf{değişmez}
+& değişmez\\
+Çözücü parametreleri (\texttt{MIPGap}, \texttt{MIPGapAbs}, \texttt{FeasibilityTol}, \texttt{IntFeasTol}, \texttt{Seed}, \texttt{Threads})
+& ayarlanır
+& \textbf{değişmez}
+& değişmez\\
+\texttt{DualReductions}
+& gerekirse $0$ yapılır (\texttt{INF\_OR\_UNBD})
+& Aşama 1'deki değer korunur
+& korunur\\
+\texttt{OptimalityTol}, \texttt{BarConvTol}, \texttt{BarQCPConvTol}
+& varsayılan
+& varsayılan
+& \textbf{sıkılaştırılır}: $10^{-9}$, $10^{-10}$, $10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Notlar:
+\begin{itemize}[leftmargin=1.5em]
+    \item Aşama 2'de $z,y$ serbest olduğu için tie-break, Aşama-1 topolojisinden
+    farklı bir topoloji seçebilir. Bu durum \texttt{tie\_break\_changed\_topology}
+    ile raporlanır.
+    \item Aşama-1 maliyetinden sapma bir kısıtla değil, $\varepsilon$'un
+    seçimiyle sınırlanır: $\varepsilon\mathcal{R}\le\varepsilon_{\$}$ olduğundan
+    Aşama 2 en fazla yaklaşık $\varepsilon_{\$}=10$ \$ maliyet fedakârlığı yapar.
+    \item Aşama 2 \texttt{OPTIMAL} dönmezse amaç $C^{\mathrm{op}}$'ye geri alınır ve
+    model yeniden çözülür. Bu yedek çözümde de hiçbir değişken sabitlenmez;
+    $z,y$ başlangıç değerleri modelde kaldığı için arama yine Aşama-1
+    topolojisinden başlar.
+\end{itemize}
+
 \subsection*{Sabit topolojili parlatma (polish)}
-Nihai $z,y$ sabitlenir; sayısal olarak sıfır olan yük atma değişkenleri
-($|S_{\mathrm{base}}LS_{i,t}|\le 10^{-5}$ MW) $0$'a kilitlenir ve
-$\min C^{\mathrm{op}}$ sıkı toleranslarla sürekli QP olarak yeniden çözülür.
-Böylece raporlanan maliyet, seçilen topolojinin gerçek maliyetidir.
+
+\textbf{Neden gerekli?} Model \texttt{FeasibilityTol}$=10^{-9}$ ile çözülür.
+Bu tolerans, alt sınırı $0$ olan bir yük atma değişkeninin
+$LS_{i,t}\approx-10^{-9}$ p.u. gibi çok küçük negatif bir değer almasına izin
+verir. Yük atma cezası çok büyük olduğu için bu küçük ihlal amaçta
+ölçülebilir bir ``kazanç'' üretir:
+\[
+10^{-9}\ \text{p.u.}\times S_{\mathrm{base}}\,(100)\times c^{\mathrm{LS}}\,(10^{5})\times\Delta t
+= 0{,}01\ \$ \quad\text{(değişken başına)}.
+\]
+$24\ \text{bus}\times24\ \text{saat}=576$ değişkende bu, toplamda birkaç dolara
+çıkabilir. Bu büyüklük Aşama-2 toleransı $\varepsilon_{\$}=10$ \$ ve
+topolojiler arasındaki maliyet farklarıyla aynı mertebededir. Ayrıca Aşama-2
+amacında $\varepsilon\mathcal{R}$ terimi de vardır. Polish bu iki etkiyi
+temizler: raporlanan maliyet, seçilen topolojinin saf işletme maliyeti olur.
+
+\textbf{Sabitlenen değerler.} Aşama 2'nin (veya yedek Aşama-1 çözümünün)
+nihai değerleri $z^\star_{\ell,t}$, $y^\star_{\ell,t}$ ve
+$LS^{(2)}_{i,t}$ olsun. Sayısal olarak sıfır olan yük atma kümesi:
+\[
+\mathcal{Z}_0=\left\{(i,t)\in\B\times\Tset:\ \left|S_{\mathrm{base}}\,LS^{(2)}_{i,t}\right|\le10^{-5}\ \text{MW}\right\}.
+\]
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Değişken & Polish'te & Nasıl\\
+\midrule
+$z_{\ell,t}$ & sabit & $\mathrm{LB}=\mathrm{UB}=\operatorname{round}(z^\star_{\ell,t})$\\
+$y_{\ell,t}$ & sabit & $\mathrm{LB}=\mathrm{UB}=\operatorname{round}(y^\star_{\ell,t})$\\
+$LS_{i,t},\ (i,t)\in\mathcal{Z}_0$ & sabit ($0$) & $\mathrm{UB}=0$ (LB zaten $0$)\\
+$LS_{i,t},\ (i,t)\notin\mathcal{Z}_0$ & serbest & $0\le LS_{i,t}\le D^{\mathrm{pu}}_{i,t}$\\
+$p_{g,t},\ \theta_{i,t},\ f_{\ell,t},\ q^\pm_{\ell,t}$ & serbest & orijinal sınırlar\\
+$s^{\mathrm{term}}_\ell$ & serbest & $z$ sabit olduğu için $|z^\star_{\ell,t_{|\Tset|}}-z^{\mathrm{term}}|$ değerini alır\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Polish problemi.}
+\begin{align*}
+\min\quad & C^{\mathrm{gen}}(p) + C^{\mathrm{LS}}(LS)
++ \underbrace{c^{\mathrm{sw}}\textstyle\sum_{\ell,t}y^\star_{\ell,t}
+\;(+\,c^{\mathrm{sw}}\sum_\ell s^{\mathrm{term}}_\ell)}_{\text{sabit}}\\
+\text{s.t.}\quad & \text{Bölüm~\ref{sec:kisitlar}'deki tüm kısıtlar, } z=z^\star,\ y=y^\star,\\
+& LS_{i,t}=0,\quad \forall(i,t)\in\mathcal{Z}_0 .
+\end{align*}
+Amaçta $\varepsilon\mathcal{R}$ terimi \emph{yoktur}; $z$ sabit olduğundan
+$\mathcal{R}$ zaten sabittir. $z$ sabitlenince kısıtlar şöyle sadeleşir:
+\begin{itemize}[leftmargin=1.5em]
+    \item $z^\star_{\ell,t}=1$: $f_{\ell,t}=\widehat{f}_{\ell,t}$ (DC eşitliği) ve
+    $|f_{\ell,t}|\le\overline{F}_\ell/S_{\mathrm{base}}$;
+    \item $z^\star_{\ell,t}=0$: $f_{\ell,t}=0$, uç açıları birbirinden bağımsız
+    (Big-$M$ bağlayıcı değil);
+    \item XOR, $K$, risk bütçesi, simetri ve statik topoloji kısıtları yalnızca
+    sabitlerden oluşur ve $z^\star,y^\star$ uygun bir çözümden geldiği için
+    otomatik sağlanır;
+    \item connectivity akışları yalnızca $z^\star_{\ell,t}=1$ hatlarda taşınır;
+    maliyeti etkilemez.
+\end{itemize}
+Böylece polish problemi, saatleri yalnızca ramp kısıtlarıyla birbirine
+bağlanan, sabit topolojili 24 saatlik bir \emph{konveks QP} (DC-OPF) olur.
+Sıkı toleranslarla çözülür: \texttt{OptimalityTol}$=10^{-9}$,
+\texttt{BarConvTol}$=$\texttt{BarQCPConvTol}$=10^{-10}$.
+
+\textbf{Raporlama.} Polish öncesi maliyet $C^{\mathrm{op}}_{\mathrm{pre}}$
+saklanır. Polish sonrası işletme maliyeti $C^{\mathrm{op}}_{\mathrm{final}}$ ve
+fark $\Delta C^{\mathrm{pol}}=C^{\mathrm{op}}_{\mathrm{final}}-C^{\mathrm{op}}_{\mathrm{pre}}$
+(\texttt{Polish Cost Change \$}) raporlanır. Kilitlenen $LS$ sayısı
+$|\mathcal{Z}_0|$ de kaydedilir. Polish başarılıysa doğrulamada beklenen
+çözücü amacı $C^{\mathrm{op}}_{\mathrm{final}}$'dır ($\varepsilon\mathcal{R}$
+eklenmez). Maliyet sınırı kontrolü
+$C^{\mathrm{op}}_{\mathrm{final}}\le C^\star_1+\varepsilon_{\$}$ de polish
+sonrası maliyetle yapılır.
+
+\textbf{Başarısızlık durumunda kurtarma.} Polish \texttt{OPTIMAL} dönmezse
+bütün sabitlemeler ve toleranslar geri alınır. Saklanan değişken değerleri
+başlangıç çözümü olarak verilir ve model son aşamanın amacıyla yeniden
+çözülür: Aşama 2 optimal ise $C^{\mathrm{op}}+\varepsilon\mathcal{R}$, değilse
+$C^{\mathrm{op}}$. Bu durumda polish uygulanmamış sayılır.
 
 \section{Model Kısıtları}
 \label{sec:kisitlar}
@@ -547,11 +703,12 @@ Aşama-1 topolojisini $z^{(1)}$ olarak sakla\;
     $\varepsilon\gets\varepsilon_{\$}/\max\{(\sum_\ell q_\ell)|\Tset|,10^{-12}\}$\;
     $\Delta\mathcal{R}^{\mathrm{res}}\gets(\texttt{MIPGap}\,|C^\star_1|+\texttt{MIPGapAbs})/\varepsilon$\;
     $z$ ve $y$ için Aşama-1 çözümünü başlangıç (warm start) olarak ver\;
+    \Comment*[l]{$z,y$ sabitlenmez; kısıt eklenmez; $C^\star_1$ kısıt değildir}
     Amaç $\min C^{\mathrm{op}}+\varepsilon\mathcal{R}$; optimize et\;
     \eIf{durum $=$ \texttt{OPTIMAL}}{
         Aşama 2 optimal olarak işaretle\;
     }{
-        Amacı $\min C^{\mathrm{op}}$'ye geri al; optimize et\;
+        Amacı $\min C^{\mathrm{op}}$'ye geri al; optimize et\Comment*[r]{yedek; sabitleme yok}
         \lIf{durum $\ne$ \texttt{OPTIMAL}}{\Return başarısız}
         Aşama 2 optimal değil olarak işaretle\;
     }
@@ -561,22 +718,72 @@ Aşama-1 topolojisini $z^{(1)}$ olarak sakla\;
 }
 
 \Comment*[l]{Sabit topolojili parlatma}
-\If{polish aktifse}{
-    Mevcut tüm değişken değerlerini ve tolerans parametrelerini sakla\;
-    $z,y$'yi yuvarlanmış değerlerine sabitle (LB $=$ UB)\;
-    $|S_{\mathrm{base}}LS_{i,t}|\le10^{-5}$ MW olan her $LS_{i,t}$'nin üst sınırını $0$ yap\;
-    \texttt{OptimalityTol}$=10^{-9}$, \texttt{BarConvTol}$=$\texttt{BarQCPConvTol}$=10^{-10}$\;
-    Amaç $\min C^{\mathrm{op}}$; optimize et\;
-    \If{durum $\ne$ \texttt{OPTIMAL}}{
-        Sabitlemeleri ve toleransları geri al; saklanan çözümü başlangıç olarak ver\;
-        Son aşamanın amacıyla yeniden optimize et\;
-        \lIf{durum $\ne$ \texttt{OPTIMAL}}{\Return başarısız}
-    }
-}
+\lIf{polish aktifse}{Algoritma~6'yı çalıştır; başarısızsa \Return başarısız}
 
 $z_{\ell,t}$ ve $y_{\ell,t}$'yi en yakın tam sayıya yuvarla\;
 Seçilen hatları, kapalı saat sayılarını ve tie-break'in topolojiyi değiştirip değiştirmediğini belirle\;
 \lIf{$z^{\mathrm{term}}$ verilmişse}{$s^{\mathrm{term}}_\ell\gets|z_{\ell,t_{|\Tset|}}-z^{\mathrm{term}}|$}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Sabit topolojili parlatma (polish)}
+\KwInput{Aşama 2 (veya yedek Aşama 1) sonrası çözülmüş model; Aşama-2 optimal bayrağı}
+\KwOutput{Parlatılmış sürekli çözüm, \texttt{polish\_applied}, $|\mathcal{Z}_0|$, $\Delta C^{\mathrm{pol}}$; ya da başarısızlık}
+
+\Comment*[l]{1. Mevcut durumu kaydet}
+$C^{\mathrm{op}}_{\mathrm{pre}}\gets C^{\mathrm{op}}$'nin mevcut değeri\;
+\eIf{tie-break aktif \textbf{ve} Aşama 2 optimal}{
+    $J^{\text{son}}\gets C^{\mathrm{op}}+\varepsilon\mathcal{R}$\Comment*[r]{kurtarmada kullanılacak amaç}
+}{
+    $J^{\text{son}}\gets C^{\mathrm{op}}$\;
+}
+\ForEach{$\ell\in\Lset,\ t\in\Tset$}{
+    $\bar z_{\ell,t}\gets\operatorname{round}(z_{\ell,t})$;\quad $\bar y_{\ell,t}\gets\operatorname{round}(y_{\ell,t})$\;
+}
+$\mathcal{Z}_0\gets\{(i,t):\ |S_{\mathrm{base}}\,LS_{i,t}|\le10^{-5}\ \text{MW}\}$\;
+\lForEach{$(i,t)\in\mathcal{Z}_0$}{$\overline{u}_{i,t}\gets$ $LS_{i,t}$'nin mevcut üst sınırı ($=D^{\mathrm{pu}}_{i,t}$)}
+Modeldeki \emph{tüm} değişkenlerin mevcut değerlerini $\mathbf{x}^{\text{kayıt}}$ olarak sakla\;
+(\texttt{OptimalityTol}, \texttt{BarConvTol}, \texttt{BarQCPConvTol}) değerlerini sakla\;
+
+\Comment*[l]{2. Topolojiyi ve sıfır yük atmayı sabitle}
+\ForEach{$\ell\in\Lset,\ t\in\Tset$}{
+    $z_{\ell,t}.\mathrm{LB}\gets\bar z_{\ell,t}$;\quad $z_{\ell,t}.\mathrm{UB}\gets\bar z_{\ell,t}$\;
+    $y_{\ell,t}.\mathrm{LB}\gets\bar y_{\ell,t}$;\quad $y_{\ell,t}.\mathrm{UB}\gets\bar y_{\ell,t}$\;
+}
+\lForEach{$(i,t)\in\mathcal{Z}_0$}{$LS_{i,t}.\mathrm{UB}\gets0$ (LB zaten $0$; değişken $0$'a kilitlenir)}
+
+\Comment*[l]{3. Sıkı toleranslarla sabit topolojili QP'yi çöz}
+\texttt{OptimalityTol}$\gets10^{-9}$;\quad \texttt{BarConvTol}$\gets10^{-10}$;\quad \texttt{BarQCPConvTol}$\gets10^{-10}$\;
+Amaç $\min C^{\mathrm{op}}$ ($\varepsilon\mathcal{R}$ terimi \emph{yok}); optimize et\;
+
+\eIf{durum $=$ \texttt{OPTIMAL}}{
+    \texttt{polish\_applied}$\gets$\texttt{True};\quad $n^{\mathrm{LS}}_{\text{kilit}}\gets|\mathcal{Z}_0|$\;
+    \Comment*[l]{Sabitlemeler ve sıkı toleranslar modelde kalır}
+}{
+    \Comment*[l]{4. Kurtarma: polish'i geri al ve eski çözümü geri getir}
+    $s^{\text{hata}}\gets$ çözücü durumu\;
+    \ForEach{$\ell\in\Lset,\ t\in\Tset$}{
+        $z_{\ell,t}\in[0,1]$, $y_{\ell,t}\in[0,1]$ sınırlarını geri yükle (ikili tip korunur)\;
+    }
+    \lForEach{$(i,t)\in\mathcal{Z}_0$}{$LS_{i,t}.\mathrm{UB}\gets\overline{u}_{i,t}$}
+    Saklanan tolerans değerlerini geri yükle\;
+    Tüm değişkenler için başlangıç değeri: $\mathrm{Start}\gets\mathbf{x}^{\text{kayıt}}$\;
+    Amaç $\min J^{\text{son}}$; optimize et\;
+    \eIf{durum $=$ \texttt{OPTIMAL}}{
+        \texttt{polish\_applied}$\gets$\texttt{False};\quad $n^{\mathrm{LS}}_{\text{kilit}}\gets0$\;
+    }{
+        \Return başarısız (``polish (durum $s^{\text{hata}}$) ve kurtarma çözülemedi'')\;
+    }
+}
+
+\Comment*[l]{5. Raporlama için}
+$C^{\mathrm{op}}_{\mathrm{final}}\gets C^{\mathrm{op}}$'nin yeni değeri;\quad
+$\Delta C^{\mathrm{pol}}\gets C^{\mathrm{op}}_{\mathrm{final}}-C^{\mathrm{op}}_{\mathrm{pre}}$\;
+\eIf{\texttt{polish\_applied}}{
+    Doğrulamada beklenen çözücü amacı $\gets C^{\mathrm{op}}_{\mathrm{final}}$\;
+}{
+    Beklenen çözücü amacı $\gets J^{\text{son}}$'un nihai değeri\;
+}
 \end{algorithm}
 
 \begin{algorithm}[H]
@@ -728,8 +935,13 @@ Maliyet sınırı ve ikincil amaç tutarlılığı & $10^{-4}$\\
     kesilmeli'' anlamına gelir.
     \item Aşama 2 en fazla $\varepsilon_{\$}=10$ \$ maliyet fedakârlığıyla
     eşit maliyetli topolojiler arasından riski düşük olanı seçer.
-    \item Polish, \texttt{LS} $\approx -10^{-9}$ gibi tolerans etkilerini
-    raporlanan maliyetten temizler; topolojiyi değiştirmez.
+    \item Polish, \texttt{LS} $\approx -10^{-9}$ gibi tolerans etkilerini ve
+    $\varepsilon\mathcal{R}$ terimini raporlanan maliyetten temizler. Topolojiyi
+    ($z,y$) değiştirmez; yalnızca sürekli değişkenleri yeniden optimize eder.
+    Gerçek yük atma ($>10^{-5}$ MW) serbest kalır ve yeniden optimize edilebilir.
+    \item Başarılı polish sonrasında sabitlemeler ve sıkı toleranslar modelde
+    kalır. Döndürülen Gurobi model nesnesi bu hâliyle tekrar çözülürse topoloji
+    sabit kalır.
     \item $z_{\ell,t}$ saatliktir; minimum açık/kapalı kalma süresi kısıtı yoktur.
     \item Sıfır risk zorlaması açıkken yalnızca en az bir metrikte pozitif
     riskli hatlar anahtarlama adayıdır.
