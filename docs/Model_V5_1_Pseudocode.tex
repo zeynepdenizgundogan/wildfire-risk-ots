@@ -234,83 +234,86 @@ $C^{\mathrm{op}}$'ye geri alınır ve yeniden çözülür.
 \section{Aşama 2'den Polish'e Geçiş}
 
 \begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Sabit tutulan değer var mı?} Evet; değişken sabitleme
-  \emph{yalnızca} burada yapılır: $z=z^{(2)}$, $y=y^{(2)}$ ($\mathrm{LB}=\mathrm{UB}$)
-  ve $|S_{\mathrm{base}}LS_{i,t}|\le10^{-5}$ MW olan yük atma değişkenleri $0$.
-  \item \textbf{Bağlantı nasıl?} Aynı model; topoloji sabit olduğu için problem
-  sürekli bir QP'ye (sabit topolojili DC-OPF) döner ve amaç tekrar
-  $C^{\mathrm{op}}$ olur.
+  \item \textbf{Sabit tutulan değer var mı?} Evet, ve sabitleme \emph{yalnızca}
+  burada yapılır: hatların açık/kapalı durumu Aşama 2'de bulunan değere
+  kilitlenir ($z=z^{(2)}$, $y=y^{(2)}$). Sıfıra çok yakın yük atma değerleri
+  ($|LS|\le10^{-5}$ MW) tam $0$ yapılır.
+  \item \textbf{Bağlantı nasıl?} Aynı model kullanılır. Hatlar kilitlenince
+  geriye 0/1 karar kalmaz; sadece ``jeneratörler ne kadar üretsin'' sorusu kalır
+  (kolay bir problem: sabit topolojili DC-OPF). Amaç yine işletme maliyeti
+  $C^{\mathrm{op}}$'dir; $\varepsilon\mathcal{R}$ terimi yoktur.
 \end{itemize}
 
 \subsection*{Polish'i neden yapıyoruz?}
 
-\textbf{Kısaca:} Aşama 2'nin çözümü, seçilen topolojinin maliyetine çok yakın
-bir sayı verir ama \emph{tam olarak} o maliyeti vermez. Polish topolojiye
-dokunmaz; yalnızca seçilen topoloji için DC-OPF'u yeniden çözer ve raporlanan
-maliyeti ``bu topolojinin işletme maliyeti'' hâline getirir.
+\textbf{Tek cümleyle:} Polish sonucu değiştirmek için değil, raporladığımız
+sayıların gerçekten doğru olduğundan emin olmak için yapılır.
 
-\textbf{Aşama-2 çözümündeki üç somut fark kaynağı:}
-
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}
-                >{\raggedright\arraybackslash}p{5.4cm}
-                >{\raggedright\arraybackslash}p{2.6cm}
-                >{\raggedright\arraybackslash}p{3.6cm}}
-\toprule
-Kaynak & Nereden geliyor & En fazla etkisi & Polish ne yapar\\
-\midrule
-MIP optimallik payı
-& Aşama 2, sonucun en iyi alt sınıra uzaklığı
-$\texttt{MIPGap}\cdot|C|+\texttt{MIPGapAbs}$ olduğunda durur.
-& $\approx10^{-3}$--$3\cdot10^{-3}$ \$ ($C\approx1$--$3{,}2$ M\$)
-& Topoloji sabitken sürekli QP'yi \texttt{OptimalityTol}$=10^{-9}$ ile çözer.\\
-\addlinespace
-Tam sayılık toleransı
-& \texttt{IntFeasTol}$=10^{-9}$: $z=1-10^{-9}$ olabilir. Big-$M$ kısıtı
-$M_\ell$ (en fazla $\approx454$ p.u.) ile bu kadar gevşer: kapalı hatta küçük akış, açık hatta
-DC eşitliğinde küçük sapma.
-& $\approx4{,}5\cdot10^{-5}$ MW
-& $z$'yi tam $0/1$'e sabitler: kapalı hatta $f=0$, açık hatta DC eşitliği tam.\\
-\addlinespace
-Yük atma alt sınırı
-& \texttt{FeasibilityTol}$=10^{-9}$: $LS=-10^{-9}$ p.u. olabilir.
-$c^{\mathrm{LS}}=10^5$ \$/MWh ile bu, değişken başına $-0{,}01$ \$ sahte
-indirimdir.
-& 576 değişkende en fazla $\approx5{,}8$ \$
-& $|LS|\le10^{-5}$ MW olanları tam $0$'a kilitler.\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{Bu farklar neden önemli?} Koşucu sonuçları kuruş hassasiyetinde
-karşılaştırır: Aşama-2 maliyet sınırı $C^{\mathrm{op}}_{\mathrm{final}}\le
-C^\star_1+\varepsilon_{\$}+10^{-4}$ ile, artan $\tau$ ile maliyetin azalmaması
-kontrolü $0{,}05$ \$ gürültü payıyla yapılır. Üçüncü kaynak tek başına
-$0{,}05$ \$ payını aşabilir. Ayrıca polish problemi seçilen topoloji için
-sıradan bir DC-OPF olduğundan, \nolinkurl{verify_independent_dcopf.py} ile
-Gurobi'siz (cvxpy/Clarabel) çözülen problemle aynı şeyi ölçer; README'ye göre
-iki sonuç $0{,}001$ \$ içinde örtüşür.
-
-\textbf{Veride ne gördük?} Kayıtlı sonuç dosyalarındaki (full 90, K 80,
-robust 30, stress 225, switching 150) toplam 575 uygun koşunun hepsinde polish
-uygulandı:
+\textbf{1. Sorun nereden çıkıyor?}
+Aşama 1 ve 2 zor bir problemi çözer: \emph{hangi hat hangi saatte kapansın?}
+Bu 0/1 kararlı bir problemdir. Gurobi böyle problemleri birebir kesin çözmez;
+sonuç ``yeterince yakın'' olduğunda durur ve çok küçük hatalara izin verir.
+Bu yüzden Aşama 2'nin sonunda:
 \begin{itemize}[leftmargin=1.5em]
-  \item 305 koşuda maliyet hiç değişmedi; 153 koşuda çok az arttı, 117 koşuda
-  çok az azaldı.
-  \item En büyük değişim $|\Delta C^{\mathrm{pol}}|=5\cdot10^{-4}$ \$; günlük
-  maliyete oranı en fazla $4\cdot10^{-10}$.
-  \item Topoloji hiçbir koşuda değişmez (polish $z$'yi sabitler). Stres
-  senaryolarındaki gerçek yük atma (en fazla 15 MWh/gün) etkilenmez, çünkü
-  $10^{-5}$ MW üzerindeki $LS$ serbest kalır.
+  \item \textbf{topoloji} (hangi hatların kapalı olduğu) doğrudur,
+  \item ama \textbf{sayılarda} (maliyet, akış, üretim) çok küçük ``kirler'' olabilir.
 \end{itemize}
 
-\textbf{Sonuç:} Değişimin bu kadar küçük olması beklenen bir durumdur, çünkü
-V5'te \texttt{FeasibilityTol} ve \texttt{IntFeasTol} zaten $10^{-9}$'a
-çekilmiştir. Polish sonuçları değiştiren bir adım değil, bir \emph{güvencedir}:
-raporlanan her maliyetin seçilen topolojinin tam DC-OPF maliyeti olduğunu ve
-kapalı hatlarda akışın tam sıfır olduğunu garanti eder. Bedeli tek bir sürekli
-QP çözümüdür.
+\textbf{2. Üç küçük kir}
+\begin{enumerate}[leftmargin=1.7em]
+  \item \textbf{Gurobi ``yeterince iyi'' deyip durur.} Bulduğu çözüm en iyisinden
+  en fazla binde bir--üç dolar uzak olabilir.
+  \emph{(Neden: \texttt{MIPGap}$=10^{-9}$ payı.)}
+  \item \textbf{0/1 değişkeni tam 0/1 olmayabilir.} Hat durumu $z$, 1 olması
+  gerekirken 0,999999999 çıkabilir. Sonuçta kapalı bir hattan minicik bir akış
+  geçiyor gibi görünebilir; bu fiziksel olarak anlamsızdır.
+  \emph{(Neden: \texttt{IntFeasTol}$=10^{-9}$; etkisi en fazla
+  $\approx4{,}5\cdot10^{-5}$ MW.)}
+  \item \textbf{Yük atma ``eksi'' çıkabilir.} Yük atma ($LS$) sıfırın altına
+  inemez, ama Gurobi $-0{,}000000001$ gibi bir değere izin verir. Ceza
+  $100.000$ \$/MWh olduğu için bu, her değişkende yaklaşık 1 kuruş
+  ``bedava indirim'' demektir; 576 değişkende toplam $\approx5{,}8$ \$'a
+  kadar çıkabilir. Bu, çözücünün toleransı kullanarak yaptığı bir hiledir.
+  \emph{(Neden: \texttt{FeasibilityTol}$=10^{-9}$.)}
+\end{enumerate}
+
+\textbf{3. Polish ne yapar?}
+``Hangi hatların kapalı olduğuna karar verildi, artık o kısma dokunmuyoruz''
+der ve:
+\begin{itemize}[leftmargin=1.5em]
+  \item hat durumlarını tam 0 veya tam 1'e sabitler ($z=z^{(2)}$, $y=y^{(2)}$),
+  \item sıfıra çok yakın yük atma değerlerini tam 0'a kilitler,
+  \item geriye kalan kolay problemi (\emph{jeneratörler ne kadar üretsin?})
+  çok hassas ayarlarla bir kez daha çözer.
+\end{itemize}
+\textbf{Benzetme:} Haritada kaba hesapla en iyi rotayı seçtik (Aşama 1--2).
+Polish, seçilen rotanın uzunluğunu cetvelle tam ölçmektir. Rota değişmez,
+sadece ölçüm netleşir.
+
+\textbf{4. Bu kadar küçük farklar neden önemli?}
+Senaryoları kuruş hassasiyetinde karşılaştırıyoruz. Örneğin ``risk hedefi
+arttıkça maliyet düşmemeli'' kontrolü 5 kuruş payla yapılır. 3.\ kir tek
+başına bu payı aşabilir ve yanlış alarm verir. Polish sonrasında raporlanan
+maliyet, seçilen topoloji için yazılmış sıradan bir DC-OPF'un maliyetidir;
+bu da bağımsız kontrol betiğinin
+(\nolinkurl{verify_independent_dcopf.py}) hesapladığı şeyle aynıdır.
+
+\textbf{5. Pratikte ne oldu?}
+Kayıtlı 575 koşunun hiçbirinde polish önemli bir şey değiştirmedi:
+\begin{itemize}[leftmargin=1.5em]
+  \item 305 koşuda maliyet hiç değişmedi, diğerlerinde en büyük fark
+  $0{,}0005$ \$ oldu. Günlük maliyet 1--3 milyon \$ olduğu için bu sıfır
+  sayılır.
+  \item Topoloji hiçbir koşuda değişmedi.
+  \item Gerçek yük atma (stres senaryolarında en fazla 15 MWh/gün)
+  etkilenmedi; polish yalnızca sıfıra çok yakın değerleri sıfırlar.
+\end{itemize}
+Farkın bu kadar küçük olması beklenen bir durumdur, çünkü toleranslar zaten
+çok sıkı ($10^{-9}$) ayarlanmıştır.
+
+\textbf{Sonuç:} Polish bir \emph{sigortadır}. ``Raporladığım maliyet, seçtiğim
+topolojinin gerçek maliyetidir; kapalı hatlarda akış tam sıfırdır''
+diyebilmemizi sağlar. Bedeli tek bir kolay ek çözümdür.
 
 \begin{algorithm}[H]
 \caption{Polish (sabit topolojili yeniden çözüm)}
