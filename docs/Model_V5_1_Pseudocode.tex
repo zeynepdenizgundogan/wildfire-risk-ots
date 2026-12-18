@@ -12,22 +12,20 @@
 \usepackage{hyperref}
 \usepackage[ruled,vlined,linesnumbered]{algorithm2e}
 \usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
 \geometry{margin=2.2cm}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
+\setlength{\parskip}{5pt}
 \setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=3pt}
 
-\hypersetup{
-    colorlinks=true,
-    linkcolor=black,
-    urlcolor=blue
-}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
 
 \newcommand{\B}{\mathcal{B}}
 \newcommand{\Gset}{\mathcal{G}}
 \newcommand{\Lset}{\mathcal{L}}
 \newcommand{\Tset}{\mathcal{T}}
-\newcommand{\Mset}{\mathcal{M}}
 \newcommand{\R}{\mathbb{R}}
 
 \SetKwInput{KwInput}{Girdi}
@@ -35,920 +33,249 @@
 \SetKwComment{Comment}{$\triangleright$\ }{}
 
 \title{\textbf{Yangın Riski Kısıtlı 24 Saatlik Hat Anahtarlama Modeli (V5.1)}\\
-\large Matematiksel Model ve Pseudocode}
+\large İki Aşamalı Çözüm: Değişkenler, Pseudocode ve Aşamalar Arası Bağlantı}
 \author{}
 \date{}
 
 \begin{document}
-
 \maketitle
+\vspace{-1.5em}
 
-\section{Amaç ve Kapsam}
+\section{Amaç ve Genel Akış}
 
-Bu doküman, aşağıdaki dosyalardaki modeli (sürüm \texttt{RISK\_CONSTRAINT\_V5\_1}) özetler:
-\begin{itemize}[leftmargin=1.5em]
-    \item model: \nolinkurl{spatial_risk_ots/model_24h_spatial_risk_constraint_claude.py},\\
-    fonksiyon \nolinkurl{run_24h_hourly_all_line_binary_risk_constraint},
-    \item koşucu: \nolinkurl{spatial_risk_ots/run_risk_constraint_experiments_claude.py}.
-\end{itemize}
+Model, IEEE RTS-24 sisteminde 24 saatlik, saat bazlı ve tüm hatlar için ikili
+kararlı bir DC-OPF hat anahtarlama (OTS) problemidir
+(\nolinkurl{spatial_risk_ots/model_24h_spatial_risk_constraint_claude.py}).
+Her hattın durumu her saat ayrı seçilir: $z_{\ell,t}=1$ hat devrede,
+$z_{\ell,t}=0$ hat devre dışı.
 
-Model, IEEE RTS-24 sistemi üzerinde 24 saatlik, saat bazlı ve tüm hatlar için
-ikili kararlı bir DC-OPF hat anahtarlama (OTS) problemidir. Her hattın durumu
-her saat ayrı ayrı seçilir:
-\[
-z_{\ell,t} =
-\begin{cases}
-1, & \ell \text{ hattı } t \text{ saatinde devrede},\\
-0, & \ell \text{ hattı } t \text{ saatinde devre dışı}.
-\end{cases}
-\]
-
-\textbf{Temel tasarım kararı:} Yangın riski amaç fonksiyonunda parasal bir
-terim \emph{değildir}. Risk, her saat için bir \emph{risk bütçesi kısıtı}
-olarak modele girer: enerjili kalan hatların toplam risk payı, toplam riskin
-en fazla $(1-\tau_t)$ kadarı olabilir. Amaç fonksiyonu yalnızca gerçek
-işletme maliyetini (üretim, anahtarlama, yük atma) içerir. Eşit maliyetli
-topolojiler arasında riski düşük olanı seçmek için ikinci bir aşama
-(lexicographic tie-break) kullanılır.
-
-\section{Kümeler ve İndisler}
+Yangın riski amaç fonksiyonunda parasal bir terim \emph{değildir}; her saat için
+bir \emph{risk bütçesi kısıtı} olarak girer. Çözüm üç adımda yapılır:
 
 \begin{center}
-\begin{tabular}{>{\centering\arraybackslash}p{2.5cm} p{11cm}}
-\toprule
-Gösterim & Açıklama\\
-\midrule
-$\B$ & Bus kümesi; indis $i,j$\\
-$\Gset$ & Generatör kümesi; indis $g$\\
-$\Lset$ & İletim hattı kümesi; indis $\ell=(i,j)$\\
-$\Tset$ & Saat kümesi $\{1,\dots,24\}$; indis $t$; ilk saat $t_1$, son saat $t_{|\Tset|}$\\
-$\Gset_i$ & Bus $i$'ye bağlı generatörler\\
-$\Lset_i$ & Bus $i$'ye bağlı hatlar; $a_{i\ell}\in\{-1,+1\}$ incidence işareti\\
-$\Mset^{\mathrm{ek}}$ & Robust modda ek risk metrikleri kümesi; indis $m$\\
-$\mathcal{P}$ & Özdeş paralel hat grupları kümesi\\
-\bottomrule
-\end{tabular}
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners,align=center,minimum height=1.1cm,text width=3.0cm,font=\small},
+  arr/.style={-{Latex[length=2mm]},thick}]
+\node[box] (a1) {\textbf{Aşama 1}\\ $\min C^{\mathrm{op}}$\\ (MIQP)};
+\node[box,right=1.4cm of a1] (a2) {\textbf{Aşama 2}\\ $\min C^{\mathrm{op}}+\varepsilon\mathcal{R}$\\ (MIQP, tie-break)};
+\node[box,right=1.4cm of a2] (p) {\textbf{Polish}\\ $z,y$ sabit,\\ $\min C^{\mathrm{op}}$ (QP)};
+\draw[arr] (a1) -- node[above,font=\scriptsize]{$z^{(1)},y^{(1)}$} node[below,font=\scriptsize]{başlangıç} (a2);
+\draw[arr] (a2) -- node[above,font=\scriptsize]{$z^{(2)},y^{(2)}$} node[below,font=\scriptsize]{sabitlenir} (p);
+\end{tikzpicture}
 \end{center}
 
-\section{Parametreler}
+\section{Kümeler ve Parametreler}
 
 \begin{center}
+\small
 \begin{tabular}{>{\centering\arraybackslash}p{3.0cm} p{8.2cm} p{2.6cm}}
 \toprule
-Parametre & Açıklama & Koşucu değeri\\
+Gösterim & Açıklama & Koşucu değeri\\
 \midrule
-$S_{\mathrm{base}}$ & Baz güç [MW] & 100\\
-$D_i$ & Bus $i$ temel yükü [MW] & case24\\
-$\alpha_t$ & Saat $t$ yük çarpanı (temsili gün yük faktörü $\times$ stres çarpanı) & 5 temsili gün\\
+$\B,\ \Gset,\ \Lset,\ \Tset$ & Bus, generatör, hat ve saat kümeleri; indis $i,g,\ell,t$ & 24 bus, 38 hat, 24 saat\\
+$\Gset_i,\ a_{i\ell}$ & Bus $i$'deki generatörler; hat--bus incidence işareti & case24\\
+$D_i,\ \alpha_t$ & Bus temel yükü [MW]; saatlik yük çarpanı & 5 temsili gün\\
 $P_g^{\min},P_g^{\max}$ & Generatör üretim sınırları [MW] & case24\\
-$c_{2g},c_{1g},c_{0g}$ & Kuadratik üretim maliyeti katsayıları [\$/h] & case24\\
-$x_\ell,\ \tau^{\mathrm{tap}}_\ell$ & Hat reaktansı ve trafo tap oranı (yoksa veya 0 ise $1$) & case24\\
-$\overline{F}_\ell$ & Hat akış limiti [MW] & case24\\
-$q_\ell$ & Ana metriğe göre normalize edilmiş hat risk payı, $\sum_\ell q_\ell=1$ & QGIS\\
-$q^m_\ell$ & Ek metrik $m$ için normalize edilmiş risk payı & QGIS\\
-$\tau_t$ & Saat $t$ için risk azaltma hedefi, $\tau_t\in[0,1]$ & 0--0{,}20\\
-$c^{\mathrm{sw}}$ & Anahtarlama olayı başına maliyet [\$] & 2000\\
-$c^{\mathrm{LS}}$ & Yük atma cezası [\$/MWh] & $10^{5}$\\
-$\Delta t$ & Zaman adımı [h] & 1\\
-$z_{\ell,0}$ & Başlangıç hat durumu & 1\\
-$z^{\mathrm{term}}$ & (Opsiyonel) gün sonu hedef hat durumu & yok\\
+$c_{2g},c_{1g},c_{0g}$ & Kuadratik üretim maliyeti katsayıları & case24\\
+$x_\ell,\ \tau^{\mathrm{tap}}_\ell,\ \overline{F}_\ell$ & Reaktans, tap oranı, hat limiti & case24\\
+$q_\ell$ & Hattın normalize risk payı (QGIS), $\sum_\ell q_\ell=1$ & CUME, MEAN, MAX\\
+$\tau_t$ & Saatlik risk azaltma hedefi & 0--0{,}20\\
 $K$ & Bir saatte en fazla kapalı hat sayısı & 3\\
-$RU_g,RD_g$ & Ramp limitleri [MW/adım] $=$ ramp hızı [MW/dk] $\times 60$ & RTS-96\\
-$r$ & Slack (kök) bus & case24\\
-$\varepsilon_{\$}$ & Aşama-2 için izin verilen maliyet toleransı [\$] & 10\\
+$c^{\mathrm{sw}},\ c^{\mathrm{LS}}$ & Anahtarlama maliyeti [\$/olay]; yük atma cezası [\$/MWh] & 2000; $10^5$\\
+$z_{\ell,0},\ \Delta t,\ S_{\mathrm{base}}$ & Başlangıç hat durumu; zaman adımı [h]; baz güç [MW] & 1; 1; 100\\
+$RU_g,RD_g$ & Ramp limitleri [MW/adım] & RTS-96\\
+$\varepsilon_{\$}$ & Aşama 2'de izin verilen maliyet toleransı [\$] & 10\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\section{Karar Değişkenleri}
-
-\begin{align*}
-p_{g,t} &\in \left[P_g^{\min}/S_{\mathrm{base}},\,P_g^{\max}/S_{\mathrm{base}}\right]
-&& \text{Generatör üretimi [p.u.]},\\
-\theta_{i,t} &\in [-\pi,\pi]
-&& \text{Bus gerilim açısı [rad]},\\
-f_{\ell,t} &\in \R
-&& \text{Hat aktif güç akışı [p.u.]},\\
-LS_{i,t} &\in \left[0,\,D^{\mathrm{pu}}_{i,t}\right]
-&& \text{Yük atma [p.u.]},\\
-z_{\ell,t} &\in \{0,1\}
-&& \text{Hat devrede/devre dışı kararı},\\
-y_{\ell,t} &\in \{0,1\}
-&& \text{Anahtarlama olayı (durum değişimi)},\\
-q^{+}_{\ell,t},\,q^{-}_{\ell,t} &\in \left[0,\,|\B|-1\right]
-&& \text{Connectivity için yapay yönlü akışlar},\\
-s^{\mathrm{term}}_\ell &\in [0,1]
-&& \text{(Opsiyonel) gün sonu geri dönüş anahtarlaması}.
-\end{align*}
-
-\section{Risk Skorlarının Hazırlanması}
-
-Hat riskleri QGIS çıktısı olan
-\texttt{inputs/region1\_branches\_risk\_finall.csv} dosyasından okunur. Seçilen
-metriğe göre ham risk $R_\ell$ şöyle alınır:
+\section{Değişkenler ve Aşamalarda Kullanımı}
 
 \begin{center}
-\begin{tabular}{lll}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}
+                >{\raggedright\arraybackslash}p{4.4cm}
+                >{\raggedright\arraybackslash}p{1.9cm}
+                >{\raggedright\arraybackslash}p{2.9cm}
+                >{\raggedright\arraybackslash}p{2.0cm}}
 \toprule
-Metrik & CSV sütunu & Not\\
+Değişken & Neyi ifade eder & Aşama 1 & Aşama 2 & Polish\\
 \midrule
-\texttt{cum} (CUME) & \texttt{risk\_cum\_km} & hat boyunca kümülatif risk\\
-\texttt{mean} (MEAN) & \texttt{bres\_mean} & hat üzerindeki ortalama risk\\
-\texttt{max} (MAX) & \texttt{bres\_max} & hat üzerindeki en yüksek risk\\
-\texttt{mean0}, \texttt{max\_raw}, \texttt{p90} & \texttt{bres\_mean0}, \texttt{risk\_max}, \texttt{risk\_p90} & veri işleme varyantları\\
-\texttt{cum\_filled} & \texttt{risk\_cum\_km}/\texttt{bres\_vfrac} & nodata düzeltmeli kümülatif\\
+\multicolumn{5}{l}{\textit{Karar değişkenleri}}\\
+$z_{\ell,t}\in\{0,1\}$ & Hat $\ell$, $t$ saatinde devrede mi & serbest & serbest (başlangıç $z^{(1)}$) & \textbf{sabit}\\
+$y_{\ell,t}\in\{0,1\}$ & Hat durumu önceki saate göre değişti mi (anahtarlama olayı) & serbest & serbest (başlangıç $y^{(1)}$) & \textbf{sabit}\\
+$p_{g,t}$ & Generatör üretimi [p.u.] & serbest & serbest & serbest\\
+$\theta_{i,t}\in[-\pi,\pi]$ & Bus gerilim açısı [rad] & serbest & serbest & serbest\\
+$f_{\ell,t}$ & Hat aktif güç akışı [p.u.] & serbest & serbest & serbest\\
+$LS_{i,t}\in[0,D^{\mathrm{pu}}_{i,t}]$ & Yük atma [p.u.] & serbest & serbest & $\approx0$ olanlar \textbf{0'a sabit}\\
+$q^{+}_{\ell,t},q^{-}_{\ell,t}$ & Connectivity için yapay yönlü akışlar & serbest & serbest & serbest\\
+\midrule
+\multicolumn{5}{l}{\textit{Türetilen büyüklükler}}\\
+$C^{\mathrm{op}}$ & İşletme maliyeti $C^{\mathrm{gen}}+C^{\mathrm{sw}}+C^{\mathrm{LS}}$ [\$] & amaç & amacın parçası & amaç\\
+$\mathcal{R}$ & Kalan risk $\sum_{t,\ell}q_\ell z_{\ell,t}$ [risk-saat] & raporlanır & amacın parçası & sabit\\
+$C^\star_1$ & Aşama-1 optimum maliyeti & üretilir & kısıt \emph{değil} & kontrolde\\
+$\varepsilon$ & Risk ağırlığı $\varepsilon_{\$}/(\sum_\ell q_\ell\,|\Tset|)$ [\$/risk-saat] & -- & kullanılır & --\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Sonuç modifikatörü $M_\ell$ ana formülasyonda $1$'dir ($Q_\ell = R_\ell M_\ell = R_\ell$).
-Risk payı sistem toplamına göre normalize edilir:
+Maliyet bileşenleri:
 \[
-q_\ell = \frac{Q_\ell}{\sum_{j\in\Lset} Q_j},
-\qquad q_\ell\ge 0,\qquad \sum_{\ell\in\Lset} q_\ell = 1 .
-\]
-Bu değerler dolar veya tutuşma olasılığı değildir; seçilen metriğe göre
-ağdaki toplam modellenmiş riskin göreli paylarıdır.
-
-\section{Amaç Fonksiyonu}
-
-\subsection*{Maliyet bileşenleri}
-
-\[
-C^{\mathrm{gen}}
-=
-\sum_{t\in\Tset}\sum_{g\in\Gset}
-\Delta t\left[
-c_{2g}(S_{\mathrm{base}}p_{g,t})^2
-+
-c_{1g}(S_{\mathrm{base}}p_{g,t})
-+
-c_{0g}
-\right],
+C^{\mathrm{gen}}=\sum_{t,g}\Delta t\!\left[c_{2g}(S_{\mathrm{base}}p_{g,t})^2+c_{1g}S_{\mathrm{base}}p_{g,t}+c_{0g}\right],
 \]
 \[
-C^{\mathrm{sw}}
-=
-\sum_{t\in\Tset}\sum_{\ell\in\Lset} c^{\mathrm{sw}}\,y_{\ell,t}
-\;+\;
-\underbrace{\sum_{\ell\in\Lset} c^{\mathrm{sw}}\,s^{\mathrm{term}}_\ell}_{\text{yalnızca } z^{\mathrm{term}} \text{ verilmişse}},
-\]
-\[
-C^{\mathrm{LS}}
-=
-\sum_{t\in\Tset}\sum_{i\in\B}
-c^{\mathrm{LS}}\left(S_{\mathrm{base}}LS_{i,t}\right)\Delta t,
-\qquad
-C^{\mathrm{op}} = C^{\mathrm{gen}} + C^{\mathrm{sw}} + C^{\mathrm{LS}}.
+C^{\mathrm{sw}}=\sum_{t,\ell}c^{\mathrm{sw}}y_{\ell,t},\qquad
+C^{\mathrm{LS}}=\sum_{t,i}c^{\mathrm{LS}}S_{\mathrm{base}}LS_{i,t}\Delta t .
 \]
 
-Kalan risk (risk-skoru-saat, boyutsuz):
-\[
-\mathcal{R} = \sum_{t\in\Tset}\sum_{\ell\in\Lset} q_\ell\, z_{\ell,t}.
-\]
+\section{Ortak Kısıtlar (Aşama 1 ve Aşama 2'de aynı)}
 
-\subsection*{Aşama 1: işletme maliyeti}
-\[
-C^{\star}_1 = \min\; C^{\mathrm{op}}
-\quad\text{s.t. tüm kısıtlar (Bölüm~\ref{sec:kisitlar}).}
-\]
+\begin{align*}
+&\text{(K1) Üretim, slack:} && P_g^{\min}/S_{\mathrm{base}}\le p_{g,t}\le P_g^{\max}/S_{\mathrm{base}},\qquad \theta_{r,t}=0\\
+&\text{(K2) Hat kapasitesi:} && |f_{\ell,t}|\le(\overline{F}_\ell/S_{\mathrm{base}})\,z_{\ell,t}\\
+&\text{(K3) DC akış (Big-}M\text{):} && \left|f_{\ell,t}-\tfrac{\theta_{i,t}/\tau^{\mathrm{tap}}_\ell-\theta_{j,t}}{x_\ell}\right|\le M_\ell(1-z_{\ell,t})\\
+&\text{(K4) Anahtarlama (XOR):} && y_{\ell,t}=|z_{\ell,t}-z_{\ell,t-1}|\ \ (4\text{ lineer eşitsizlik; } t=1\text{ için } z_{\ell,0})\\
+&\text{(K5) Kapalı hat sınırı:} && \textstyle\sum_\ell(1-z_{\ell,t})\le K\\
+&\text{(K6) Risk bütçesi:} && \textstyle\sum_\ell q_\ell z_{\ell,t}\le(1-\tau_t)\sum_\ell q_\ell\\
+&\text{(K7) Sıfır riskli hat:} && q_\ell=0\ \Rightarrow\ z_{\ell,t}=1\\
+&\text{(K8) Connectivity:} && q^+_{\ell,t}+q^-_{\ell,t}\le(|\B|-1)z_{\ell,t};\ \text{kök bus } |\B|-1 \text{ gönderir, diğerleri } 1 \text{ alır}\\
+&\text{(K9) Güç dengesi:} && \textstyle\sum_{g\in\Gset_i}p_{g,t}+LS_{i,t}-D_i\alpha_t/S_{\mathrm{base}}=\sum_\ell a_{i\ell}f_{\ell,t}\\
+&\text{(K10) Ramp:} && -RD_g/S_{\mathrm{base}}\le p_{g,t}-p_{g,t-1}\le RU_g/S_{\mathrm{base}}
+\end{align*}
+Hepsi tüm $\ell,i,g,t$ için geçerlidir. Opsiyonel: robust modda (K6) ek risk
+metrikleri için de yazılır; özdeş paralel hatlarda $z_{a,t}\le z_{b,t}$ simetri
+kırma eklenir.
 
-\subsection*{Aşama 2: risk tie-break}
-\[
-\min\; C^{\mathrm{op}} + \varepsilon\,\mathcal{R},
-\qquad
-\varepsilon = \frac{\varepsilon_{\$}}{\left(\sum_\ell q_\ell\right)|\Tset|}
-\quad[\$/\text{risk-skoru-saat}].
-\]
-$\mathcal{R}\le\left(\sum_\ell q_\ell\right)|\Tset|$ olduğundan Aşama 2,
-Aşama-1 optimumundan en fazla $\varepsilon_{\$}$ kadar maliyet fedakârlığı
-yapabilir. Çözücünün ayırt edebildiği en küçük risk farkı:
-\[
-\Delta\mathcal{R}^{\mathrm{res}} =
-\frac{\texttt{MIPGap}\cdot|C^{\star}_1| + \texttt{MIPGapAbs}}{\varepsilon}.
-\]
+\section{Aşama 1: İşletme Maliyetinin Minimizasyonu}
 
-\subsection*{Aşamalar arasında sabit tutulan ve tutulmayan öğeler}
+\[
+C^\star_1=\min\ C^{\mathrm{op}}\quad\text{s.t. (K1)--(K10)}.
+\]
+Risk yalnızca (K6) kısıtı üzerinden etkilidir; amaçta risk yoktur.
 
-Aşama 1'den Aşama 2'ye geçerken model yeniden kurulmaz; aynı Gurobi modeli
-üzerinde yalnızca amaç fonksiyonu değiştirilir ve $z,y$ için başlangıç değeri
-verilir. \textbf{Aşama 2'de hiçbir değişken sabitlenmez ve hiçbir kısıt
-eklenmez.} Değişken sabitleme yalnızca polish adımında yapılır.
+\begin{algorithm}[H]
+\caption{Aşama 1}
+\KwInput{Sistem verisi, $q_\ell$, $\tau_t$, $K$, $c^{\mathrm{sw}}$, $c^{\mathrm{LS}}$}
+\KwOutput{$C^\star_1$, $z^{(1)}$, $y^{(1)}$, $\mathcal{R}_1$ ya da başarısızlık}
+Değişkenleri ($p,\theta,f,LS,z,y,q^\pm$) ve (K1)--(K10) kısıtlarını içeren modeli kur\;
+Çözücü: \texttt{MIPGap}$=10^{-9}$, \texttt{FeasibilityTol}$=$\texttt{IntFeasTol}$=10^{-9}$, \texttt{Seed}$=0$\;
+Amaç $\gets C^{\mathrm{op}}$; optimize et\;
+\lIf{durum $=$ \texttt{INF\_OR\_UNBD}}{\texttt{DualReductions}$\gets0$; tekrar optimize et}
+\lIf{durum $\ne$ \texttt{OPTIMAL}}{\Return başarısız (\texttt{INFEASIBLE} ise risk hedefi ulaşılamaz)}
+$C^\star_1\gets$ amaç değeri;\quad $\mathcal{R}_1\gets\sum_{t,\ell}q_\ell z_{\ell,t}$\;
+$z^{(1)}\gets\operatorname{round}(z)$;\quad $y^{(1)}\gets\operatorname{round}(y)$\Comment*[r]{yalnızca saklanır}
+\end{algorithm}
+
+\textbf{Akış:} model kurulur $\rightarrow$ yalnızca maliyet minimize edilir
+$\rightarrow$ çözülemezse durur $\rightarrow$ çözülürse en düşük maliyet
+$C^\star_1$ ve bu maliyeti veren topoloji $z^{(1)}$ saklanır. Aynı maliyette
+birden fazla topoloji olabilir; Aşama 1 bunlardan hangisini döndüreceğini
+seçmez.
+
+\section{Aşama 1'den Aşama 2'ye Geçiş}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Sabit tutulan değer var mı?} Hayır. Aşama 2'de hiçbir
+  değişken sabitlenmez, hiçbir kısıt eklenmez veya çıkarılmaz.
+  \item \textbf{Aşama 1'de karar verilip sabitlenen değer var mı?} Hayır.
+  $z^{(1)}$ ve $y^{(1)}$ yalnızca \emph{başlangıç çözümü} (\texttt{Start}) olarak
+  verilir; çözücü bunları değiştirebilir. Topoloji Aşama 2'de yeniden seçilir.
+  \item \textbf{$C^\star_1$ ne oluyor?} Kısıt olarak eklenmez. Yalnızca çözücü
+  çözünürlüğünü ($\Delta\mathcal{R}^{\mathrm{res}}$) hesaplamakta ve sonda
+  $C^{\mathrm{op}}_{\mathrm{final}}\le C^\star_1+\varepsilon_{\$}$ kontrolünde
+  kullanılır.
+  \item \textbf{Bağlantı nasıl?} Aynı Gurobi modeli kullanılır; yalnızca amaç
+  değişir: $C^{\mathrm{op}}\ \rightarrow\ C^{\mathrm{op}}+\varepsilon\mathcal{R}$.
+  Girdi parametreleri ve çözücü ayarları aynı kalır.
+  \item \textbf{Maliyet nasıl korunuyor?} $\varepsilon$ öyle seçilir ki
+  $\varepsilon\mathcal{R}\le\varepsilon_{\$}=10$ \$ olsun. Bu yüzden Aşama 2,
+  Aşama-1 maliyetinden en fazla $\approx10$ \$ uzaklaşabilir.
+\end{itemize}
+
+\section{Aşama 2: Riske Göre Eşitlik Bozma (Tie-break)}
+
+\[
+\min\ C^{\mathrm{op}}+\varepsilon\,\mathcal{R}\quad\text{s.t. (K1)--(K10)},\qquad
+\varepsilon=\frac{\varepsilon_{\$}}{\left(\sum_\ell q_\ell\right)|\Tset|}.
+\]
+Amaç, maliyeti (neredeyse) eşit topolojiler arasından kalan riski en düşük
+olanı seçmektir. Risk yine dolara çevrilmez; $\varepsilon$ yalnızca sıralama
+için küçük bir ağırlıktır.
+
+\begin{algorithm}[H]
+\caption{Aşama 2}
+\KwInput{Aşama-1 modeli (aynı nesne), $C^\star_1$, $z^{(1)}$, $y^{(1)}$}
+\KwOutput{$z^{(2)}$, $y^{(2)}$, $\mathcal{R}_2$ ya da başarısızlık}
+$\varepsilon\gets\varepsilon_{\$}/\big((\sum_\ell q_\ell)|\Tset|\big)$\;
+$\Delta\mathcal{R}^{\mathrm{res}}\gets(\texttt{MIPGap}\,|C^\star_1|+\texttt{MIPGapAbs})/\varepsilon$\Comment*[r]{ayırt edilebilen en küçük risk farkı}
+$z.\texttt{Start}\gets z^{(1)}$;\quad $y.\texttt{Start}\gets y^{(1)}$\Comment*[r]{sabitleme değil}
+Amaç $\gets C^{\mathrm{op}}+\varepsilon\mathcal{R}$; optimize et\;
+\eIf{durum $=$ \texttt{OPTIMAL}}{
+  Aşama 2 optimal\;
+}{
+  Amaç $\gets C^{\mathrm{op}}$; optimize et\Comment*[r]{yedek, sabitleme yok}
+  \lIf{durum $\ne$ \texttt{OPTIMAL}}{\Return başarısız}
+  Aşama 2 optimal değil (yalnızca maliyet optimumu raporlanır)\;
+}
+$z^{(2)}\gets\operatorname{round}(z)$;\quad $y^{(2)}\gets\operatorname{round}(y)$;\quad $\mathcal{R}_2\gets\sum_{t,\ell}q_\ell z_{\ell,t}$\;
+Tie-break topolojiyi değiştirdi mi: $z^{(2)}\ne z^{(1)}$\;
+\end{algorithm}
+
+\textbf{Akış:} Aşama-1 topolojisinden aramaya başlanır $\rightarrow$ maliyet
+ve küçük ağırlıklı risk birlikte minimize edilir $\rightarrow$ eşit maliyetli
+seçenekler arasında riski düşük topoloji seçilir. Optimal çözülemezse amaç
+$C^{\mathrm{op}}$'ye geri alınır ve yeniden çözülür.
+
+\section{Aşama 2'den Polish'e Geçiş}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Sabit tutulan değer var mı?} Evet; değişken sabitleme
+  \emph{yalnızca} burada yapılır: $z=z^{(2)}$, $y=y^{(2)}$ ($\mathrm{LB}=\mathrm{UB}$)
+  ve $|S_{\mathrm{base}}LS_{i,t}|\le10^{-5}$ MW olan yük atma değişkenleri $0$.
+  \item \textbf{Neden?} \texttt{FeasibilityTol} nedeniyle $LS\approx-10^{-9}$ p.u.
+  olabilir; $c^{\mathrm{LS}}=10^5$ \$/MWh ile bu, değişken başına $\approx0{,}01$ \$
+  sahte kazançtır. Ayrıca $\varepsilon\mathcal{R}$ terimi raporlanan maliyetten
+  çıkarılmalıdır.
+  \item \textbf{Bağlantı nasıl?} Aynı model; topoloji sabit olduğu için problem
+  sürekli bir QP'ye (sabit topolojili DC-OPF) döner ve amaç tekrar
+  $C^{\mathrm{op}}$ olur.
+\end{itemize}
+
+\begin{algorithm}[H]
+\caption{Polish (sabit topolojili yeniden çözüm)}
+\KwInput{Aşama-2 modeli, $z^{(2)}$, $y^{(2)}$}
+\KwOutput{Nihai sürekli çözüm ve $C^{\mathrm{op}}_{\mathrm{final}}$}
+$C^{\mathrm{op}}_{\mathrm{pre}}\gets C^{\mathrm{op}}$; mevcut tüm değerleri ve toleransları sakla\;
+$z\gets z^{(2)}$, $y\gets y^{(2)}$ sabitle; $\mathcal{Z}_0=\{(i,t):|S_{\mathrm{base}}LS_{i,t}|\le10^{-5}\}$ için $LS_{i,t}\gets0$\;
+\texttt{OptimalityTol}$\gets10^{-9}$, \texttt{BarConvTol}$=$\texttt{BarQCPConvTol}$\gets10^{-10}$\;
+Amaç $\gets C^{\mathrm{op}}$; optimize et\;
+\If{durum $\ne$ \texttt{OPTIMAL}}{
+  Sabitlemeleri ve toleransları geri al; saklanan çözümü başlangıç ver; son aşamanın amacıyla tekrar çöz\;
+  \lIf{durum $\ne$ \texttt{OPTIMAL}}{\Return başarısız}
+}
+$C^{\mathrm{op}}_{\mathrm{final}}\gets C^{\mathrm{op}}$;\quad $\Delta C^{\mathrm{pol}}\gets C^{\mathrm{op}}_{\mathrm{final}}-C^{\mathrm{op}}_{\mathrm{pre}}$\;
+Kontrol: $C^{\mathrm{op}}_{\mathrm{final}}\le C^\star_1+\varepsilon_{\$}+10^{-4}$\;
+\end{algorithm}
+
+\section{Özet}
 
 \begin{center}
 \small
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}
-                >{\raggedright\arraybackslash}p{2.6cm}
-                >{\raggedright\arraybackslash}p{4.6cm}
-                >{\raggedright\arraybackslash}p{3.6cm}}
+                >{\raggedright\arraybackslash}p{3.2cm}
+                >{\raggedright\arraybackslash}p{3.6cm}
+                >{\raggedright\arraybackslash}p{3.4cm}}
 \toprule
-Öğe & Aşama 1 & Aşama 2 & Polish\\
+ & Aşama 1 & Aşama 2 & Polish\\
 \midrule
-Amaç fonksiyonu
-& $C^{\mathrm{op}}$
-& \textbf{değişir:} $C^{\mathrm{op}}+\varepsilon\mathcal{R}$
-& $C^{\mathrm{op}}$ (geri döner)\\
-$z_{\ell,t}$ (hat durumu)
-& serbest (ikili)
-& \textbf{serbest}; Aşama-1 değeri yalnızca \emph{başlangıç} (\texttt{Start})
-& \textbf{sabit} ($\mathrm{LB}=\mathrm{UB}$)\\
-$y_{\ell,t}$ (anahtarlama)
-& serbest (ikili)
-& \textbf{serbest}; Aşama-1 değeri yalnızca \emph{başlangıç}
-& \textbf{sabit}\\
-$p_{g,t}$, $\theta_{i,t}$, $f_{\ell,t}$, $q^\pm_{\ell,t}$, $s^{\mathrm{term}}_\ell$
-& serbest
-& serbest; açıkça başlangıç verilmez
-& serbest\\
-$LS_{i,t}$
-& serbest, $[0,D^{\mathrm{pu}}_{i,t}]$
-& serbest, $[0,D^{\mathrm{pu}}_{i,t}]$
-& $\mathcal{Z}_0$'da \textbf{0'a sabit}, diğerleri serbest\\
-Kısıt kümesi
-& Bölüm~\ref{sec:kisitlar}
-& \textbf{aynı}; yeni kısıt yok
-& aynı + yukarıdaki sabitlemeler\\
-Aşama-1 maliyeti $C^\star_1$
-& hesaplanır
-& \textbf{kısıt olarak eklenmez}; yalnızca $\Delta\mathcal{R}^{\mathrm{res}}$ ve sonraki doğrulamada kullanılır
-& doğrulamada: $C^{\mathrm{op}}_{\mathrm{final}}\le C^\star_1+\varepsilon_{\$}$ kontrolü\\
-$\varepsilon$
-& --
-& sabit; yalnızca $q_\ell$, $|\Tset|$, $\varepsilon_{\$}$'a bağlı (Aşama-1 sonucuna bağlı değil)
-& kullanılmaz\\
-Girdi parametreleri ($\tau_t$, $K$, $c^{\mathrm{sw}}$, $c^{\mathrm{LS}}$, $q_\ell$, $D_i$, $\alpha_t$, ramp, limitler)
-& --
-& \textbf{değişmez}
-& değişmez\\
-Çözücü parametreleri (\texttt{MIPGap}, \texttt{MIPGapAbs}, \texttt{FeasibilityTol}, \texttt{IntFeasTol}, \texttt{Seed}, \texttt{Threads})
-& ayarlanır
-& \textbf{değişmez}
-& değişmez\\
-\texttt{DualReductions}
-& gerekirse $0$ yapılır (\texttt{INF\_OR\_UNBD})
-& Aşama 1'deki değer korunur
-& korunur\\
-\texttt{OptimalityTol}, \texttt{BarConvTol}, \texttt{BarQCPConvTol}
-& varsayılan
-& varsayılan
-& \textbf{sıkılaştırılır}: $10^{-9}$, $10^{-10}$, $10^{-10}$\\
+Amaç & $C^{\mathrm{op}}$ & $C^{\mathrm{op}}+\varepsilon\mathcal{R}$ & $C^{\mathrm{op}}$\\
+Problem tipi & MIQP & MIQP & QP\\
+$z,y$ & serbest & serbest (başlangıç $z^{(1)},y^{(1)}$) & sabit ($z^{(2)},y^{(2)}$)\\
+Kısıtlar & (K1)--(K10) & aynı & aynı + sabitlemeler\\
+Önceki aşamadan gelen & -- & başlangıç çözümü & sabit topoloji\\
+Çıktı & $C^\star_1$, $z^{(1)}$ & $z^{(2)}$, $\mathcal{R}_2$ & $C^{\mathrm{op}}_{\mathrm{final}}$\\
 \bottomrule
 \end{tabular}
 \end{center}
-
-Notlar:
-\begin{itemize}[leftmargin=1.5em]
-    \item Aşama 2'de $z,y$ serbest olduğu için tie-break, Aşama-1 topolojisinden
-    farklı bir topoloji seçebilir. Bu durum \texttt{tie\_break\_changed\_topology}
-    ile raporlanır.
-    \item Aşama-1 maliyetinden sapma bir kısıtla değil, $\varepsilon$'un
-    seçimiyle sınırlanır: $\varepsilon\mathcal{R}\le\varepsilon_{\$}$ olduğundan
-    Aşama 2 en fazla yaklaşık $\varepsilon_{\$}=10$ \$ maliyet fedakârlığı yapar.
-    \item Aşama 2 \texttt{OPTIMAL} dönmezse amaç $C^{\mathrm{op}}$'ye geri alınır ve
-    model yeniden çözülür. Bu yedek çözümde de hiçbir değişken sabitlenmez;
-    $z,y$ başlangıç değerleri modelde kaldığı için arama yine Aşama-1
-    topolojisinden başlar.
-\end{itemize}
-
-\subsection*{Sabit topolojili parlatma (polish)}
-
-\textbf{Neden gerekli?} Model \texttt{FeasibilityTol}$=10^{-9}$ ile çözülür.
-Bu tolerans, alt sınırı $0$ olan bir yük atma değişkeninin
-$LS_{i,t}\approx-10^{-9}$ p.u. gibi çok küçük negatif bir değer almasına izin
-verir. Yük atma cezası çok büyük olduğu için bu küçük ihlal amaçta
-ölçülebilir bir ``kazanç'' üretir:
-\[
-10^{-9}\ \text{p.u.}\times S_{\mathrm{base}}\,(100)\times c^{\mathrm{LS}}\,(10^{5})\times\Delta t
-= 0{,}01\ \$ \quad\text{(değişken başına)}.
-\]
-$24\ \text{bus}\times24\ \text{saat}=576$ değişkende bu, toplamda birkaç dolara
-çıkabilir. Bu büyüklük Aşama-2 toleransı $\varepsilon_{\$}=10$ \$ ve
-topolojiler arasındaki maliyet farklarıyla aynı mertebededir. Ayrıca Aşama-2
-amacında $\varepsilon\mathcal{R}$ terimi de vardır. Polish bu iki etkiyi
-temizler: raporlanan maliyet, seçilen topolojinin saf işletme maliyeti olur.
-
-\textbf{Sabitlenen değerler.} Aşama 2'nin (veya yedek Aşama-1 çözümünün)
-nihai değerleri $z^\star_{\ell,t}$, $y^\star_{\ell,t}$ ve
-$LS^{(2)}_{i,t}$ olsun. Sayısal olarak sıfır olan yük atma kümesi:
-\[
-\mathcal{Z}_0=\left\{(i,t)\in\B\times\Tset:\ \left|S_{\mathrm{base}}\,LS^{(2)}_{i,t}\right|\le10^{-5}\ \text{MW}\right\}.
-\]
-\begin{center}
-\begin{tabular}{lll}
-\toprule
-Değişken & Polish'te & Nasıl\\
-\midrule
-$z_{\ell,t}$ & sabit & $\mathrm{LB}=\mathrm{UB}=\operatorname{round}(z^\star_{\ell,t})$\\
-$y_{\ell,t}$ & sabit & $\mathrm{LB}=\mathrm{UB}=\operatorname{round}(y^\star_{\ell,t})$\\
-$LS_{i,t},\ (i,t)\in\mathcal{Z}_0$ & sabit ($0$) & $\mathrm{UB}=0$ (LB zaten $0$)\\
-$LS_{i,t},\ (i,t)\notin\mathcal{Z}_0$ & serbest & $0\le LS_{i,t}\le D^{\mathrm{pu}}_{i,t}$\\
-$p_{g,t},\ \theta_{i,t},\ f_{\ell,t},\ q^\pm_{\ell,t}$ & serbest & orijinal sınırlar\\
-$s^{\mathrm{term}}_\ell$ & serbest & $z$ sabit olduğu için $|z^\star_{\ell,t_{|\Tset|}}-z^{\mathrm{term}}|$ değerini alır\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{Polish problemi.}
-\begin{align*}
-\min\quad & C^{\mathrm{gen}}(p) + C^{\mathrm{LS}}(LS)
-+ \underbrace{c^{\mathrm{sw}}\textstyle\sum_{\ell,t}y^\star_{\ell,t}
-\;(+\,c^{\mathrm{sw}}\sum_\ell s^{\mathrm{term}}_\ell)}_{\text{sabit}}\\
-\text{s.t.}\quad & \text{Bölüm~\ref{sec:kisitlar}'deki tüm kısıtlar, } z=z^\star,\ y=y^\star,\\
-& LS_{i,t}=0,\quad \forall(i,t)\in\mathcal{Z}_0 .
-\end{align*}
-Amaçta $\varepsilon\mathcal{R}$ terimi \emph{yoktur}; $z$ sabit olduğundan
-$\mathcal{R}$ zaten sabittir. $z$ sabitlenince kısıtlar şöyle sadeleşir:
-\begin{itemize}[leftmargin=1.5em]
-    \item $z^\star_{\ell,t}=1$: $f_{\ell,t}=\widehat{f}_{\ell,t}$ (DC eşitliği) ve
-    $|f_{\ell,t}|\le\overline{F}_\ell/S_{\mathrm{base}}$;
-    \item $z^\star_{\ell,t}=0$: $f_{\ell,t}=0$, uç açıları birbirinden bağımsız
-    (Big-$M$ bağlayıcı değil);
-    \item XOR, $K$, risk bütçesi, simetri ve statik topoloji kısıtları yalnızca
-    sabitlerden oluşur ve $z^\star,y^\star$ uygun bir çözümden geldiği için
-    otomatik sağlanır;
-    \item connectivity akışları yalnızca $z^\star_{\ell,t}=1$ hatlarda taşınır;
-    maliyeti etkilemez.
-\end{itemize}
-Böylece polish problemi, saatleri yalnızca ramp kısıtlarıyla birbirine
-bağlanan, sabit topolojili 24 saatlik bir \emph{konveks QP} (DC-OPF) olur.
-Sıkı toleranslarla çözülür: \texttt{OptimalityTol}$=10^{-9}$,
-\texttt{BarConvTol}$=$\texttt{BarQCPConvTol}$=10^{-10}$.
-
-\textbf{Raporlama.} Polish öncesi maliyet $C^{\mathrm{op}}_{\mathrm{pre}}$
-saklanır. Polish sonrası işletme maliyeti $C^{\mathrm{op}}_{\mathrm{final}}$ ve
-fark $\Delta C^{\mathrm{pol}}=C^{\mathrm{op}}_{\mathrm{final}}-C^{\mathrm{op}}_{\mathrm{pre}}$
-(\texttt{Polish Cost Change \$}) raporlanır. Kilitlenen $LS$ sayısı
-$|\mathcal{Z}_0|$ de kaydedilir. Polish başarılıysa doğrulamada beklenen
-çözücü amacı $C^{\mathrm{op}}_{\mathrm{final}}$'dır ($\varepsilon\mathcal{R}$
-eklenmez). Maliyet sınırı kontrolü
-$C^{\mathrm{op}}_{\mathrm{final}}\le C^\star_1+\varepsilon_{\$}$ de polish
-sonrası maliyetle yapılır.
-
-\textbf{Başarısızlık durumunda kurtarma.} Polish \texttt{OPTIMAL} dönmezse
-bütün sabitlemeler ve toleranslar geri alınır. Saklanan değişken değerleri
-başlangıç çözümü olarak verilir ve model son aşamanın amacıyla yeniden
-çözülür: Aşama 2 optimal ise $C^{\mathrm{op}}+\varepsilon\mathcal{R}$, değilse
-$C^{\mathrm{op}}$. Bu durumda polish uygulanmamış sayılır.
-
-\section{Model Kısıtları}
-\label{sec:kisitlar}
-
-\subsection{Generatör sınırları ve slack açısı}
-\[
-\frac{P_g^{\min}}{S_{\mathrm{base}}}
-\le p_{g,t}
-\le
-\frac{P_g^{\max}}{S_{\mathrm{base}}},
-\qquad
-\theta_{r,t}=0,
-\qquad
-\forall g,t.
-\]
-
-\subsection{Hat kapasitesi}
-\[
--\frac{\overline{F}_\ell}{S_{\mathrm{base}}}z_{\ell,t}
-\le f_{\ell,t}
-\le
-\frac{\overline{F}_\ell}{S_{\mathrm{base}}}z_{\ell,t},
-\qquad \forall \ell,t.
-\]
-
-\subsection{\texorpdfstring{Switchable DC güç akışı (Big-$M$)}{Switchable DC güç akışı (Big-M)}}
-
-Hat $\ell=(i,j)$ için DC akış ifadesi, seçilen tap gösterimine göre:
-\[
-\widehat{f}_{\ell,t}=
-\begin{cases}
-\dfrac{\theta_{i,t}/\tau^{\mathrm{tap}}_\ell-\theta_{j,t}}{x_\ell}, & \texttt{legacy} \text{ (varsayılan)},\\[2ex]
-\dfrac{\theta_{i,t}-\theta_{j,t}}{x_\ell\,\tau^{\mathrm{tap}}_\ell}, & \texttt{matpower}.
-\end{cases}
-\]
-\begin{align}
-f_{\ell,t}-\widehat{f}_{\ell,t} &\le M_\ell(1-z_{\ell,t}),\\
-f_{\ell,t}-\widehat{f}_{\ell,t} &\ge -M_\ell(1-z_{\ell,t}),
-\end{align}
-\[
-M_\ell=
-\begin{cases}
-\dfrac{\pi/|\tau^{\mathrm{tap}}_\ell|+\pi}{|x_\ell|}+\dfrac{\overline{F}_\ell}{S_{\mathrm{base}}}, & \texttt{legacy},\\[2ex]
-\dfrac{2\pi}{|x_\ell|\,|\tau^{\mathrm{tap}}_\ell|}+\dfrac{\overline{F}_\ell}{S_{\mathrm{base}}}, & \texttt{matpower}.
-\end{cases}
-\]
-
-\subsection{Sıfır riskli hatların açık tutulması}
-\texttt{force\_zero\_risk\_lines\_open=True} ise, \emph{tüm} metriklerde riski
-sıfır olan hatlar her saat devrede tutulur:
-\[
-q_\ell = 0 \;\land\; q^m_\ell=0\ \ \forall m\in\Mset^{\mathrm{ek}}
-\quad\Longrightarrow\quad
-z_{\ell,t}=1,\qquad\forall t.
-\]
-
-\subsection{Anahtarlama olayı (XOR lineerleştirmesi)}
-$z_{\ell,t_0}\equiv z_{\ell,0}$ (verilen başlangıç durumu) olmak üzere,
-her $\ell$ ve $t$ için $y_{\ell,t}=|z_{\ell,t}-z_{\ell,t-1}|$:
-\begin{align}
-y_{\ell,t} &\ge z_{\ell,t}-z_{\ell,t-1}, &
-y_{\ell,t} &\ge z_{\ell,t-1}-z_{\ell,t},\\
-y_{\ell,t} &\le z_{\ell,t}+z_{\ell,t-1}, &
-y_{\ell,t} &\le 2-z_{\ell,t}-z_{\ell,t-1}.
-\end{align}
-
-\subsection{\texorpdfstring{Saatlik en fazla $K$ kapalı hat}{Saatlik en fazla K kapalı hat}}
-\[
-\sum_{\ell\in\Lset}(1-z_{\ell,t}) \le K,
-\qquad \forall t.
-\]
-
-\subsection{Saatlik yangın riski bütçesi}
-\[
-\sum_{\ell\in\Lset} q_\ell\, z_{\ell,t}
-\le
-(1-\tau_t)\sum_{\ell\in\Lset} q_\ell,
-\qquad \forall t.
-\]
-Robust modda her ek metrik $m\in\Mset^{\mathrm{ek}}$ için aynı hedef eş
-zamanlı sağlanır:
-\[
-\sum_{\ell\in\Lset} q^m_\ell\, z_{\ell,t}
-\le
-(1-\tau_t)\sum_{\ell\in\Lset} q^m_\ell,
-\qquad \forall m,t.
-\]
-Saatlik hedef profili verilmemişse $\tau_t=\tau$; verilmişse
-$\tau_t=\min\{1,\ \tau\, h_t\}$ ($h_t$: saatlik çarpan).
-
-\subsection{Connectivity (tek-ürünlü akış)}
-\begin{align}
-q^+_{\ell,t}+q^-_{\ell,t} &\le (|\B|-1)\,z_{\ell,t}, && \forall \ell,t,\\
-\sum q^{\mathrm{out}}_{r,t}-\sum q^{\mathrm{in}}_{r,t} &= |\B|-1, && \forall t,\\
-\sum q^{\mathrm{in}}_{i,t}-\sum q^{\mathrm{out}}_{i,t} &= 1, && \forall i\in\B\setminus\{r\},\ t.
-\end{align}
-Burada $\ell=(i,j)$ için $q^+_{\ell,t}$ $i\to j$, $q^-_{\ell,t}$ $j\to i$
-yönündedir. Bu kısıtlar her saatte tüm bus'ların slack bus'a bağlı kalmasını
-(islanding olmamasını) zorlar.
-
-\subsection{Bus güç dengesi ve yük atma}
-\[
-D_{i,t}^{\mathrm{pu}} = \frac{D_i\,\alpha_t}{S_{\mathrm{base}}},
-\qquad
-\sum_{g\in\Gset_i} p_{g,t} + LS_{i,t} - D_{i,t}^{\mathrm{pu}}
-=
-\sum_{\ell\in\Lset_i} a_{i\ell}\, f_{\ell,t},
-\qquad
-0\le LS_{i,t}\le D_{i,t}^{\mathrm{pu}}.
-\]
-
-\subsection{Ramp kısıtları}
-Ramp limiti tanımlı generatörler için (hidro ve senkron kompansatörde yoktur):
-\[
-p_{g,t}-p_{g,t-1}\le \frac{RU_g}{S_{\mathrm{base}}},
-\qquad
-p_{g,t-1}-p_{g,t}\le \frac{RD_g}{S_{\mathrm{base}}},
-\qquad \forall g,\ t>t_1 .
-\]
-
-\subsection{Opsiyonel kısıtlar}
-
-\textbf{Paralel hat simetrisi} (\texttt{break\_parallel\_symmetry=True}):
-Uçları, $x$, tap, limit ve tüm risk skorları aynı olan hatlar bir grup
-$P=(\ell_1,\dots,\ell_n)\in\mathcal{P}$ oluşturur. Grupta
-``düşük indisli hat önce kapanır'' sıralaması eklenir:
-\[
-z_{\ell_k,t}\le z_{\ell_{k+1},t},
-\qquad k=1,\dots,n-1,\ \forall t.
-\]
-Özdeş hatlar arasındaki keyfi seçimi kaldırır; maliyet, risk ve $K$
-açısından kayıpsızdır.
-
-\textbf{Statik topoloji} (\texttt{static\_topology=True}):
-\[
-z_{\ell,t}=z_{\ell,t_1},\qquad \forall \ell,\ t>t_1 .
-\]
-
-\textbf{Gün sonu geri dönüş} ($z^{\mathrm{term}}$ verilmişse):
-\[
-s^{\mathrm{term}}_\ell \ge z_{\ell,t_{|\Tset|}}-z^{\mathrm{term}},
-\qquad
-s^{\mathrm{term}}_\ell \ge z^{\mathrm{term}}-z_{\ell,t_{|\Tset|}},
-\qquad \forall\ell .
-\]
-
-\section{Pseudocode}
-
-\begin{algorithm}[H]
-\caption{QGIS risk skorlarının hatlara eşlenmesi ve normalizasyon}
-\KwInput{Risk CSV dosyası, MATPOWER hat listesi $\Lset$, metrik adı}
-\KwOutput{Risk eşleme tablosu ve $\{q_\ell\}_{\ell\in\Lset}$}
-
-Metrik adını doğrula; metrik için CSV sütununu (ve varsa bölen sütunu) seç\;
-CSV'yi oku; gerekli sütunların varlığını kontrol et\;
-CSV satır sayısı $\ne|\Lset|$ ise hata üret\;
-Risk sütununda NaN veya negatif değer varsa hata üret\;
-\eIf{metrikte bölen sütun varsa (\texttt{cum\_filled})}{
-    $R_\ell \gets$ risk / bölen (bölen $>0$ değilse $0$)\;
-}{
-    $R_\ell \gets$ risk sütunu\;
-}
-\ForEach{$(\ell,\text{CSV satırı})$ çiftini sırayla}{
-    QGIS uçlarını $(\text{From\_Bus}-100,\ \text{To\_Bus}-100)$ olarak al\;
-    Uçlar MATPOWER hattının uçlarıyla (iki yönde de) eşleşmiyorsa hata üret\;
-    $M_\ell\gets 1$ (veya verilmişse sonuç modifikatörü sütunu)\;
-    $Q_\ell\gets R_\ell M_\ell$\;
-    Veri kapsamı (\texttt{bres\_vfrac}) $<0{,}95$ ise düşük kapsam olarak işaretle\;
-}
-$\sum_\ell Q_\ell\le 0$ ise hata üret\;
-$q_\ell\gets Q_\ell/\sum_j Q_j$\;
-$\left|\sum_\ell q_\ell - 1\right|>10^{-10}$ ise hata üret\;
-\Return eşleme tablosu, $\{q_\ell\}$\;
-\end{algorithm}
-
-\begin{algorithm}[H]
-\caption{Girdi doğrulama ve ön işleme}
-\KwInput{Bus, generatör, hat, yük, maliyet, risk, ramp ve senaryo parametreleri}
-\KwOutput{Doğrulanmış kümeler ve senaryo verisi}
-
-\texttt{dc\_tap\_convention} $\in\{\texttt{legacy},\texttt{matpower}\}$ olduğunu doğrula\;
-$\B,\Gset,\Lset$ listelerini oluştur; boş küme varsa hata üret\;
-$r\in\B$ ve $S_{\mathrm{base}}>0$, sonlu olduğunu doğrula\;
-Saatleri yük profili anahtarlarından sırala; her saat tam sayı ve $\alpha_t>0$, sonlu olmalı\;
-$K$ tam sayı ve $0\le K\le|\Lset|$ olduğunu doğrula\;
-$\tau\in[0,1]$, $c^{\mathrm{sw}}\ge 0$, $c^{\mathrm{LS}}>0$, $\Delta t>0$ olduğunu doğrula\;
-$z_{\ell,0}\in\{0,1\}$; $z^{\mathrm{term}}\in\{\text{yok},0,1\}$ olduğunu doğrula\;
-\texttt{MIPGap}, \texttt{MIPGapAbs}, $\varepsilon_{\$}\ge 0$ ve sonlu; \texttt{Threads}$\ge0$ olduğunu doğrula\;
-
-\eIf{saatlik hedef profili verilmişse}{
-    Her $t$ için $\tau_t$ tanımlı ve $\tau_t\in[0,1]$ olmalı\;
-}{
-    $\tau_t\gets\tau,\ \forall t$\;
-}
-
-Hat verisini kopyala; varsa limit override değerlerini ($>0$, sonlu) uygula\;
-Risk sözlüğünde bilinmeyen hat varsa hata üret\;
-\ForEach{$\ell\in\Lset$}{
-    Eksik riski $0$ kabul et; $q_\ell\ge 0$ ve sonlu olmalı\;
-}
-$\sum_\ell q_\ell\le 0$ ise hata üret\;
-\ForEach{ek metrik $m\in\Mset^{\mathrm{ek}}$}{
-    Aynı kontrolleri $q^m_\ell$ için uygula; $\sum_\ell q^m_\ell>0$ olmalı\;
-}
-Sıfır riskli hatları belirle: $q_\ell=0$ ve tüm $m$ için $q^m_\ell=0$\;
-Her bus için bağlı generatör listesini oluştur; geçersiz bus varsa hata üret\;
-\end{algorithm}
-
-\begin{algorithm}[H]
-\caption{Optimizasyon modelinin kurulması: değişkenler ve ağ kısıtları}
-\KwInput{Doğrulanmış sistem verisi}
-\KwOutput{Değişkenler, generatör, slack, hat ve connectivity kapasite kısıtları}
-
-Gurobi modelini oluştur\;
-Parametreler: \texttt{MIPGap}, \texttt{MIPGapAbs}, \texttt{FeasibilityTol}$=10^{-9}$,
-\texttt{IntFeasTol}$=10^{-9}$, \texttt{Seed}, (varsa) \texttt{Threads}\;
-
-Değişkenleri oluştur: $p_{g,t}$, $\theta_{i,t}\in[-\pi,\pi]$, $f_{\ell,t}$,
-$LS_{i,t}\ge0$, $z_{\ell,t}\in\{0,1\}$, $y_{\ell,t}\in\{0,1\}$\;
-\lIf{$z^{\mathrm{term}}$ verilmişse}{$s^{\mathrm{term}}_\ell\in[0,1]$ oluştur}
-\lIf{connectivity aktifse}{$q^\pm_{\ell,t}\in[0,|\B|-1]$ oluştur}
-
-\ForEach{$g\in\Gset$}{
-    $P_g^{\min}>P_g^{\max}$ ise hata üret\;
-    Her $t$ için $p_{g,t}$ alt/üst sınırlarını p.u. cinsinden ata\;
-}
-\lForEach{$t\in\Tset$}{$\theta_{r,t}=0$ ekle}
-
-\ForEach{$\ell=(i,j)\in\Lset$}{
-    Tap $=0$ ise $1$ al; $\overline{F}_\ell>0$ ve $|x_\ell|>10^{-12}$ olduğunu doğrula\;
-    Tap gösterimine göre $M_\ell$'yi hesapla\;
-    \ForEach{$t\in\Tset$}{
-        Kapasite kısıtlarını $\pm\overline{F}_\ell z_{\ell,t}/S_{\mathrm{base}}$ ile ekle\;
-        $\widehat{f}_{\ell,t}$'yi kur; Big-$M$ akış eşitsizliklerini ekle\;
-        \If{sıfır riskli hatlar açık tutuluyorsa ve $\ell$ sıfır riskliyse}{
-            $z_{\ell,t}=1$ ekle\;
-        }
-        \lIf{connectivity aktifse}{$q^+_{\ell,t}+q^-_{\ell,t}\le(|\B|-1)z_{\ell,t}$ ekle}
-    }
-}
-
-\end{algorithm}
-
-\begin{algorithm}[H]
-\caption{Optimizasyon modelinin kurulması (devam): zamanlar arası, risk ve denge kısıtları}
-\KwInput{Algoritma 3'te oluşturulan değişkenler ve kısıtlar}
-\KwOutput{Tamamlanmış Gurobi MIQP modeli, $C^{\mathrm{op}}$ ve $\mathcal{R}$ ifadeleri}
-
-\ForEach{$\ell\in\Lset$}{
-    İlk saat için $z_{\ell,0}$ ile XOR kısıtlarını ekle\;
-    Her $t>t_1$ için $z_{\ell,t}$ ve $z_{\ell,t-1}$ arasında XOR kısıtlarını ekle\;
-}
-\lForEach{$t\in\Tset$}{$\sum_\ell(1-z_{\ell,t})\le K$ ekle}
-
-\lIf{statik topoloji}{her $\ell$, $t>t_1$ için $z_{\ell,t}=z_{\ell,t_1}$ ekle}
-\If{paralel simetri kırma aktifse}{
-    Hatları (uçlar, $x$, tap, limit, $q_\ell$, $q^m_\ell$) imzasına göre grupla\;
-    Her grupta ardışık $(\ell_k,\ell_{k+1})$ ve her $t$ için $z_{\ell_k,t}\le z_{\ell_{k+1},t}$ ekle\;
-}
-\If{$z^{\mathrm{term}}$ verilmişse}{
-    Her $\ell$ için iki $s^{\mathrm{term}}_\ell$ alt sınır kısıtını ekle\;
-}
-
-\ForEach{$t\in\Tset$}{
-    $\sum_\ell q_\ell z_{\ell,t}\le(1-\tau_t)\sum_\ell q_\ell$ ekle\;
-    \lForEach{$m\in\Mset^{\mathrm{ek}}$}{$\sum_\ell q^m_\ell z_{\ell,t}\le(1-\tau_t)\sum_\ell q^m_\ell$ ekle}
-}
-
-\If{connectivity aktifse}{
-    \ForEach{$t\in\Tset$}{
-        Her hat için $q^+$'yı $i$'den çıkan/$j$'ye giren, $q^-$'yı $j$'den çıkan/$i$'ye giren olarak say\;
-        Kök bus: çıkan $-$ giren $=|\B|-1$; diğer bus'lar: giren $-$ çıkan $=1$ ekle\;
-    }
-}
-
-\ForEach{$t\in\Tset$}{
-    \ForEach{$i\in\B$}{
-        $D^{\mathrm{pu}}_{i,t}\gets D_i\alpha_t/S_{\mathrm{base}}$; $LS_{i,t}$ üst sınırını $D^{\mathrm{pu}}_{i,t}$ yap\;
-        $\sum_{g\in\Gset_i}p_{g,t}+LS_{i,t}-D^{\mathrm{pu}}_{i,t}=\sum_{\ell\in\Lset_i}a_{i\ell}f_{\ell,t}$ ekle\;
-    }
-}
-
-\ForEach{$t>t_1$}{
-    \ForEach{$g\in\Gset$}{
-        \lIf{$RU_g$ tanımlıysa}{ramp-up kısıtını ekle}
-        \lIf{$RD_g$ tanımlıysa}{ramp-down kısıtını ekle}
-    }
-}
-
-$C^{\mathrm{gen}}$ (ile $\Delta t$), $C^{\mathrm{sw}}$ (varsa $s^{\mathrm{term}}$ dahil), $C^{\mathrm{LS}}$ ve $\mathcal{R}$ ifadelerini oluştur\;
-$C^{\mathrm{op}}\gets C^{\mathrm{gen}}+C^{\mathrm{sw}}+C^{\mathrm{LS}}$\;
-\end{algorithm}
-
-\begin{algorithm}[H]
-\caption{İki aşamalı (lexicographic) çözüm ve parlatma}
-\KwInput{Kurulmuş model, $C^{\mathrm{op}}$, $\mathcal{R}$}
-\KwOutput{Nihai $z,y$ ve sürekli çözüm, ya da başarısızlık sonucu}
-
-\Comment*[l]{Aşama 1}
-Amaç $\min C^{\mathrm{op}}$; modeli optimize et\;
-\If{durum \texttt{INF\_OR\_UNBD}}{
-    \texttt{DualReductions}$\gets0$; yeniden optimize et\;
-}
-\If{durum $\ne$ \texttt{OPTIMAL}}{
-    \Return başarısız (\texttt{proven\_infeasible} yalnızca durum \texttt{INFEASIBLE} ise doğru)\;
-}
-$C^\star_1$, alt sınır, MIP gap, süre, düğüm sayısı ve $\mathcal{R}_1$'i kaydet\;
-Aşama-1 topolojisini $z^{(1)}$ olarak sakla\;
-
-\Comment*[l]{Aşama 2}
-\eIf{tie-break aktifse}{
-    $\varepsilon\gets\varepsilon_{\$}/\max\{(\sum_\ell q_\ell)|\Tset|,10^{-12}\}$\;
-    $\Delta\mathcal{R}^{\mathrm{res}}\gets(\texttt{MIPGap}\,|C^\star_1|+\texttt{MIPGapAbs})/\varepsilon$\;
-    $z$ ve $y$ için Aşama-1 çözümünü başlangıç (warm start) olarak ver\;
-    \Comment*[l]{$z,y$ sabitlenmez; kısıt eklenmez; $C^\star_1$ kısıt değildir}
-    Amaç $\min C^{\mathrm{op}}+\varepsilon\mathcal{R}$; optimize et\;
-    \eIf{durum $=$ \texttt{OPTIMAL}}{
-        Aşama 2 optimal olarak işaretle\;
-    }{
-        Amacı $\min C^{\mathrm{op}}$'ye geri al; optimize et\Comment*[r]{yedek; sabitleme yok}
-        \lIf{durum $\ne$ \texttt{OPTIMAL}}{\Return başarısız}
-        Aşama 2 optimal değil olarak işaretle\;
-    }
-    $\mathcal{R}_2$'yi kaydet\;
-}{
-    Aşama-1 sonuçlarını kullan\;
-}
-
-\Comment*[l]{Sabit topolojili parlatma}
-\lIf{polish aktifse}{Algoritma~6'yı çalıştır; başarısızsa \Return başarısız}
-
-$z_{\ell,t}$ ve $y_{\ell,t}$'yi en yakın tam sayıya yuvarla\;
-Seçilen hatları, kapalı saat sayılarını ve tie-break'in topolojiyi değiştirip değiştirmediğini belirle\;
-\lIf{$z^{\mathrm{term}}$ verilmişse}{$s^{\mathrm{term}}_\ell\gets|z_{\ell,t_{|\Tset|}}-z^{\mathrm{term}}|$}
-\end{algorithm}
-
-\begin{algorithm}[H]
-\caption{Sabit topolojili parlatma (polish)}
-\KwInput{Aşama 2 (veya yedek Aşama 1) sonrası çözülmüş model; Aşama-2 optimal bayrağı}
-\KwOutput{Parlatılmış sürekli çözüm, \texttt{polish\_applied}, $|\mathcal{Z}_0|$, $\Delta C^{\mathrm{pol}}$; ya da başarısızlık}
-
-\Comment*[l]{1. Mevcut durumu kaydet}
-$C^{\mathrm{op}}_{\mathrm{pre}}\gets C^{\mathrm{op}}$'nin mevcut değeri\;
-\eIf{tie-break aktif \textbf{ve} Aşama 2 optimal}{
-    $J^{\text{son}}\gets C^{\mathrm{op}}+\varepsilon\mathcal{R}$\Comment*[r]{kurtarmada kullanılacak amaç}
-}{
-    $J^{\text{son}}\gets C^{\mathrm{op}}$\;
-}
-\ForEach{$\ell\in\Lset,\ t\in\Tset$}{
-    $\bar z_{\ell,t}\gets\operatorname{round}(z_{\ell,t})$;\quad $\bar y_{\ell,t}\gets\operatorname{round}(y_{\ell,t})$\;
-}
-$\mathcal{Z}_0\gets\{(i,t):\ |S_{\mathrm{base}}\,LS_{i,t}|\le10^{-5}\ \text{MW}\}$\;
-\lForEach{$(i,t)\in\mathcal{Z}_0$}{$\overline{u}_{i,t}\gets$ $LS_{i,t}$'nin mevcut üst sınırı ($=D^{\mathrm{pu}}_{i,t}$)}
-Modeldeki \emph{tüm} değişkenlerin mevcut değerlerini $\mathbf{x}^{\text{kayıt}}$ olarak sakla\;
-(\texttt{OptimalityTol}, \texttt{BarConvTol}, \texttt{BarQCPConvTol}) değerlerini sakla\;
-
-\Comment*[l]{2. Topolojiyi ve sıfır yük atmayı sabitle}
-\ForEach{$\ell\in\Lset,\ t\in\Tset$}{
-    $z_{\ell,t}.\mathrm{LB}\gets\bar z_{\ell,t}$;\quad $z_{\ell,t}.\mathrm{UB}\gets\bar z_{\ell,t}$\;
-    $y_{\ell,t}.\mathrm{LB}\gets\bar y_{\ell,t}$;\quad $y_{\ell,t}.\mathrm{UB}\gets\bar y_{\ell,t}$\;
-}
-\lForEach{$(i,t)\in\mathcal{Z}_0$}{$LS_{i,t}.\mathrm{UB}\gets0$ (LB zaten $0$; değişken $0$'a kilitlenir)}
-
-\Comment*[l]{3. Sıkı toleranslarla sabit topolojili QP'yi çöz}
-\texttt{OptimalityTol}$\gets10^{-9}$;\quad \texttt{BarConvTol}$\gets10^{-10}$;\quad \texttt{BarQCPConvTol}$\gets10^{-10}$\;
-Amaç $\min C^{\mathrm{op}}$ ($\varepsilon\mathcal{R}$ terimi \emph{yok}); optimize et\;
-
-\eIf{durum $=$ \texttt{OPTIMAL}}{
-    \texttt{polish\_applied}$\gets$\texttt{True};\quad $n^{\mathrm{LS}}_{\text{kilit}}\gets|\mathcal{Z}_0|$\;
-    \Comment*[l]{Sabitlemeler ve sıkı toleranslar modelde kalır}
-}{
-    \Comment*[l]{4. Kurtarma: polish'i geri al ve eski çözümü geri getir}
-    $s^{\text{hata}}\gets$ çözücü durumu\;
-    \ForEach{$\ell\in\Lset,\ t\in\Tset$}{
-        $z_{\ell,t}\in[0,1]$, $y_{\ell,t}\in[0,1]$ sınırlarını geri yükle (ikili tip korunur)\;
-    }
-    \lForEach{$(i,t)\in\mathcal{Z}_0$}{$LS_{i,t}.\mathrm{UB}\gets\overline{u}_{i,t}$}
-    Saklanan tolerans değerlerini geri yükle\;
-    Tüm değişkenler için başlangıç değeri: $\mathrm{Start}\gets\mathbf{x}^{\text{kayıt}}$\;
-    Amaç $\min J^{\text{son}}$; optimize et\;
-    \eIf{durum $=$ \texttt{OPTIMAL}}{
-        \texttt{polish\_applied}$\gets$\texttt{False};\quad $n^{\mathrm{LS}}_{\text{kilit}}\gets0$\;
-    }{
-        \Return başarısız (``polish (durum $s^{\text{hata}}$) ve kurtarma çözülemedi'')\;
-    }
-}
-
-\Comment*[l]{5. Raporlama için}
-$C^{\mathrm{op}}_{\mathrm{final}}\gets C^{\mathrm{op}}$'nin yeni değeri;\quad
-$\Delta C^{\mathrm{pol}}\gets C^{\mathrm{op}}_{\mathrm{final}}-C^{\mathrm{op}}_{\mathrm{pre}}$\;
-\eIf{\texttt{polish\_applied}}{
-    Doğrulamada beklenen çözücü amacı $\gets C^{\mathrm{op}}_{\mathrm{final}}$\;
-}{
-    Beklenen çözücü amacı $\gets J^{\text{son}}$'un nihai değeri\;
-}
-\end{algorithm}
-
-\begin{algorithm}[H]
-\caption{Saatlik topoloji ve fiziksel sonuçların çıkarılması}
-\KwInput{Nihai çözüm}
-\KwOutput{Karar, topoloji, hat, bus, generatör, yük atma, ramp ve connectivity tabloları}
-
-\ForEach{$t\in\Tset$}{
-    Kapalı ve aktif hat kümelerini belirle\;
-    Aktif hatlardan bağlı bileşenleri (DFS) hesapla\;
-    \lIf{connectivity aktif olduğu halde bileşen sayısı $>1$}{çalışma zamanı hatası üret}
-    Her hat için önceki durum, $z$, $y$, anahtarlama maliyeti ve uygunluk bilgisini kaydet\;
-    \lIf{connectivity aktifse}{yapay akışları kaydet}
-}
-\ForEach{$\ell\in\Lset$}{
-    24 saatlik durum dizisini, devre dışı saatleri, durum değişim sayısını,
-    anahtarlama olay sayısını ve gün sonu olayını hesapla\;
-}
-
-\ForEach{$t\in\Tset$}{
-    Toplam yük, üretim, yük atma (ham ve $10^{-5}$ MW altı temizlenmiş) ve servis edilen yükü hesapla\;
-    Saatlik üretim ($\Delta t$ dahil), anahtarlama ve yük atma maliyetini hesapla\;
-    Kalan risk payı $\sum_\ell q_\ell z_{\ell,t}/\sum_\ell q_\ell$ ve risk azaltma oranını hesapla\;
-    Risk hedefinin $10^{-9}$ toleransla sağlandığını kontrol et\;
-    \lForEach{$m\in\Mset^{\mathrm{ek}}$}{ek metriğin kalan risk payını ve azaltma oranını hesapla}
-    \ForEach{$\ell\in\Lset$}{
-        Akışı MW'a çevir; yüklenme yüzdesini hesapla ve kaydet\;
-    }
-    \ForEach{$i\in\B$}{
-        Bus üretimi, talebi, yük atması, net çıkışı ve nodal denge residual'ını
-        (ham $LS$ ile) hesapla; LMP alanını boş bırak\;
-    }
-    \lForEach{$g\in\Gset$}{üretimi MW cinsinden kaydet}
-}
-Her $g$ ve ardışık saat çifti için $\Delta p$ ve ramp ihlallerini hesapla\;
-\end{algorithm}
-
-\begin{algorithm}[H]
-\caption{Sayısal ve operasyonel doğrulama}
-\KwInput{Nihai çözüm ve sonuç tabloları}
-\KwOutput{Validation ve run summary tabloları, sonuç sözlüğü}
-
-Toplam üretim, anahtarlama (gün sonu dahil) ve yük atma maliyetlerini topla\;
-Ham çözücü değerleriyle $C^{\mathrm{op}}_{\mathrm{final}}$'ı hesapla\;
-Maliyet sınırı: $C^{\mathrm{op}}_{\mathrm{final}}\le C^\star_1+\varepsilon_{\$}+10^{-4}$ mi\;
-Beklenen çözücü amacı: Aşama 2 optimal ve polish yoksa $C^{\mathrm{op}}_{\mathrm{final}}+\varepsilon\mathcal{R}$, aksi halde $C^{\mathrm{op}}_{\mathrm{final}}$\;
-İkincil amaç tutarlılığı: $|\texttt{ObjVal}-\text{beklenen}|\le10^{-4}$ mi\;
-Tie-break risk iyileşmesini $(\mathcal{R}_1-\mathcal{R}_{\mathrm{final}})/\mathcal{R}_1$ olarak hesapla\;
-
-Maksimum saatlik güç uyumsuzluğu ve nodal residual'ı hesapla\;
-Maksimum generatör, yük atma sınırı ve aktif hat limiti ihlallerini hesapla\;
-Kapalı hatlardaki maksimum mutlak akışı hesapla\;
-Maksimum ramp-up / ramp-down ihlallerini hesapla\;
-Herhangi bir saatteki maksimum kapalı hat sayısını hesapla\;
-Tüm saatlerde ana ve ek metrik risk hedeflerinin sağlandığını kontrol et\;
-Sıfır riskli olup kapatılmış hat-saat sayısını hesapla\;
-
-\eIf{tüm residual ve ihlaller toleransların altında \textbf{ve}
-maliyet sınırı sağlanmış \textbf{ve} ikincil amaç tutarlı \textbf{ve}
-kapalı hat sayısı $\le K$ \textbf{ve} tüm risk hedefleri sağlanmış \textbf{ve}
-(sıfır risk zorlaması yoksa veya sıfır riskli kapalı hat yoksa)}{
-    \texttt{numerical\_validation\_passed} $\gets$ \texttt{True}\;
-}{
-    \texttt{numerical\_validation\_passed} $\gets$ \texttt{False}\;
-}
-\[
-\texttt{operationally\_acceptable}
-=
-\texttt{numerical\_validation\_passed}
-\land
-\texttt{all\_hours\_connected}.
-\]
-Validation, run summary ve tüm sonuç tablolarını döndür\;
-\end{algorithm}
-
-\begin{algorithm}[H]
-\caption{Deney koşucusu (\texttt{run\_risk\_constraint\_experiments\_claude.py})}
-\KwInput{\texttt{RUN\_MODE}, case24 dosyası, 5 temsili gün profili, risk CSV}
-\KwOutput{Senaryo bazlı ve yıl ağırlıklı sonuç tabloları}
-
-case24 verisini yükle (ramp limiti $=$ ramp hızı $\times60$ dk)\;
-\texttt{RUN\_MODE}'a göre ızgarayı seç: temsili günler, metrikler, $\tau$, $K$, $c^{\mathrm{sw}}$, stres, topoloji modu, robust bayrağı\;
-\ForEach{stres, metrik, temsili gün}{
-    $K=0$, $\tau=0$ ile tüm hatlar açık referans senaryosunu ekle\;
-}
-\ForEach{ızgaradaki her kombinasyon}{
-    \lIf{robust ve $\tau=0$}{atla}
-    $K$, $\tau$, $c^{\mathrm{sw}}$, stres, topoloji ve robust bilgisiyle senaryo ekle\;
-}
-\ForEach{senaryo}{
-    Temsili gün profilini ve gün ağırlığını $w_d$ al\;
-    $\alpha_t\gets$ yük faktörü$_t\times$ stres\;
-    Ana metrik için Algoritma~1 ile $q_\ell$'yi hesapla\;
-    \lIf{robust}{$\Mset^{\mathrm{ek}}\gets\{\texttt{cum},\texttt{mean},\texttt{max}\}\setminus\{\text{ana metrik}\}$ için $q^m_\ell$'yi hesapla}
-    Modeli çağır: $z_{\ell,0}=1$, $c^{\mathrm{LS}}=10^5$, $\Delta t=1$, sıfır risk zorlaması ve connectivity açık,
-    \texttt{MIPGap}$=10^{-9}$, \texttt{MIPGapAbs}$=10^{-6}$, $\varepsilon_{\$}=10$, polish ve simetri kırma açık, tap $=$ \texttt{legacy}\;
-    Sonuçları ve hat durumlarını kaydet; çözülemeyen senaryoyu durumu ile kaydet\;
-}
-Ekonomik OTS ($\tau=0$) ve tüm hatlar açık referansına göre ek maliyetleri, yeniden dağıtım payını hesapla\;
-Gün ağırlıklarıyla ($w_d$) yıl ağırlıklı özetleri oluştur\;
-Senaryo içi ve senaryolar arası tutarlılık kontrollerini çalıştır\;
-\end{algorithm}
-
-\section{Doğrulamada Kullanılan Toleranslar}
-
-\begin{center}
-\begin{tabular}{lc}
-\toprule
-Kontrol & Tolerans\\
-\midrule
-Saatlik toplam güç dengesi & $10^{-5}$ MW\\
-Nodal güç dengesi & $10^{-5}$ MW\\
-Yük atma sınırları & $10^{-5}$ MW\\
-Generatör sınırları & $10^{-5}$ MW\\
-Hat limitleri & $10^{-5}$ MW\\
-Kapalı hat akışı & $10^{-5}$ MW\\
-Ramp ihlalleri & $10^{-5}$ MW\\
-Yük atma raporlama temizliği & $10^{-5}$ MW\\
-Risk bütçesi & $10^{-9}$\\
-Maliyet sınırı ve ikincil amaç tutarlılığı & $10^{-4}$\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\section{Fonksiyonun Ana Çıktıları}
-
-\begin{itemize}[leftmargin=1.5em]
-    \item çözüm durumu (\texttt{status}, \texttt{status\_name}, \texttt{proven\_infeasible}),
-    \item Aşama-1 optimumu, nihai işletme maliyeti ve maliyet sapması,
-    \item üretim, anahtarlama ve yük atma maliyeti ayrıştırması,
-    \item Aşama-1 ve nihai seçilen hatlar, kalan risk ve tie-break iyileşmesi,
-    \item MIP gap, alt sınırlar, çözüm süresi, $\varepsilon$ ve $\Delta\mathcal{R}^{\mathrm{res}}$,
-    \item polish bilgisi (uygulandı mı, maliyet değişimi),
-    \item risk hedefi, en düşük/ortalama risk azaltma ve ek metrik sonuçları,
-    \item $z_{\ell,t}$ ve $y_{\ell,t}$ kararları,
-    \item saatlik topoloji, hat durum özeti, karar, bus, generatör, hat,
-    yük atma, ramp ve connectivity tabloları,
-    \item validation ve run summary tabloları,
-    \item çözülmüş Gurobi model nesnesi.
-\end{itemize}
-
-\section{Modeli İncelerken Özellikle Bakılması Gereken Noktalar}
-
-\begin{enumerate}[leftmargin=1.7em]
-    \item Risk parasal değildir; saatlik bir bütçe kısıtıdır. Amaç fonksiyonu
-    yalnızca işletme maliyetini içerir.
-    \item Risk payları sistem toplamına normalize edildiği için
-    $\sum_\ell q_\ell=1$'dir ve $\tau$ doğrudan ``toplam riskin yüzde kaçı
-    kesilmeli'' anlamına gelir.
-    \item Aşama 2 en fazla $\varepsilon_{\$}=10$ \$ maliyet fedakârlığıyla
-    eşit maliyetli topolojiler arasından riski düşük olanı seçer.
-    \item Polish, \texttt{LS} $\approx -10^{-9}$ gibi tolerans etkilerini ve
-    $\varepsilon\mathcal{R}$ terimini raporlanan maliyetten temizler. Topolojiyi
-    ($z,y$) değiştirmez; yalnızca sürekli değişkenleri yeniden optimize eder.
-    Gerçek yük atma ($>10^{-5}$ MW) serbest kalır ve yeniden optimize edilebilir.
-    \item Başarılı polish sonrasında sabitlemeler ve sıkı toleranslar modelde
-    kalır. Döndürülen Gurobi model nesnesi bu hâliyle tekrar çözülürse topoloji
-    sabit kalır.
-    \item $z_{\ell,t}$ saatliktir; minimum açık/kapalı kalma süresi kısıtı yoktur.
-    \item Sıfır risk zorlaması açıkken yalnızca en az bir metrikte pozitif
-    riskli hatlar anahtarlama adayıdır.
-    \item Connectivity, elektriksel akıştan ayrı bir yapay akış formülasyonudur.
-    \item Yük atma, yüksek cezasına rağmen fizibiliteyi koruyan acil durum değişkenidir.
-    \item Kuadratik üretim maliyeti ve ikili değişkenler nedeniyle model bir MIQP'dir.
-    \item MIP çözümünde güvenilir dual elde edilemediği için LMP alanı boş bırakılır.
-\end{enumerate}
 
 \end{document}
