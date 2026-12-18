@@ -256,10 +256,10 @@ sonuç ``yeterince yakın'' olduğunda durur ve çok küçük hatalara izin veri
 Bu yüzden Aşama 2'nin sonunda:
 \begin{itemize}[leftmargin=1.5em]
   \item \textbf{topoloji} (hangi hatların kapalı olduğu) doğrudur,
-  \item ama \textbf{sayılarda} (maliyet, akış, üretim) çok küçük ``kirler'' olabilir.
+  \item ama \textbf{sayılarda} (maliyet, akış, üretim) çok küçük sayısal hatalar olabilir.
 \end{itemize}
 
-\textbf{2. Üç küçük kir}
+\textbf{2. Üç küçük sayısal hata}
 \begin{enumerate}[leftmargin=1.7em]
   \item \textbf{Gurobi ``yeterince iyi'' deyip durur.} Bulduğu çözüm en iyisinden
   en fazla binde bir--üç dolar uzak olabilir.
@@ -292,7 +292,7 @@ sadece ölçüm netleşir.
 
 \textbf{4. Bu kadar küçük farklar neden önemli?}
 Senaryoları kuruş hassasiyetinde karşılaştırıyoruz. Örneğin ``risk hedefi
-arttıkça maliyet düşmemeli'' kontrolü 5 kuruş payla yapılır. 3.\ kir tek
+arttıkça maliyet düşmemeli'' kontrolü 5 kuruş payla yapılır. 3.\ hata tek
 başına bu payı aşabilir ve yanlış alarm verir. Polish sonrasında raporlanan
 maliyet, seçilen topoloji için yazılmış sıradan bir DC-OPF'un maliyetidir;
 bu da bağımsız kontrol betiğinin
