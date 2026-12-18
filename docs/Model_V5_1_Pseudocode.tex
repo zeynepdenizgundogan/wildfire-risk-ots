@@ -246,8 +246,33 @@ $C^{\mathrm{op}}$'ye geri alınır ve yeniden çözülür.
 
 \subsection*{Polish'i neden yapıyoruz?}
 
-\textbf{Tek cümleyle:} Polish sonucu değiştirmek için değil, raporladığımız
-sayıların gerçekten doğru olduğundan emin olmak için yapılır.
+Polish, seçilen hatlarla sistemin düzgün çalıştığını kontrol eden son
+adımdır. Topolojiyi değiştirmez; sadece o topolojiyle maliyeti ve akışları
+yeniden ve daha hassas hesaplar.
+
+\textbf{0. Polish'i neden ekledik? (V4.1'de yaşanan sorun)}
+Modelin önceki sürümünde (V4.1) Aşama 2'deki maliyet toleransı çok küçüktü
+($\varepsilon_{\$}=0{,}01$ \$). Bu durumda:
+\begin{itemize}[leftmargin=1.5em]
+  \item İki topoloji arasındaki risk farkı maliyete yalnızca
+  $\approx0{,}0001$ \$ olarak yansıyordu.
+  \item Çözücünün ayırt edebildiği en küçük maliyet farkı ise
+  $\approx0{,}001$ \$ idi ($\texttt{MIPGap}=10^{-9}$ $\times$ yaklaşık
+  1,1 milyon \$).
+  \item Yani eşit maliyetli topolojiler arasındaki seçim (tie-break) riske
+  göre değil, çözücünün sayısal gürültüsüne göre yapılıyordu.
+  \item Sonuç olarak, aynı vakanın farklı $\tau$ değerleriyle yapılan
+  koşuları arasındaki tutarlılık kontrolü 13 kez başarısız oldu.
+  \item Buna ek olarak, yük atma toleransı (aşağıda 2.3) değişken başına
+  $\approx0{,}01$ \$ sahte indirim üretebiliyordu. Bu, risk farkından
+  yaklaşık 100 kat büyüktü; dolayısıyla raporlanan maliyetlerdeki küçük
+  farkların riskten mi yoksa toleranstan mı geldiği anlaşılamıyordu.
+\end{itemize}
+V5'te bu yüzden üç değişiklik yapıldı: $\varepsilon_{\$}$ 10 \$'a
+çıkarıldı (risk farkı artık $\approx0{,}05$--$0{,}4$ \$, çözücünün ayırt
+edebildiği seviyenin üstünde), \texttt{IntFeasTol} $10^{-9}$'a çekildi ve
+polish eklendi. Polish, toleranstan gelen bu sahte indirimleri raporlanan
+maliyetten çıkarır.
 
 \textbf{1. Sorun nereden çıkıyor?}
 Aşama 1 ve 2 zor bir problemi çözer: \emph{hangi hat hangi saatte kapansın?}
@@ -273,7 +298,8 @@ Bu yüzden Aşama 2'nin sonunda:
   inemez, ama Gurobi $-0{,}000000001$ gibi bir değere izin verir. Ceza
   $100.000$ \$/MWh olduğu için bu, her değişkende yaklaşık 1 kuruş
   ``bedava indirim'' demektir; 576 değişkende toplam $\approx5{,}8$ \$'a
-  kadar çıkabilir. Bu, çözücünün toleransı kullanarak yaptığı bir hiledir.
+  kadar çıkabilir. Bu gerçek bir tasarruf değildir; sadece toleranstan
+  kaynaklanır.
   \emph{(Neden: \texttt{FeasibilityTol}$=10^{-9}$.)}
 \end{enumerate}
 
@@ -308,9 +334,15 @@ Kayıtlı 575 koşunun hiçbirinde polish önemli bir şey değiştirmedi:
 Farkın bu kadar küçük olması beklenen bir durumdur, çünkü toleranslar zaten
 çok sıkı ($10^{-9}$) ayarlanmıştır.
 
-\textbf{Sonuç:} Polish bir \emph{sigortadır}. ``Raporladığım maliyet, seçtiğim
-topolojinin gerçek maliyetidir; kapalı hatlarda akış tam sıfırdır''
-diyebilmemizi sağlar. Bedeli tek bir kolay ek çözümdür.
+\textbf{Sonuç:} Polish son kontroldür. Seçilen hatlar sabit tutularak sistem
+bir kez daha çözülür ve şunlar sağlanır:
+\begin{itemize}[leftmargin=1.5em]
+  \item raporlanan maliyet, seçilen topolojinin gerçek maliyetidir,
+  \item kapalı hatlardan akış geçmez (akış tam sıfırdır),
+  \item yük atma değerleri negatif değildir.
+\end{itemize}
+Bu sayede farklı senaryoların maliyetleri karşılaştırıldığında, aradaki fark
+toleranstan değil, gerçekten seçilen topolojiden gelir.
 
 \begin{algorithm}[H]
 \caption{Polish (sabit topolojili yeniden çözüm)}
