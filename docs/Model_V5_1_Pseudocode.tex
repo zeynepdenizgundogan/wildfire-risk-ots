@@ -52,18 +52,17 @@ $z_{\ell,t}=0$ hat devre dışı.
 Yangın riski amaç fonksiyonunda parasal bir terim \emph{değildir}; her saat için
 bir \emph{risk bütçesi kısıtı} olarak girer.
 
-Çözüm iki öncelikli bir \textbf{lexicographic (sözlük sıralı) optimizasyon}dur:
-birinci öncelik işletme maliyeti (Aşama 1), ikinci öncelik kalan risktir
-(Aşama 2). Kodda bu, Aşama 2'de maliyete çok küçük ağırlıklı risk eklenerek
-uygulanır (pratik lexicographic; \texttt{lexicographic\_tie\_break=True}).
-Ardından polish ile sonuç temizlenir:
+Çözüm üç adımda yapılır. Aşama 1 yalnızca işletme maliyetini minimize eder.
+Aşama 2, maliyete küçük bir $\varepsilon$ ağırlığıyla kalan riski ekleyen tek
+bir amaç fonksiyonuyla çözülür ($\varepsilon$-ağırlıklı model). Polish, seçilen
+topolojiyi sabitleyip maliyeti yeniden hesaplar:
 
 \begin{center}
 \begin{tikzpicture}[
   box/.style={draw,rounded corners,align=center,minimum height=1.1cm,text width=3.0cm,font=\small},
   arr/.style={-{Latex[length=2mm]},thick}]
 \node[box] (a1) {\textbf{Aşama 1}\\ $\min C^{\mathrm{op}}$\\ (MIQP)};
-\node[box,right=1.4cm of a1] (a2) {\textbf{Aşama 2}\\ $\min C^{\mathrm{op}}+\varepsilon\mathcal{R}$\\ (MIQP)\\ \textit{lexicographic}};
+\node[box,right=1.4cm of a1] (a2) {\textbf{Aşama 2}\\ $\min C^{\mathrm{op}}+\varepsilon\mathcal{R}$\\ (MIQP, $\varepsilon$-ağırlıklı)};
 \node[box,right=1.4cm of a2] (p) {\textbf{Polish}\\ $z,y$ sabit,\\ $\min C^{\mathrm{op}}$ (QP)};
 \draw[arr] (a1) -- node[above,font=\scriptsize]{$z^{(1)},y^{(1)}$} node[below,font=\scriptsize]{başlangıç} (a2);
 \draw[arr] (a2) -- node[above,font=\scriptsize]{$z^{(2)},y^{(2)}$} node[below,font=\scriptsize]{sabitlenir} (p);
@@ -198,18 +197,15 @@ seçmez.
   Aşama-1 maliyetinden en fazla $\approx10$ \$ uzaklaşabilir.
 \end{itemize}
 
-\section{Aşama 2: Lexicographic Tie-break (Riske Göre Eşitlik Bozma)}
+\section{\texorpdfstring{Aşama 2: $\varepsilon$-Ağırlıklı Model (Riske Göre Eşitlik Bozma)}{Aşama 2: Epsilon-Ağırlıklı Model (Riske Göre Eşitlik Bozma)}}
 
 \[
 \min\ C^{\mathrm{op}}+\varepsilon\,\mathcal{R}\quad\text{s.t. (K1)--(K10)},\qquad
 \varepsilon=\frac{\varepsilon_{\$}}{\left(\sum_\ell q_\ell\right)|\Tset|}.
 \]
 Amaç, maliyeti (neredeyse) eşit topolojiler arasından kalan riski en düşük
-olanı seçmektir; yani lexicographic sıralamanın ikinci basamağıdır. Risk yine
-dolara çevrilmez; $\varepsilon$ yalnızca sıralama için küçük bir ağırlıktır.
-Kesin lexicographic yöntem $C^{\mathrm{op}}\le C^\star_1$ kısıtını eklerdi;
-kuadratik maliyet kısıtı sayısal sorun çıkardığı için kod bunun yerine
-$\varepsilon$ ağırlığını kullanır.
+olanı seçmektir. Risk yine dolara çevrilmez; $\varepsilon$ yalnızca bu seçim
+için kullanılan küçük bir ağırlıktır.
 
 \begin{algorithm}[H]
 \caption{Aşama 2}
@@ -248,46 +244,73 @@ $C^{\mathrm{op}}$'ye geri alınır ve yeniden çözülür.
 
 \subsection*{Polish'i neden yapıyoruz?}
 
-Aşama 2'nin sonunda bir topoloji ($z^{(2)}$) ve ona ait üretim/akış değerleri
-elde edilir. Raporlanan ise ``bu topoloji seçildiğinde işletme maliyeti nedir?''
-sorusunun cevabıdır. Aşama-2 çözümü bu soruyu doğrudan cevaplamaz:
+\textbf{Kısaca:} Aşama 2'nin çözümü, seçilen topolojinin maliyetine çok yakın
+bir sayı verir ama \emph{tam olarak} o maliyeti vermez. Polish topolojiye
+dokunmaz; yalnızca seçilen topoloji için DC-OPF'u yeniden çözer ve raporlanan
+maliyeti ``bu topolojinin işletme maliyeti'' hâline getirir.
 
-\begin{enumerate}[leftmargin=1.7em]
-  \item \textbf{Aşama 2'nin amaç değeri bir maliyet değildir.} Çözücünün
-  döndürdüğü değer $C^{\mathrm{op}}+\varepsilon\mathcal{R}$'dir. Raporlanacak ve
-  senaryolar arasında karşılaştırılacak büyüklük saf $C^{\mathrm{op}}$'dir.
-  \item \textbf{Topoloji yuvarlanarak raporlanır.} MIQP'de ikili değişkenler
-  $10^{-9}$ toleransla tam sayıdır ($z=1-10^{-9}$ olabilir). Raporda $z$
-  yuvarlanır, ama akış ve açılar yuvarlanmamış $z$ ile hesaplanmıştır. Polish
-  $z$'yi tam $0/1$'e sabitleyip akışları yeniden hesaplar: kapalı hatta akış
-  tam $0$, açık hatta DC eşitliği tam sağlanır. Raporlanan topoloji ile
-  raporlanan akışlar birebir tutarlı olur.
-  \item \textbf{Yük atma cezası toleransı büyütür.} $LS\ge0$ sınırı $10^{-9}$
-  toleransla sağlanır. $c^{\mathrm{LS}}=10^5$ \$/MWh olduğu için
-  $LS=-10^{-9}$ p.u. değişken başına $\approx0{,}01$ \$ sahte indirimdir
-  (576 değişkende en fazla $\approx5{,}8$ \$). Polish, sayısal olarak sıfır
-  olan $LS$'leri tam $0$'a kilitler.
-  \item \textbf{Karşılaştırmalar kuruş hassasiyetindedir.} Koşucu, farklı
-  $\tau$ değerleri arasındaki maliyet monotonluğunu $0{,}05$ \$ gürültü
-  payıyla, Aşama-2 maliyet sınırını $\varepsilon_{\$}+10^{-4}$ ile kontrol
-  eder. Birkaç dolarlık çözücü artığı bu kontrolleri anlamsız kılar.
-  \item \textbf{Bağımsız doğrulamayla aynı problemdir.} Polish problemi, seçilen
-  topoloji için yazılmış sıradan bir DC-OPF'tur.
-  \nolinkurl{verify_independent_dcopf.py} aynı tip problemi Gurobi kullanmadan
-  (cvxpy/Clarabel) çözer; iki sonuç doğrudan karşılaştırılabilir
-  (fark $\le0{,}001$ \$).
-\end{enumerate}
+\textbf{Aşama-2 çözümündeki üç somut fark kaynağı:}
 
-\textbf{Pratikte etkisi.} Sonuç klasörlerindeki (full, K, switching, stress,
-robust) 575 uygun koşunun tamamında polish uygulanmış ve maliyet değişimi
-$|\Delta C^{\mathrm{pol}}|\le5\cdot10^{-4}$ \$ olmuştur; günlük maliyet ise
-$\approx1{,}0$--$3{,}2$ milyon \$'dır. Yani polish seçilen topolojiyi ve
-sonuçları değiştirmez; V5'te \texttt{FeasibilityTol} ve \texttt{IntFeasTol}
-zaten $10^{-9}$'a çekildiği için artıklar küçük kalmıştır. Polish'in işlevi
-bir \emph{garanti}dir: her koşuda raporlanan maliyetin, seçilen topolojinin
-gerçek işletme maliyeti olduğunu gösterir. Stres senaryolarındaki gerçek yük
-atma (en fazla 15 MWh/gün) etkilenmez, çünkü $10^{-5}$ MW üzerindeki $LS$
-serbest kalır.
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}
+                >{\raggedright\arraybackslash}p{5.4cm}
+                >{\raggedright\arraybackslash}p{2.6cm}
+                >{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+Kaynak & Nereden geliyor & En fazla etkisi & Polish ne yapar\\
+\midrule
+MIP optimallik payı
+& Aşama 2, sonucun en iyi alt sınıra uzaklığı
+$\texttt{MIPGap}\cdot|C|+\texttt{MIPGapAbs}$ olduğunda durur.
+& $\approx10^{-3}$--$3\cdot10^{-3}$ \$ ($C\approx1$--$3{,}2$ M\$)
+& Topoloji sabitken sürekli QP'yi \texttt{OptimalityTol}$=10^{-9}$ ile çözer.\\
+\addlinespace
+Tam sayılık toleransı
+& \texttt{IntFeasTol}$=10^{-9}$: $z=1-10^{-9}$ olabilir. Big-$M$ kısıtı
+$M_\ell$ (en fazla $\approx454$ p.u.) ile bu kadar gevşer: kapalı hatta küçük akış, açık hatta
+DC eşitliğinde küçük sapma.
+& $\approx4{,}5\cdot10^{-5}$ MW
+& $z$'yi tam $0/1$'e sabitler: kapalı hatta $f=0$, açık hatta DC eşitliği tam.\\
+\addlinespace
+Yük atma alt sınırı
+& \texttt{FeasibilityTol}$=10^{-9}$: $LS=-10^{-9}$ p.u. olabilir.
+$c^{\mathrm{LS}}=10^5$ \$/MWh ile bu, değişken başına $-0{,}01$ \$ sahte
+indirimdir.
+& 576 değişkende en fazla $\approx5{,}8$ \$
+& $|LS|\le10^{-5}$ MW olanları tam $0$'a kilitler.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Bu farklar neden önemli?} Koşucu sonuçları kuruş hassasiyetinde
+karşılaştırır: Aşama-2 maliyet sınırı $C^{\mathrm{op}}_{\mathrm{final}}\le
+C^\star_1+\varepsilon_{\$}+10^{-4}$ ile, artan $\tau$ ile maliyetin azalmaması
+kontrolü $0{,}05$ \$ gürültü payıyla yapılır. Üçüncü kaynak tek başına
+$0{,}05$ \$ payını aşabilir. Ayrıca polish problemi seçilen topoloji için
+sıradan bir DC-OPF olduğundan, \nolinkurl{verify_independent_dcopf.py} ile
+Gurobi'siz (cvxpy/Clarabel) çözülen problemle aynı şeyi ölçer; README'ye göre
+iki sonuç $0{,}001$ \$ içinde örtüşür.
+
+\textbf{Veride ne gördük?} Kayıtlı sonuç dosyalarındaki (full 90, K 80,
+robust 30, stress 225, switching 150) toplam 575 uygun koşunun hepsinde polish
+uygulandı:
+\begin{itemize}[leftmargin=1.5em]
+  \item 305 koşuda maliyet hiç değişmedi; 153 koşuda çok az arttı, 117 koşuda
+  çok az azaldı.
+  \item En büyük değişim $|\Delta C^{\mathrm{pol}}|=5\cdot10^{-4}$ \$; günlük
+  maliyete oranı en fazla $4\cdot10^{-10}$.
+  \item Topoloji hiçbir koşuda değişmez (polish $z$'yi sabitler). Stres
+  senaryolarındaki gerçek yük atma (en fazla 15 MWh/gün) etkilenmez, çünkü
+  $10^{-5}$ MW üzerindeki $LS$ serbest kalır.
+\end{itemize}
+
+\textbf{Sonuç:} Değişimin bu kadar küçük olması beklenen bir durumdur, çünkü
+V5'te \texttt{FeasibilityTol} ve \texttt{IntFeasTol} zaten $10^{-9}$'a
+çekilmiştir. Polish sonuçları değiştiren bir adım değil, bir \emph{güvencedir}:
+raporlanan her maliyetin seçilen topolojinin tam DC-OPF maliyeti olduğunu ve
+kapalı hatlarda akışın tam sıfır olduğunu garanti eder. Bedeli tek bir sürekli
+QP çözümüdür.
 
 \begin{algorithm}[H]
 \caption{Polish (sabit topolojili yeniden çözüm)}
@@ -316,7 +339,7 @@ Kontrol: $C^{\mathrm{op}}_{\mathrm{final}}\le C^\star_1+\varepsilon_{\$}+10^{-4}
 \toprule
  & Aşama 1 & Aşama 2 & Polish\\
 \midrule
-Lexicographic rol & 1. öncelik: maliyet & 2. öncelik: risk & temizleme / kontrol\\
+Rolü & maliyet optimumu & $\varepsilon$ ile risk ağırlığı & maliyeti kesinleştirme\\
 Amaç & $C^{\mathrm{op}}$ & $C^{\mathrm{op}}+\varepsilon\mathcal{R}$ & $C^{\mathrm{op}}$\\
 Problem tipi & MIQP & MIQP & QP\\
 $z,y$ & serbest & serbest (başlangıç $z^{(1)},y^{(1)}$) & sabit ($z^{(2)},y^{(2)}$)\\
