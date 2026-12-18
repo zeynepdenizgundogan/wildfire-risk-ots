@@ -50,14 +50,20 @@ Her hattın durumu her saat ayrı seçilir: $z_{\ell,t}=1$ hat devrede,
 $z_{\ell,t}=0$ hat devre dışı.
 
 Yangın riski amaç fonksiyonunda parasal bir terim \emph{değildir}; her saat için
-bir \emph{risk bütçesi kısıtı} olarak girer. Çözüm üç adımda yapılır:
+bir \emph{risk bütçesi kısıtı} olarak girer.
+
+Çözüm iki öncelikli bir \textbf{lexicographic (sözlük sıralı) optimizasyon}dur:
+birinci öncelik işletme maliyeti (Aşama 1), ikinci öncelik kalan risktir
+(Aşama 2). Kodda bu, Aşama 2'de maliyete çok küçük ağırlıklı risk eklenerek
+uygulanır (pratik lexicographic; \texttt{lexicographic\_tie\_break=True}).
+Ardından polish ile sonuç temizlenir:
 
 \begin{center}
 \begin{tikzpicture}[
   box/.style={draw,rounded corners,align=center,minimum height=1.1cm,text width=3.0cm,font=\small},
   arr/.style={-{Latex[length=2mm]},thick}]
 \node[box] (a1) {\textbf{Aşama 1}\\ $\min C^{\mathrm{op}}$\\ (MIQP)};
-\node[box,right=1.4cm of a1] (a2) {\textbf{Aşama 2}\\ $\min C^{\mathrm{op}}+\varepsilon\mathcal{R}$\\ (MIQP, tie-break)};
+\node[box,right=1.4cm of a1] (a2) {\textbf{Aşama 2}\\ $\min C^{\mathrm{op}}+\varepsilon\mathcal{R}$\\ (MIQP)\\ \textit{lexicographic}};
 \node[box,right=1.4cm of a2] (p) {\textbf{Polish}\\ $z,y$ sabit,\\ $\min C^{\mathrm{op}}$ (QP)};
 \draw[arr] (a1) -- node[above,font=\scriptsize]{$z^{(1)},y^{(1)}$} node[below,font=\scriptsize]{başlangıç} (a2);
 \draw[arr] (a2) -- node[above,font=\scriptsize]{$z^{(2)},y^{(2)}$} node[below,font=\scriptsize]{sabitlenir} (p);
@@ -192,15 +198,18 @@ seçmez.
   Aşama-1 maliyetinden en fazla $\approx10$ \$ uzaklaşabilir.
 \end{itemize}
 
-\section{Aşama 2: Riske Göre Eşitlik Bozma (Tie-break)}
+\section{Aşama 2: Lexicographic Tie-break (Riske Göre Eşitlik Bozma)}
 
 \[
 \min\ C^{\mathrm{op}}+\varepsilon\,\mathcal{R}\quad\text{s.t. (K1)--(K10)},\qquad
 \varepsilon=\frac{\varepsilon_{\$}}{\left(\sum_\ell q_\ell\right)|\Tset|}.
 \]
 Amaç, maliyeti (neredeyse) eşit topolojiler arasından kalan riski en düşük
-olanı seçmektir. Risk yine dolara çevrilmez; $\varepsilon$ yalnızca sıralama
-için küçük bir ağırlıktır.
+olanı seçmektir; yani lexicographic sıralamanın ikinci basamağıdır. Risk yine
+dolara çevrilmez; $\varepsilon$ yalnızca sıralama için küçük bir ağırlıktır.
+Kesin lexicographic yöntem $C^{\mathrm{op}}\le C^\star_1$ kısıtını eklerdi;
+kuadratik maliyet kısıtı sayısal sorun çıkardığı için kod bunun yerine
+$\varepsilon$ ağırlığını kullanır.
 
 \begin{algorithm}[H]
 \caption{Aşama 2}
@@ -232,14 +241,53 @@ $C^{\mathrm{op}}$'ye geri alınır ve yeniden çözülür.
   \item \textbf{Sabit tutulan değer var mı?} Evet; değişken sabitleme
   \emph{yalnızca} burada yapılır: $z=z^{(2)}$, $y=y^{(2)}$ ($\mathrm{LB}=\mathrm{UB}$)
   ve $|S_{\mathrm{base}}LS_{i,t}|\le10^{-5}$ MW olan yük atma değişkenleri $0$.
-  \item \textbf{Neden?} \texttt{FeasibilityTol} nedeniyle $LS\approx-10^{-9}$ p.u.
-  olabilir; $c^{\mathrm{LS}}=10^5$ \$/MWh ile bu, değişken başına $\approx0{,}01$ \$
-  sahte kazançtır. Ayrıca $\varepsilon\mathcal{R}$ terimi raporlanan maliyetten
-  çıkarılmalıdır.
   \item \textbf{Bağlantı nasıl?} Aynı model; topoloji sabit olduğu için problem
   sürekli bir QP'ye (sabit topolojili DC-OPF) döner ve amaç tekrar
   $C^{\mathrm{op}}$ olur.
 \end{itemize}
+
+\subsection*{Polish'i neden yapıyoruz?}
+
+Aşama 2'nin sonunda bir topoloji ($z^{(2)}$) ve ona ait üretim/akış değerleri
+elde edilir. Raporlanan ise ``bu topoloji seçildiğinde işletme maliyeti nedir?''
+sorusunun cevabıdır. Aşama-2 çözümü bu soruyu doğrudan cevaplamaz:
+
+\begin{enumerate}[leftmargin=1.7em]
+  \item \textbf{Aşama 2'nin amaç değeri bir maliyet değildir.} Çözücünün
+  döndürdüğü değer $C^{\mathrm{op}}+\varepsilon\mathcal{R}$'dir. Raporlanacak ve
+  senaryolar arasında karşılaştırılacak büyüklük saf $C^{\mathrm{op}}$'dir.
+  \item \textbf{Topoloji yuvarlanarak raporlanır.} MIQP'de ikili değişkenler
+  $10^{-9}$ toleransla tam sayıdır ($z=1-10^{-9}$ olabilir). Raporda $z$
+  yuvarlanır, ama akış ve açılar yuvarlanmamış $z$ ile hesaplanmıştır. Polish
+  $z$'yi tam $0/1$'e sabitleyip akışları yeniden hesaplar: kapalı hatta akış
+  tam $0$, açık hatta DC eşitliği tam sağlanır. Raporlanan topoloji ile
+  raporlanan akışlar birebir tutarlı olur.
+  \item \textbf{Yük atma cezası toleransı büyütür.} $LS\ge0$ sınırı $10^{-9}$
+  toleransla sağlanır. $c^{\mathrm{LS}}=10^5$ \$/MWh olduğu için
+  $LS=-10^{-9}$ p.u. değişken başına $\approx0{,}01$ \$ sahte indirimdir
+  (576 değişkende en fazla $\approx5{,}8$ \$). Polish, sayısal olarak sıfır
+  olan $LS$'leri tam $0$'a kilitler.
+  \item \textbf{Karşılaştırmalar kuruş hassasiyetindedir.} Koşucu, farklı
+  $\tau$ değerleri arasındaki maliyet monotonluğunu $0{,}05$ \$ gürültü
+  payıyla, Aşama-2 maliyet sınırını $\varepsilon_{\$}+10^{-4}$ ile kontrol
+  eder. Birkaç dolarlık çözücü artığı bu kontrolleri anlamsız kılar.
+  \item \textbf{Bağımsız doğrulamayla aynı problemdir.} Polish problemi, seçilen
+  topoloji için yazılmış sıradan bir DC-OPF'tur.
+  \nolinkurl{verify_independent_dcopf.py} aynı tip problemi Gurobi kullanmadan
+  (cvxpy/Clarabel) çözer; iki sonuç doğrudan karşılaştırılabilir
+  (fark $\le0{,}001$ \$).
+\end{enumerate}
+
+\textbf{Pratikte etkisi.} Sonuç klasörlerindeki (full, K, switching, stress,
+robust) 575 uygun koşunun tamamında polish uygulanmış ve maliyet değişimi
+$|\Delta C^{\mathrm{pol}}|\le5\cdot10^{-4}$ \$ olmuştur; günlük maliyet ise
+$\approx1{,}0$--$3{,}2$ milyon \$'dır. Yani polish seçilen topolojiyi ve
+sonuçları değiştirmez; V5'te \texttt{FeasibilityTol} ve \texttt{IntFeasTol}
+zaten $10^{-9}$'a çekildiği için artıklar küçük kalmıştır. Polish'in işlevi
+bir \emph{garanti}dir: her koşuda raporlanan maliyetin, seçilen topolojinin
+gerçek işletme maliyeti olduğunu gösterir. Stres senaryolarındaki gerçek yük
+atma (en fazla 15 MWh/gün) etkilenmez, çünkü $10^{-5}$ MW üzerindeki $LS$
+serbest kalır.
 
 \begin{algorithm}[H]
 \caption{Polish (sabit topolojili yeniden çözüm)}
@@ -268,6 +316,7 @@ Kontrol: $C^{\mathrm{op}}_{\mathrm{final}}\le C^\star_1+\varepsilon_{\$}+10^{-4}
 \toprule
  & Aşama 1 & Aşama 2 & Polish\\
 \midrule
+Lexicographic rol & 1. öncelik: maliyet & 2. öncelik: risk & temizleme / kontrol\\
 Amaç & $C^{\mathrm{op}}$ & $C^{\mathrm{op}}+\varepsilon\mathcal{R}$ & $C^{\mathrm{op}}$\\
 Problem tipi & MIQP & MIQP & QP\\
 $z,y$ & serbest & serbest (başlangıç $z^{(1)},y^{(1)}$) & sabit ($z^{(2)},y^{(2)}$)\\
