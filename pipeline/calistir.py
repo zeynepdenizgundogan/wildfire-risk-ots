@@ -27,6 +27,7 @@ import json
 import math
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -41,6 +42,9 @@ DURUM_JSON = ROOT / "pipeline" / "durum.json"
 DURUM_MD = ROOT / "durum.md"
 KOPYALA_UZANTI = {".csv", ".png", ".md", ".txt", ".json", ".pdf"}
 ATLA_KLASOR = {"scenarios", "_cache", "__pycache__"}
+# Gurobi WLS lisansı log'a lisans numarası ve kayıtlı e-posta yazar; repo public olduğu
+# için bu satırlar calisma_log.txt'ye yazılmaz.
+GIZLI_DESEN = re.compile(r"WLSAccessID|WLSSecret|LicenseID|license \d+|registered to|@", re.I)
 ASAMA_AD = {0: "Kurulum", 1: "ε ana testler", 2: "ε tanı testleri", 3: "lex", 4: "ε vs lex"}
 
 
@@ -89,6 +93,17 @@ def _gurobi_surum() -> str:
         return "bilinmiyor"
 
 
+def log_temizle(yol: Path) -> int:
+    """Var olan bir log dosyasından lisans/e-posta satırlarını siler; silinen satır sayısı."""
+    if not yol.exists():
+        return 0
+    satirlar = yol.read_text(encoding="utf-8", errors="replace").splitlines(keepends=True)
+    kalan = [s for s in satirlar if not GIZLI_DESEN.search(s)]
+    if len(kalan) != len(satirlar):
+        yol.write_text("".join(kalan), encoding="utf-8")
+    return len(satirlar) - len(kalan)
+
+
 def cikti_kopyala(t: dict) -> Path:
     kaynak = ROOT / t["klasor"] / t["cikti"]
     hedef = SONUC / t["id"] / "cikti"
@@ -102,6 +117,8 @@ def cikti_kopyala(t: dict) -> Path:
             q = hedef / p.relative_to(kaynak)
             q.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(p, q)
+            if q.suffix.lower() in {".txt", ".md", ".json"}:
+                log_temizle(q)
     return hedef
 
 
@@ -199,6 +216,7 @@ def rapor_iskeleti(t: dict, ozet: str) -> None:
 
 
 def rapor(t: dict, d: dict) -> None:
+    log_temizle(SONUC / t["id"] / "calisma_log.txt")
     cikti_kopyala(t)
     ozet, md = karsilastir(t)
     (SONUC / t["id"]).mkdir(parents=True, exist_ok=True)
@@ -228,6 +246,8 @@ def kos(t: dict, d: dict) -> bool:
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                              encoding="utf-8", errors="replace")
         for line in p.stdout:
+            if GIZLI_DESEN.search(line):
+                continue
             log.write(line)
             log.flush()
         kod = p.wait()

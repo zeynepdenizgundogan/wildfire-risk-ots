@@ -1,0 +1,5 @@
+Experiment,Risk Metric,RepDay,K,Risk Reduction Target,Switching Cost $/event,Load Stress,Topology Mode,Robust?
+all_on_baseline,cum,1,0,0.0,2000.0,1.0,dynamic,False
+risk_target_sweep,cum,1,3,0.0,2000.0,1.0,dynamic,False
+risk_target_sweep,cum,1,3,0.05,2000.0,1.0,dynamic,False
+risk_target_sweep,cum,1,3,0.1,2000.0,1.0,dynamic,False

@@ -69,6 +69,10 @@ DEVIR.md                           bu dosya
 
 Repo kökünden:
 
+Yeni container'da önce: `pip install gurobipy matplotlib` (2026-12-19'da Gurobi 14.0.0 kuruldu).
+Gurobi WLS log'a lisans numarası ve maskeli e-posta yazar; `calistir.py` bu satırları `calisma_log.txt`'ye yazmaz
+(`GIZLI_DESEN`). Commit'ten önce yine de `grep -rniE "licen|registered|@" sonuclar/<id>` ile kontrol et.
+
 ```bash
 export GRB_LICENSE_FILE=<yüklenen lisans dosyasının yolu>
 python pipeline/calistir.py liste            # testler ve durumları
