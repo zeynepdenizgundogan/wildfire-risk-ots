@@ -5,3 +5,17 @@ gurobi.log
 .ipynb_checkpoints/
 .DS_Store
 ~$*
+
+# --- calisma/yeniden-kosu: runner outputs stay local; the pipeline copies the
+# small files into sonuclar/<test>/ which is what gets committed.
+spatial_risk_ots_epsilon/risk_constraint_results_*/
+spatial_risk_ots_epsilon/sensitivity_results_claude/
+spatial_risk_ots_epsilon/results_diag_switching/
+spatial_risk_ots_epsilon/figures/
+spatial_risk_ots_lex/risk_constraint_results_*/
+spatial_risk_ots_lex/sensitivity_results_claude/
+spatial_risk_ots_lex/results_diag_switching/
+spatial_risk_ots_lex/figures/
+_cache/
+*.pkl
+*.lic

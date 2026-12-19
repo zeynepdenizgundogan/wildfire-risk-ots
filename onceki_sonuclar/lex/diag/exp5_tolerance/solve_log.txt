@@ -1,0 +1,80 @@
+[1/80] epsilon|cum|d2|sw0|delta0.001 | lines=l12,l20,l21,l31,l36 | events=23 | topologies=2 | R=20.5071 | minRed=10.57% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | wall=2.33s
+[2/80] lex|cum|d2|sw0|delta0.001 | lines=l12,l21,l31 | events=3 | topologies=1 | R=19.5518 | minRed=18.53% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | lex=OPTIMAL budget_ok=True | wall=0.93s
+[3/80] epsilon|cum|d2|sw0|delta0.01 | lines=l12,l20,l21,l31,l36 | events=7 | topologies=2 | R=19.6314 | minRed=10.57% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | wall=1.18s
+[4/80] lex|cum|d2|sw0|delta0.01 | lines=l12,l21,l31 | events=3 | topologies=1 | R=19.5518 | minRed=18.53% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | lex=OPTIMAL budget_ok=True | wall=0.91s
+[5/80] epsilon|cum|d2|sw0|delta0.1 | lines=l12,l20,l21,l31,l36 | events=7 | topologies=2 | R=19.6314 | minRed=10.57% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | wall=1.33s
+[6/80] lex|cum|d2|sw0|delta0.1 | lines=l12,l21,l31 | events=3 | topologies=1 | R=19.5518 | minRed=18.53% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | lex=OPTIMAL budget_ok=True | wall=0.87s
+[7/80] epsilon|cum|d2|sw0|delta1 | lines=l12,l21,l31 | events=3 | topologies=1 | R=19.5518 | minRed=18.53% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | wall=1.12s
+[8/80] lex|cum|d2|sw0|delta1 | lines=l12,l21,l31 | events=3 | topologies=1 | R=19.5518 | minRed=18.53% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | lex=OPTIMAL budget_ok=True | wall=0.99s
+[9/80] epsilon|cum|d2|sw0|delta10 | lines=l12,l21,l31 | events=3 | topologies=1 | R=19.5518 | minRed=18.53% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | wall=1.07s
+[10/80] lex|cum|d2|sw0|delta10 | lines=l12,l21,l31 | events=3 | topologies=1 | R=19.5518 | minRed=18.53% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | lex=OPTIMAL budget_ok=True | wall=0.95s
+[11/80] epsilon|cum|d2|sw25|delta0.001 | lines=l2,l12 | events=2 | topologies=1 | R=21.1202 | minRed=12.00% | cost-S1=-0.0000$ | stage1=l2,l12 | wall=66.61s
+[12/80] lex|cum|d2|sw25|delta0.001 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | lex=OPTIMAL budget_ok=True | wall=17.43s
+[13/80] epsilon|cum|d2|sw25|delta0.01 | lines=l2,l12 | events=2 | topologies=1 | R=21.1202 | minRed=12.00% | cost-S1=0.0000$ | stage1=l2,l12 | wall=31.08s
+[14/80] lex|cum|d2|sw25|delta0.01 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | lex=OPTIMAL budget_ok=True | wall=17.49s
+[15/80] epsilon|cum|d2|sw25|delta0.1 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | wall=29.84s
+[16/80] lex|cum|d2|sw25|delta0.1 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | lex=OPTIMAL budget_ok=True | wall=16.32s
+[17/80] epsilon|cum|d2|sw25|delta1 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | wall=23.9s
+[18/80] lex|cum|d2|sw25|delta1 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | lex=OPTIMAL budget_ok=True | wall=17.33s
+[19/80] epsilon|cum|d2|sw25|delta10 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | wall=20.21s
+[20/80] lex|cum|d2|sw25|delta10 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | lex=OPTIMAL budget_ok=True | wall=17.93s
+[21/80] epsilon|cum|d1|sw0|delta0.001 | lines=l2,l4,l6,l12,l13,l20,l21,l31,l36 | events=41 | topologies=4 | R=21.2945 | minRed=10.36% | cost-S1=-0.0000$ | stage1=l2,l4,l6,l13,l20,l21,l36 | wall=1.73s
+[22/80] lex|cum|d1|sw0|delta0.001 | lines=l2,l12,l21,l31 | events=9 | topologies=2 | R=19.9212 | minRed=15.46% | cost-S1=-0.0000$ | stage1=l2,l4,l6,l13,l20,l21,l36 | lex=OPTIMAL budget_ok=True | wall=1.97s
+[23/80] epsilon|cum|d1|sw0|delta0.01 | lines=l2,l4,l6,l12,l20,l21,l31,l36 | events=25 | topologies=4 | R=20.0518 | minRed=10.36% | cost-S1=-0.0000$ | stage1=l2,l4,l6,l13,l20,l21,l36 | wall=1.31s
+[24/80] lex|cum|d1|sw0|delta0.01 | lines=l2,l12,l21,l31 | events=9 | topologies=2 | R=19.9212 | minRed=15.46% | cost-S1=-0.0000$ | stage1=l2,l4,l6,l13,l20,l21,l36 | lex=OPTIMAL budget_ok=True | wall=1.86s
+[25/80] epsilon|cum|d1|sw0|delta0.1 | lines=l2,l12,l20,l21,l31,l36 | events=17 | topologies=3 | R=20.0008 | minRed=10.57% | cost-S1=-0.0000$ | stage1=l2,l4,l6,l13,l20,l21,l36 | wall=1.29s
+[26/80] lex|cum|d1|sw0|delta0.1 | lines=l2,l12,l21,l31 | events=9 | topologies=2 | R=19.9212 | minRed=15.46% | cost-S1=-0.0000$ | stage1=l2,l4,l6,l13,l20,l21,l36 | lex=OPTIMAL budget_ok=True | wall=3.57s
+[27/80] epsilon|cum|d1|sw0|delta1 | lines=l2,l12,l21,l31 | events=9 | topologies=2 | R=19.9212 | minRed=15.46% | cost-S1=-0.0000$ | stage1=l2,l4,l6,l13,l20,l21,l36 | wall=1.68s
+[28/80] lex|cum|d1|sw0|delta1 | lines=l2,l12,l21,l31 | events=9 | topologies=2 | R=19.9212 | minRed=15.46% | cost-S1=-0.0000$ | stage1=l2,l4,l6,l13,l20,l21,l36 | lex=OPTIMAL budget_ok=True | wall=2.34s
+[29/80] epsilon|cum|d1|sw0|delta10 | lines=l2,l12,l21,l31 | events=9 | topologies=2 | R=19.9212 | minRed=15.46% | cost-S1=-0.0000$ | stage1=l2,l4,l6,l13,l20,l21,l36 | wall=1.5s
+[30/80] lex|cum|d1|sw0|delta10 | lines=l2,l12,l21,l31 | events=9 | topologies=2 | R=19.9212 | minRed=15.46% | cost-S1=-0.0000$ | stage1=l2,l4,l6,l13,l20,l21,l36 | lex=OPTIMAL budget_ok=True | wall=4.82s
+[31/80] epsilon|cum|d1|sw25|delta0.001 | lines=l21,l38 | events=2 | topologies=1 | R=21.5856 | minRed=10.06% | cost-S1=0.0000$ | stage1=l21,l38 | wall=32.93s
+[32/80] lex|cum|d1|sw25|delta0.001 | lines=l21,l31 | events=2 | topologies=1 | R=21.3611 | minRed=11.00% | cost-S1=0.0000$ | stage1=l21,l38 | lex=OPTIMAL budget_ok=True | wall=22.59s
+[33/80] epsilon|cum|d1|sw25|delta0.01 | lines=l21,l38 | events=2 | topologies=1 | R=21.5856 | minRed=10.06% | cost-S1=0.0000$ | stage1=l21,l38 | wall=41.97s
+[34/80] lex|cum|d1|sw25|delta0.01 | lines=l21,l31 | events=2 | topologies=1 | R=21.3611 | minRed=11.00% | cost-S1=0.0000$ | stage1=l21,l38 | lex=OPTIMAL budget_ok=True | wall=23.16s
+[35/80] epsilon|cum|d1|sw25|delta0.1 | lines=l21,l31 | events=2 | topologies=1 | R=21.3611 | minRed=11.00% | cost-S1=0.0000$ | stage1=l21,l38 | wall=36.41s
+[36/80] lex|cum|d1|sw25|delta0.1 | lines=l21,l31 | events=2 | topologies=1 | R=21.3611 | minRed=11.00% | cost-S1=0.0000$ | stage1=l21,l38 | lex=OPTIMAL budget_ok=True | wall=21.63s
+[37/80] epsilon|cum|d1|sw25|delta1 | lines=l21,l31 | events=2 | topologies=1 | R=21.3611 | minRed=11.00% | cost-S1=0.0000$ | stage1=l21,l38 | wall=24.72s
+[38/80] lex|cum|d1|sw25|delta1 | lines=l21,l31 | events=2 | topologies=1 | R=21.3611 | minRed=11.00% | cost-S1=0.0000$ | stage1=l21,l38 | lex=OPTIMAL budget_ok=True | wall=23.14s
+[39/80] epsilon|cum|d1|sw25|delta10 | lines=l21,l31 | events=2 | topologies=1 | R=21.3611 | minRed=11.00% | cost-S1=0.0000$ | stage1=l21,l38 | wall=26.25s
+[40/80] lex|cum|d1|sw25|delta10 | lines=l21,l31 | events=2 | topologies=1 | R=21.3611 | minRed=11.00% | cost-S1=0.0000$ | stage1=l21,l38 | lex=OPTIMAL budget_ok=True | wall=25.8s
+[41/80] epsilon|mean|d4|sw0|delta0.001 | lines=l12,l13,l18,l20,l22 | events=53 | topologies=6 | R=21.3744 | minRed=10.79% | cost-S1=0.0015$ | stage1=l12,l13,l18,l20,l22 | wall=1.64s
+[42/80] lex|mean|d4|sw0|delta0.001 | lines=l12,l13,l18,l20,l22 | events=53 | topologies=6 | R=21.3744 | minRed=10.79% | cost-S1=0.0015$ | stage1=l12,l13,l18,l20,l22 | lex=OPTIMAL budget_ok=True | wall=19.33s
+[43/80] epsilon|mean|d4|sw0|delta0.01 | lines=l12,l13,l18,l20,l22 | events=53 | topologies=6 | R=21.3744 | minRed=10.79% | cost-S1=0.0015$ | stage1=l12,l13,l18,l20,l22 | wall=1.6s
+[44/80] lex|mean|d4|sw0|delta0.01 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0015$ | stage1=l12,l13,l18,l20,l22 | lex=OPTIMAL budget_ok=True | wall=1.62s
+[45/80] epsilon|mean|d4|sw0|delta0.1 | lines=l12,l13,l18,l20,l22 | events=53 | topologies=6 | R=21.3744 | minRed=10.79% | cost-S1=0.0015$ | stage1=l12,l13,l18,l20,l22 | wall=1.69s
+[46/80] lex|mean|d4|sw0|delta0.1 | lines=l12,l13,l18,l22 | events=7 | topologies=2 | R=21.3336 | minRed=11.05% | cost-S1=0.0015$ | stage1=l12,l13,l18,l20,l22 | lex=OPTIMAL budget_ok=True | wall=1.56s
+[47/80] epsilon|mean|d4|sw0|delta1 | lines=l12,l18,l20,l22 | events=5 | topologies=2 | R=21.3345 | minRed=10.96% | cost-S1=0.0015$ | stage1=l12,l13,l18,l20,l22 | wall=1.53s
+[48/80] lex|mean|d4|sw0|delta1 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0015$ | stage1=l12,l13,l18,l20,l22 | lex=OPTIMAL budget_ok=True | wall=1.33s
+[49/80] epsilon|mean|d4|sw0|delta10 | lines=l12,l18,l20,l22 | events=5 | topologies=2 | R=21.3345 | minRed=10.96% | cost-S1=0.0015$ | stage1=l12,l13,l18,l20,l22 | wall=1.61s
+[50/80] lex|mean|d4|sw0|delta10 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0015$ | stage1=l12,l13,l18,l20,l22 | lex=OPTIMAL budget_ok=True | wall=1.35s
+[51/80] epsilon|mean|d4|sw25|delta0.001 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0036$ | stage1=l12,l18,l22 | wall=704.33s
+[52/80] lex|mean|d4|sw25|delta0.001 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0036$ | stage1=l12,l18,l22 | lex=OPTIMAL budget_ok=True | wall=609.98s
+[53/80] epsilon|mean|d4|sw25|delta0.01 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0037$ | stage1=l12,l18,l22 | wall=735.14s
+[54/80] lex|mean|d4|sw25|delta0.01 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0036$ | stage1=l12,l18,l22 | lex=OPTIMAL budget_ok=True | wall=570.06s
+[55/80] epsilon|mean|d4|sw25|delta0.1 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0036$ | stage1=l12,l18,l22 | wall=657.77s
+[56/80] lex|mean|d4|sw25|delta0.1 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0036$ | stage1=l12,l18,l22 | lex=OPTIMAL budget_ok=True | wall=568.23s
+[57/80] epsilon|mean|d4|sw25|delta1 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0036$ | stage1=l12,l18,l22 | wall=629.7s
+[58/80] lex|mean|d4|sw25|delta1 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0036$ | stage1=l12,l18,l22 | lex=OPTIMAL budget_ok=True | wall=583.25s
+[59/80] epsilon|mean|d4|sw25|delta10 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0036$ | stage1=l12,l18,l22 | wall=633.79s
+[60/80] lex|mean|d4|sw25|delta10 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0036$ | stage1=l12,l18,l22 | lex=OPTIMAL budget_ok=True | wall=574.85s
+[61/80] epsilon|max|d1|sw0|delta0.001 | lines=l12,l13,l18,l20 | events=13 | topologies=2 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l4,l12,l13,l18,l20,l22 | wall=1.38s
+[62/80] lex|max|d1|sw0|delta0.001 | lines=l12,l13,l18,l20 | events=33 | topologies=2 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l4,l12,l13,l18,l20,l22 | lex=OPTIMAL budget_ok=True | wall=1.27s
+[63/80] epsilon|max|d1|sw0|delta0.01 | lines=l12,l13,l18,l20 | events=13 | topologies=2 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l4,l12,l13,l18,l20,l22 | wall=1.32s
+[64/80] lex|max|d1|sw0|delta0.01 | lines=l12,l13,l18,l20 | events=31 | topologies=2 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l4,l12,l13,l18,l20,l22 | lex=OPTIMAL budget_ok=True | wall=1.41s
+[65/80] epsilon|max|d1|sw0|delta0.1 | lines=l12,l13,l18,l20 | events=13 | topologies=2 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l4,l12,l13,l18,l20,l22 | wall=1.39s
+[66/80] lex|max|d1|sw0|delta0.1 | lines=l12,l13,l18,l20 | events=23 | topologies=2 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l4,l12,l13,l18,l20,l22 | lex=OPTIMAL budget_ok=True | wall=1.37s
+[67/80] epsilon|max|d1|sw0|delta1 | lines=l12,l13,l18,l20 | events=13 | topologies=2 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l4,l12,l13,l18,l20,l22 | wall=1.33s
+[68/80] lex|max|d1|sw0|delta1 | lines=l12,l13,l18,l20 | events=27 | topologies=2 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l4,l12,l13,l18,l20,l22 | lex=OPTIMAL budget_ok=True | wall=1.28s
+[69/80] epsilon|max|d1|sw0|delta10 | lines=l12,l13,l18,l20 | events=13 | topologies=2 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l4,l12,l13,l18,l20,l22 | wall=1.33s
+[70/80] lex|max|d1|sw0|delta10 | lines=l12,l13,l18,l20 | events=25 | topologies=2 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l4,l12,l13,l18,l20,l22 | lex=OPTIMAL budget_ok=True | wall=1.67s
+[71/80] epsilon|max|d1|sw25|delta0.001 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.5268 | minRed=10.31% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | wall=62.28s
+[72/80] lex|max|d1|sw25|delta0.001 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | lex=OPTIMAL budget_ok=True | wall=21.43s
+[73/80] epsilon|max|d1|sw25|delta0.01 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.5268 | minRed=10.31% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | wall=60.95s
+[74/80] lex|max|d1|sw25|delta0.01 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | lex=OPTIMAL budget_ok=True | wall=21.51s
+[75/80] epsilon|max|d1|sw25|delta0.1 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.5268 | minRed=10.31% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | wall=33.02s
+[76/80] lex|max|d1|sw25|delta0.1 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | lex=OPTIMAL budget_ok=True | wall=20.94s
+[77/80] epsilon|max|d1|sw25|delta1 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=0.0000$ | stage1=l12,l18,l22 | wall=36.56s
+[78/80] lex|max|d1|sw25|delta1 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | lex=OPTIMAL budget_ok=True | wall=21.6s
+[79/80] epsilon|max|d1|sw25|delta10 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | wall=29.68s
+[80/80] lex|max|d1|sw25|delta10 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | lex=OPTIMAL budget_ok=True | wall=22.24s

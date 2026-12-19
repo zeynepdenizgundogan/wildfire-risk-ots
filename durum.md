@@ -1,0 +1,26 @@
+# Test durumu
+
+Son güncelleme: 2026-12-19 22:49:20 UTC
+
+| Aşama | Test | Açıklama | Durum | Süre | Karşılaştırma |
+|---|---|---|---|---|---|
+| 0 Kurulum | `e_sanity` | ε sanity (cum, gün 1, hedef 0/5/10 %): kurulum çalışıyor mu | bekliyor |  |  |
+| 0 Kurulum | `l_sanity` | lex sanity: kurulum çalışıyor mu | bekliyor |  |  |
+| 1 ε ana testler | `e_full` | ε ana deney: 3 metrik × 5 gün × hedefler | bekliyor |  |  |
+| 1 ε ana testler | `e_robust` | ε robust: üç metrik birlikte (şekil C 4. satır) | bekliyor |  |  |
+| 1 ε ana testler | `e_k` | ε K duyarlılığı (K = 1–8, sw 2000) | bekliyor |  |  |
+| 1 ε ana testler | `e_stress` | ε yük stresi ×1.00–1.20 | bekliyor |  |  |
+| 1 ε ana testler | `e_gap` | ε MIP gap duyarlılığı (Stage 2 kapalı) | bekliyor |  |  |
+| 1 ε ana testler | `e_sw` | ε anahtarlama maliyeti taraması + statik | bekliyor |  |  |
+| 2 ε tanı testleri | `e_exp1` | Exp1: Stage 2 açık/kapalı × sw {0, 25} | bekliyor |  |  |
+| 2 ε tanı testleri | `e_exp2` | Exp2: ince sw ızgarası | bekliyor |  |  |
+| 2 ε tanı testleri | `e_exp3` | Exp3: sw=0'da toplam event limiti maliyeti değiştiriyor mu | bekliyor |  |  |
+| 2 ε tanı testleri | `e_exp4` | Exp4ε: sw eşikleri δ ile ölçekleniyor mu | bekliyor |  |  |
+| 2 ε tanı testleri | `e_exp6` | Exp6: δ × sw birlikte | bekliyor |  |  |
+| 3 lex | `l_full` | lex ana deney | bekliyor |  |  |
+| 3 lex | `l_robust` | lex robust | bekliyor |  |  |
+| 3 lex | `l_k` | lex K duyarlılığı (önceki = ε sonucu: lex vs ε karşılaştırması) | bekliyor |  |  |
+| 3 lex | `l_stress` | lex yük stresi (önceki = ε sonucu) | bekliyor |  |  |
+| 3 lex | `l_sw` | lex anahtarlama maliyeti taraması (önceki = ε sonucu) | bekliyor |  |  |
+| 4 ε vs lex | `l_exp4` | Exp4lex: lex Stage 2 güvenilir çözülüyor mu | bekliyor |  |  |
+| 4 ε vs lex | `l_exp5` | Exp5: δ toleransı, ε vs lex | bekliyor |  |  |
