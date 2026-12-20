@@ -1,0 +1,40 @@
+{
+  "test": {
+    "id": "l_full",
+    "asama": 3,
+    "klasor": "spatial_risk_ots_lex",
+    "komut": [
+      "run_risk_constraint_experiments_claude.py"
+    ],
+    "env": {
+      "RISK_OTS_RUN_MODE": "full",
+      "RISK_OTS_LEX_TOLERANCE": "0.01"
+    },
+    "cikti": "risk_constraint_results_v5_claude_full_lex",
+    "ana_csv": "00_master/all_runs.csv",
+    "onceki": "onceki_sonuclar/lex/full_lex/00_master/all_runs.csv",
+    "anahtar": [
+      "Scenario ID"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Total Objective $/day",
+      "Minimum Achieved Risk Reduction %",
+      "Solver Status"
+    ],
+    "bagimli": [
+      "l_sanity"
+    ],
+    "tahmini_dk": 120,
+    "aciklama": "lex ana deney"
+  },
+  "baslangic": "2026-12-20 10:55:00 UTC",
+  "bitis": "2026-12-20 11:28:38 UTC",
+  "sure_dk": 33.63,
+  "cikis_kodu": 0,
+  "kod_surumu": "f776cde8857aaa6609b9e6aafb4d3581cbc200e2",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}
