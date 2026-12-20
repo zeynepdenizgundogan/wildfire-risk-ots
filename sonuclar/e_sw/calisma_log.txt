@@ -683,3 +683,351 @@ Toplam weight     : 365
 [RESUME] not cached (unpicklable, unused after solve): model
 [RESUME] not cached (unpicklable, unused after solve): model
 [DONE] metric=mean rd=1 sw=100 | dynamic=False | lines=l12,l18,l22 | obj=1254133.31 | dyn_benefit=-0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+
+===== 2026-12-20 22:30:04 UTC | python run_switching_cost_sensitivity_claude.py | env {} =====
+Stage-2 mode: epsilon  ->  results: /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/sensitivity_results_claude/switching_cost_sensitivity
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+[RESUME] cached solve reused: k=0, metric='cum', rep_day=1, switching_cost=0.0, target=0.0
+[RESUME] cached solve reused: k=0, metric='cum', rep_day=2, switching_cost=0.0, target=0.0
+[RESUME] cached solve reused: k=0, metric='cum', rep_day=3, switching_cost=0.0, target=0.0
+[RESUME] cached solve reused: k=0, metric='cum', rep_day=4, switching_cost=0.0, target=0.0
+[RESUME] cached solve reused: k=0, metric='cum', rep_day=5, switching_cost=0.0, target=0.0
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=0.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=0.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=1 sw=0 | dynamic=True | lines=l2,l12,l21,l31 | obj=1246013.43 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=25.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=25.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=1 sw=25 | dynamic=False | lines=l21,l31 | obj=1246063.43 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=50.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=50.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=1 sw=50 | dynamic=False | lines=l21,l31 | obj=1246113.43 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=100.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=100.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=1 sw=100 | dynamic=False | lines=l21,l31 | obj=1246213.43 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=250.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=250.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=1 sw=250 | dynamic=False | lines=l21,l31 | obj=1246513.43 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=500.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=500.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=1 sw=500 | dynamic=False | lines=l21,l31 | obj=1247013.43 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=1000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=1000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=1 sw=1000 | dynamic=False | lines=l21,l31 | obj=1248013.43 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=2000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=2000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=1 sw=2000 | dynamic=False | lines=l21,l31 | obj=1250013.43 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=5000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=5000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=1 sw=5000 | dynamic=False | lines=l21,l31 | obj=1256013.43 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=10000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=1, switching_cost=10000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=1 sw=10000 | dynamic=False | lines=l21,l31 | obj=1266013.43 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=0.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=0.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=2 sw=0 | dynamic=False | lines=l12,l21,l31 | obj=1043675.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=25.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=25.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=2 sw=25 | dynamic=False | lines=l12,l21 | obj=1043725.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=50.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=50.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=2 sw=50 | dynamic=False | lines=l12,l21 | obj=1043775.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=100.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=100.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=2 sw=100 | dynamic=False | lines=l12,l21 | obj=1043875.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=250.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=250.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=2 sw=250 | dynamic=False | lines=l12,l21 | obj=1044175.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=500.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=500.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=2 sw=500 | dynamic=False | lines=l12,l21 | obj=1044675.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=1000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=1000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=2 sw=1000 | dynamic=False | lines=l12,l21 | obj=1045675.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=2000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=2000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=2 sw=2000 | dynamic=False | lines=l12,l21 | obj=1047675.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=5000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=5000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=2 sw=5000 | dynamic=False | lines=l12,l21 | obj=1053675.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=10000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=2, switching_cost=10000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=2 sw=10000 | dynamic=False | lines=l12,l21 | obj=1063675.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=0.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=0.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=3 sw=0 | dynamic=False | lines=l12,l21,l31 | obj=1000882.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=25.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=25.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=3 sw=25 | dynamic=False | lines=l12,l21 | obj=1000932.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=50.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=50.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=3 sw=50 | dynamic=False | lines=l12,l21 | obj=1000982.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=100.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=100.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=3 sw=100 | dynamic=False | lines=l12,l21 | obj=1001082.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=250.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=250.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=3 sw=250 | dynamic=False | lines=l12,l21 | obj=1001382.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=500.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=500.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=3 sw=500 | dynamic=False | lines=l12,l21 | obj=1001882.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=1000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=1000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=3 sw=1000 | dynamic=False | lines=l12,l21 | obj=1002882.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=2000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=2000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=3 sw=2000 | dynamic=False | lines=l12,l21 | obj=1004882.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=5000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=5000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=3 sw=5000 | dynamic=False | lines=l12,l21 | obj=1010882.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=10000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=3, switching_cost=10000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=3 sw=10000 | dynamic=False | lines=l12,l21 | obj=1020882.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=0.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=0.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=4 sw=0 | dynamic=True | lines=l2,l12,l21,l31 | obj=1115252.42 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=25.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=25.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=4 sw=25 | dynamic=False | lines=l21,l31 | obj=1115302.42 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=50.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=50.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=4 sw=50 | dynamic=False | lines=l21,l31 | obj=1115352.42 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=100.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=100.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=4 sw=100 | dynamic=False | lines=l21,l31 | obj=1115452.42 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=250.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=250.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=4 sw=250 | dynamic=False | lines=l21,l31 | obj=1115752.42 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=500.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=500.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=4 sw=500 | dynamic=False | lines=l21,l31 | obj=1116252.42 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=1000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=1000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=4 sw=1000 | dynamic=False | lines=l21,l31 | obj=1117252.42 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=2000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=2000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=4 sw=2000 | dynamic=False | lines=l21,l31 | obj=1119252.42 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=5000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=5000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=4 sw=5000 | dynamic=False | lines=l21,l31 | obj=1125252.42 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=10000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=4, switching_cost=10000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=4 sw=10000 | dynamic=False | lines=l21,l31 | obj=1135252.42 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=0.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=0.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=5 sw=0 | dynamic=True | lines=l2,l12,l21,l31 | obj=1107822.79 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=25.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=25.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=5 sw=25 | dynamic=False | lines=l21,l31 | obj=1107872.79 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=50.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=50.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=5 sw=50 | dynamic=False | lines=l21,l31 | obj=1107922.79 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=100.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=100.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=5 sw=100 | dynamic=False | lines=l21,l31 | obj=1108022.79 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=250.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=250.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=5 sw=250 | dynamic=False | lines=l21,l31 | obj=1108322.79 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=500.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=500.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=5 sw=500 | dynamic=False | lines=l21,l31 | obj=1108822.79 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=1000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=1000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=5 sw=1000 | dynamic=False | lines=l21,l31 | obj=1109822.79 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=2000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=2000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=5 sw=2000 | dynamic=False | lines=l21,l31 | obj=1111822.79 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=5000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=5000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=5 sw=5000 | dynamic=False | lines=l21,l31 | obj=1117822.79 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=10000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='cum', rep_day=5, switching_cost=10000.0, target=0.1, topology_mode='static'
+[DONE] metric=cum rd=5 sw=10000 | dynamic=False | lines=l21,l31 | obj=1127822.79 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=0.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=0.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=1 sw=0 | dynamic=True | lines=l12,l13,l18,l20 | obj=1253833.31 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=25.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=25.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=1 sw=25 | dynamic=False | lines=l12,l18,l20 | obj=1253908.31 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=50.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=50.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=1 sw=50 | dynamic=False | lines=l13,l18,l20 | obj=1253983.31 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=100.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=100.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=1 sw=100 | dynamic=False | lines=l13,l18,l20 | obj=1254133.31 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=250.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=250.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=1 sw=250 | dynamic=False | lines=l13,l18,l20 | obj=1254583.31 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=500.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=500.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=1 sw=500 | dynamic=False | lines=l12,l18,l20 | obj=1255333.31 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=1000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=1000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=1 sw=1000 | dynamic=False | lines=l13,l18,l20 | obj=1256833.31 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=2000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=2000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=1 sw=2000 | dynamic=False | lines=l13,l18,l20 | obj=1259833.31 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=5000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=5000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=1 sw=5000 | dynamic=False | lines=l13,l18,l20 | obj=1268833.31 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=10000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=1, switching_cost=10000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=1 sw=10000 | dynamic=False | lines=l13,l18,l20 | obj=1283833.31 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=0.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=0.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=2 sw=0 | dynamic=True | lines=l12,l13,l18,l20 | obj=1043675.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=25.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=25.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=2 sw=25 | dynamic=False | lines=l13,l18,l20 | obj=1043750.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=50.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=50.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=2 sw=50 | dynamic=False | lines=l13,l18,l20 | obj=1043825.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=100.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=100.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=2 sw=100 | dynamic=False | lines=l13,l18,l20 | obj=1043975.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=250.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=250.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=2 sw=250 | dynamic=False | lines=l13,l18,l20 | obj=1044425.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=500.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=500.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=2 sw=500 | dynamic=False | lines=l12,l18,l20 | obj=1045175.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=1000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=1000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=2 sw=1000 | dynamic=False | lines=l13,l18,l20 | obj=1046675.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=2000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=2000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=2 sw=2000 | dynamic=False | lines=l13,l18,l20 | obj=1049675.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=5000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=5000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=2 sw=5000 | dynamic=False | lines=l12,l18,l20 | obj=1058675.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=10000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=2, switching_cost=10000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=2 sw=10000 | dynamic=False | lines=l13,l18,l20 | obj=1073675.21 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=0.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=0.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=3 sw=0 | dynamic=True | lines=l12,l13,l18,l20 | obj=1000882.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=25.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=25.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=3 sw=25 | dynamic=False | lines=l13,l18,l20 | obj=1000957.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=50.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=50.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=3 sw=50 | dynamic=False | lines=l13,l18,l20 | obj=1001032.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=100.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=100.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=3 sw=100 | dynamic=False | lines=l13,l18,l20 | obj=1001182.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=250.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=250.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=3 sw=250 | dynamic=False | lines=l13,l18,l20 | obj=1001632.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=500.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=500.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=3 sw=500 | dynamic=False | lines=l13,l18,l20 | obj=1002382.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=1000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=1000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=3 sw=1000 | dynamic=False | lines=l13,l18,l20 | obj=1003882.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=2000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=2000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=3 sw=2000 | dynamic=False | lines=l12,l18,l20 | obj=1006882.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=5000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=5000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=3 sw=5000 | dynamic=False | lines=l13,l18,l20 | obj=1015882.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=10000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=3, switching_cost=10000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=3 sw=10000 | dynamic=False | lines=l13,l18,l20 | obj=1030882.13 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=0.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=0.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=4 sw=0 | dynamic=True | lines=l12,l13,l18,l20 | obj=1115622.82 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=25.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=25.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=4 sw=25 | dynamic=False | lines=l12,l18,l20 | obj=1115697.82 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=50.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=50.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=4 sw=50 | dynamic=False | lines=l12,l18,l20 | obj=1115772.82 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=100.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=100.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=4 sw=100 | dynamic=False | lines=l12,l18,l20 | obj=1115922.82 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=250.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=250.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=4 sw=250 | dynamic=False | lines=l12,l18,l20 | obj=1116372.82 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=500.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=500.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=4 sw=500 | dynamic=False | lines=l12,l18,l20 | obj=1117122.82 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=1000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=1000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=4 sw=1000 | dynamic=False | lines=l12,l18,l20 | obj=1118622.82 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=2000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=2000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=4 sw=2000 | dynamic=False | lines=l13,l18,l20 | obj=1121622.82 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=5000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=5000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=4 sw=5000 | dynamic=False | lines=l13,l18,l20 | obj=1130622.82 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=10000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=4, switching_cost=10000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=4 sw=10000 | dynamic=False | lines=l13,l18,l20 | obj=1145622.82 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=0.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=0.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=5 sw=0 | dynamic=True | lines=l12,l13,l18,l20 | obj=1107834.00 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=25.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=25.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=5 sw=25 | dynamic=False | lines=l13,l18,l20 | obj=1107909.00 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=50.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=50.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=5 sw=50 | dynamic=False | lines=l13,l18,l20 | obj=1107984.00 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=100.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=100.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=5 sw=100 | dynamic=False | lines=l13,l18,l20 | obj=1108134.00 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=250.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=250.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=5 sw=250 | dynamic=False | lines=l13,l18,l20 | obj=1108584.00 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=500.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=500.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=5 sw=500 | dynamic=False | lines=l13,l18,l20 | obj=1109334.00 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=1000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=1000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=5 sw=1000 | dynamic=False | lines=l13,l18,l20 | obj=1110834.00 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=2000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=2000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=5 sw=2000 | dynamic=False | lines=l13,l18,l20 | obj=1113834.00 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=5000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=5000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=5 sw=5000 | dynamic=False | lines=l13,l18,l20 | obj=1122834.00 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=10000.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='max', rep_day=5, switching_cost=10000.0, target=0.1, topology_mode='static'
+[DONE] metric=max rd=5 sw=10000 | dynamic=False | lines=l13,l18,l20 | obj=1137834.00 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='mean', rep_day=1, switching_cost=0.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='mean', rep_day=1, switching_cost=0.0, target=0.1, topology_mode='static'
+[DONE] metric=mean rd=1 sw=0 | dynamic=True | lines=l12,l13,l18,l20,l22 | obj=1253833.31 | dyn_benefit=0.00
+[RESUME] cached solve reused: k=3, metric='mean', rep_day=1, switching_cost=25.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='mean', rep_day=1, switching_cost=25.0, target=0.1, topology_mode='static'
+[DONE] metric=mean rd=1 sw=25 | dynamic=False | lines=l12,l18,l22 | obj=1253908.31 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='mean', rep_day=1, switching_cost=50.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='mean', rep_day=1, switching_cost=50.0, target=0.1, topology_mode='static'
+[DONE] metric=mean rd=1 sw=50 | dynamic=False | lines=l12,l18,l22 | obj=1253983.31 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='mean', rep_day=1, switching_cost=100.0, target=0.1
+[RESUME] cached solve reused: k=3, metric='mean', rep_day=1, switching_cost=100.0, target=0.1, topology_mode='static'
+[DONE] metric=mean rd=1 sw=100 | dynamic=False | lines=l12,l18,l22 | obj=1254133.31 | dyn_benefit=-0.00
+[RESUME] cached solve reused: k=3, metric='mean', rep_day=1, switching_cost=250.0, target=0.1
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=1 sw=250 | dynamic=False | lines=l12,l18,l22 | obj=1254583.31 | dyn_benefit=-0.00
