@@ -680,3 +680,6 @@ Toplam weight     : 365
 [RESUME] cached solve reused: k=3, metric='mean', rep_day=1, switching_cost=50.0, target=0.1
 [RESUME] cached solve reused: k=3, metric='mean', rep_day=1, switching_cost=50.0, target=0.1, topology_mode='static'
 [DONE] metric=mean rd=1 sw=50 | dynamic=False | lines=l12,l18,l22 | obj=1253983.31 | dyn_benefit=-0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=1 sw=100 | dynamic=False | lines=l12,l18,l22 | obj=1254133.31 | dyn_benefit=-0.00
