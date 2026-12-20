@@ -91,7 +91,7 @@ python pipeline/calistir.py rapor e_sanity   # koşmadan çıktıyı kopyala + k
 **Bulutta kesintiler:**
 - Arka plan işleri 2 saatte kesilir. Testi `run_in_background` ile koş; kesilirse **aynı komutu tekrar çalıştır**, kaldığı yerden devam eder.
   - Ana runner: biten senaryoları atlar (`RESUME`).
-  - K, sw, gap runner'ları: biten çözümler `_cache/` altında saklanır (`solve_cache.py`). **Bu önbellek henüz gerçek bir kesintiyle test edilmedi**; ilk uzun testte kontrol et.
+  - K, sw, gap runner'ları: biten çözümler `_cache/` altında saklanır (`solve_cache.py`). İlk sürüm sonuçtaki Gurobi modelini pickle edemediği için hiçbir şey saklamıyordu; 2026-12-20'de düzeltildi (pickle edilemeyen `result["model"]` atlanıyor) ve `e_k`'da gerçek bir kesintiyle doğrulandı (log'da `[RESUME] cached solve reused`).
   - Tanı runner'ları (Exp1–6): `runs.csv` üzerinden devam eder.
 - Kaybedilen en fazla, o anda çözülmekte olan tek çözümdür.
 - Container geri alınırsa push edilmemiş her şey gider: **her test bitince commit + push**; uzun testlerde arada da push et.
@@ -158,4 +158,4 @@ Rapor yazıldıktan sonra: commit + push. Kullanıcıya Türkçe kısa özet ver
 1. Yeni ε δ taraması (sw=2000) için onay (§6).
 2. Hocanın 1. sorusu: CUME, MEAN, MAX metriklerinin ayrı ayrı incelenmesi (Aşama 5).
 3. Kullanıcının yerelde koştuğu lex K, stress ve sw sonuçları eski klasörde (`ieee_rts_24h_ESKI_2026-12-18\spatial_risk_ots\lex_test\`). Yeniden koşu bunların yerini alacak.
-4. `solve_cache.py` gerçek kesintide test edilmedi (§5).
+4. ~~`solve_cache.py` gerçek kesintide test edilmedi~~ → düzeltildi ve doğrulandı (§5).

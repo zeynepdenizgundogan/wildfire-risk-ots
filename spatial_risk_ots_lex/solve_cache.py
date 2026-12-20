@@ -18,6 +18,22 @@ from typing import Any, Callable
 _SKIP = {"case_data", "rep_df"}
 
 
+def _picklable(result: Any) -> tuple[Any, list[str]]:
+    """Drop top-level dict entries that cannot be pickled (e.g. result["model"], the live
+    Gurobi model, which no runner reads after the solve). Returns (copy, dropped keys)."""
+    if not isinstance(result, dict):
+        return result, []
+    out, dropped = {}, []
+    for k, v in result.items():
+        try:
+            pickle.dumps(v)
+        except Exception:
+            dropped.append(str(k))
+            continue
+        out[k] = v
+    return out, dropped
+
+
 def cached_solve(fn: Callable[..., Any], cache_dir: Path) -> Callable[..., Any]:
     if os.environ.get("RISK_OTS_RESUME", "0") != "1":
         return fn
@@ -34,10 +50,14 @@ def cached_solve(fn: Callable[..., Any], cache_dir: Path) -> Callable[..., Any]:
                 return pickle.load(fh)
         result = fn(*args, **kwargs)
         try:
+            to_store, dropped = _picklable(result)
+            if dropped:
+                print(f"[RESUME] not cached (unpicklable, unused after solve): {', '.join(dropped)}",
+                      flush=True)
             path.parent.mkdir(parents=True, exist_ok=True)
             tmp = path.with_suffix(".tmp")
             with open(tmp, "wb") as fh:
-                pickle.dump(result, fh)
+                pickle.dump(to_store, fh)
             tmp.replace(path)
         except Exception as exc:  # not picklable -> just do not cache
             print(f"[RESUME] could not cache solve ({exc}); it will be re-solved on rerun", flush=True)
