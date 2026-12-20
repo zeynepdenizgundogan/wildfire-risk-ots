@@ -1,6 +1,6 @@
 # Test durumu
 
-Son güncelleme: 2026-12-20 14:37:34 UTC
+Son güncelleme: 2026-12-20 16:37:46 UTC
 
 | Aşama | Test | Açıklama | Durum | Süre | Karşılaştırma |
 |---|---|---|---|---|---|
