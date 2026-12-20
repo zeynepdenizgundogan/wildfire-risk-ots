@@ -1,12 +1,12 @@
 # Test durumu
 
-Son güncelleme: 2026-12-20 09:06:54 UTC
+Son güncelleme: 2026-12-20 10:55:00 UTC
 
 | Aşama | Test | Açıklama | Durum | Süre | Karşılaştırma |
 |---|---|---|---|---|---|
 | 0 Kurulum | `e_sanity` | ε sanity (cum, gün 1, hedef 0/5/10 %): kurulum çalışıyor mu | bitti | 2 dk | hepsi OPTIMAL; önceki ile aynı |
 | 0 Kurulum | `l_sanity` | lex sanity: kurulum çalışıyor mu | bitti | 2 dk | hepsi OPTIMAL; önceki ile aynı |
-| 1 ε ana testler | `e_full` | ε ana deney: 3 metrik × 5 gün × hedefler | bekliyor |  |  |
+| 1 ε ana testler | `e_full` | ε ana deney: 3 metrik × 5 gün × hedefler | bitti | 46 dk | hepsi OPTIMAL; fark: Selected Lines |
 | 1 ε ana testler | `e_robust` | ε robust: üç metrik birlikte (şekil C 4. satır) | bekliyor |  |  |
 | 1 ε ana testler | `e_k` | ε K duyarlılığı (K = 1–8, sw 2000) | bekliyor |  |  |
 | 1 ε ana testler | `e_stress` | ε yük stresi ×1.00–1.20 | bekliyor |  |  |
@@ -17,7 +17,7 @@ Son güncelleme: 2026-12-20 09:06:54 UTC
 | 2 ε tanı testleri | `e_exp3` | Exp3: sw=0'da toplam event limiti maliyeti değiştiriyor mu | bekliyor |  |  |
 | 2 ε tanı testleri | `e_exp4` | Exp4ε: sw eşikleri δ ile ölçekleniyor mu | bekliyor |  |  |
 | 2 ε tanı testleri | `e_exp6` | Exp6: δ × sw birlikte | bekliyor |  |  |
-| 3 lex | `l_full` | lex ana deney | bekliyor |  |  |
+| 3 lex | `l_full` | lex ana deney | koşuyor |  |  |
 | 3 lex | `l_robust` | lex robust | bekliyor |  |  |
 | 3 lex | `l_k` | lex K duyarlılığı (önceki = ε sonucu: lex vs ε karşılaştırması) | bekliyor |  |  |
 | 3 lex | `l_stress` | lex yük stresi (önceki = ε sonucu) | bekliyor |  |  |

@@ -10,5 +10,15 @@
     "baslangic": "2026-12-20 09:05:09 UTC",
     "sure_dk": 1.7475978499999998,
     "ozet": "hepsi OPTIMAL; önceki ile aynı"
+  },
+  "e_full": {
+    "durum": "bitti",
+    "baslangic": "2026-12-20 10:08:35 UTC",
+    "sure_dk": 46.258102,
+    "ozet": "hepsi OPTIMAL; fark: Selected Lines"
+  },
+  "l_full": {
+    "durum": "koşuyor",
+    "baslangic": "2026-12-20 10:55:00 UTC"
   }
 }
