@@ -510,3 +510,37 @@ Toplam weight     : 365
 [DONE] exp_risk_target_sweep__metric_max__rd_4__K_3__tau_10pct__sw_2000__stress_1p2 | selected=l12,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1322063.92
 [DONE] exp_all_on_baseline__metric_max__rd_5__K_0__tau_0pct__sw_2000__stress_1p2 | selected=None | target=0.0% | min_achieved=0.00% | obj=1289338.01
 [DONE] exp_risk_target_sweep__metric_max__rd_5__K_3__tau_0pct__sw_2000__stress_1p2 | selected=None | target=0.0% | min_achieved=0.00% | obj=1289338.01
+[DONE] exp_risk_target_sweep__metric_max__rd_5__K_3__tau_10pct__sw_2000__stress_1p2 | selected=l13,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1300228.54
+[DONE] exp_all_on_baseline__metric_mean__rd_1__K_0__tau_0pct__sw_2000__stress_1p2 | selected=None | target=0.0% | min_achieved=0.00% | obj=3195781.18
+[DONE] exp_risk_target_sweep__metric_mean__rd_1__K_3__tau_0pct__sw_2000__stress_1p2 | selected=None | target=0.0% | min_achieved=0.00% | obj=3195781.18
+[DONE] exp_risk_target_sweep__metric_mean__rd_1__K_3__tau_10pct__sw_2000__stress_1p2 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=3203508.78
+[DONE] exp_all_on_baseline__metric_mean__rd_2__K_0__tau_0pct__sw_2000__stress_1p2 | selected=None | target=0.0% | min_achieved=0.00% | obj=1158747.13
+[DONE] exp_risk_target_sweep__metric_mean__rd_2__K_3__tau_0pct__sw_2000__stress_1p2 | selected=None | target=0.0% | min_achieved=0.00% | obj=1158747.13
+[DONE] exp_risk_target_sweep__metric_mean__rd_2__K_3__tau_10pct__sw_2000__stress_1p2 | selected=l13,l18,l22 | target=10.0% | min_achieved=11.05% | obj=1167622.73
+[DONE] exp_all_on_baseline__metric_mean__rd_3__K_0__tau_0pct__sw_2000__stress_1p2 | selected=None | target=0.0% | min_achieved=0.00% | obj=1076043.37
+[DONE] exp_risk_target_sweep__metric_mean__rd_3__K_3__tau_0pct__sw_2000__stress_1p2 | selected=None | target=0.0% | min_achieved=0.00% | obj=1076043.37
+[DONE] exp_risk_target_sweep__metric_mean__rd_3__K_3__tau_10pct__sw_2000__stress_1p2 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1082082.75
+[DONE] exp_all_on_baseline__metric_mean__rd_4__K_0__tau_0pct__sw_2000__stress_1p2 | selected=None | target=0.0% | min_achieved=0.00% | obj=1310658.85
+[DONE] exp_risk_target_sweep__metric_mean__rd_4__K_3__tau_0pct__sw_2000__stress_1p2 | selected=None | target=0.0% | min_achieved=0.00% | obj=1310658.85
+[DONE] exp_risk_target_sweep__metric_mean__rd_4__K_3__tau_10pct__sw_2000__stress_1p2 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1322063.92
+[DONE] exp_all_on_baseline__metric_mean__rd_5__K_0__tau_0pct__sw_2000__stress_1p2 | selected=None | target=0.0% | min_achieved=0.00% | obj=1289338.01
+[DONE] exp_risk_target_sweep__metric_mean__rd_5__K_3__tau_0pct__sw_2000__stress_1p2 | selected=None | target=0.0% | min_achieved=0.00% | obj=1289338.01
+[DONE] exp_risk_target_sweep__metric_mean__rd_5__K_3__tau_10pct__sw_2000__stress_1p2 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1300228.54
+
+Completed. Main summary:
+/home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/risk_constraint_results_v5_claude_stress/00_master/all_runs.csv
+
+Per-run checks failed : 9 / 3000
+Check
+No Material Load Shedding    9
+Cross-tau checks      : 75 pairs | cost-monotone violations=0 | blended-nesting violations=0
+
+IMPORTANT checks:
+  1) K=0 all-on rows must have zero closed lines.
+  2) Target must be met EVERY hour (Minimum Risk Margin % >= 0).
+  3) Load shedding should remain zero.
+  4) Stage-2 Tie-Break Proven Optimal and Tie-Break Resolvable should be True.
+  5) cross_run_checks.csv: blended-nesting violations should be 0
+     (V4.1 had 13 - that was the tie-break noise).
+  6) Polish Cost Change $ shows how much of the old cost noise was
+     solver tolerance exploitation.

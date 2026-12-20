@@ -36,7 +36,13 @@
     "ozet": "25 OPTIMAL değil; fark: Selected Lines"
   },
   "e_stress": {
+    "durum": "bitti",
+    "baslangic": "2026-12-20 16:37:46 UTC",
+    "sure_dk": 23.500348466666665,
+    "ozet": "hepsi OPTIMAL; fark: Selected Lines, Minimum Achieved Risk Reduction %"
+  },
+  "e_gap": {
     "durum": "koşuyor",
-    "baslangic": "2026-12-20 16:37:46 UTC"
+    "baslangic": "2026-12-20 17:02:14 UTC"
   }
 }
