@@ -1,0 +1,38 @@
+{
+  "test": {
+    "id": "e_k",
+    "asama": 1,
+    "klasor": "spatial_risk_ots_epsilon",
+    "komut": [
+      "run_k_sensitivity_claude.py"
+    ],
+    "env": {},
+    "cikti": "sensitivity_results_claude/k_sensitivity",
+    "ana_csv": "all_runs.csv",
+    "onceki": "spatial_risk_ots/results_k/all_runs.csv",
+    "anahtar": [
+      "Risk Metric",
+      "RepDay",
+      "K"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Total Objective $/day",
+      "Solver Status"
+    ],
+    "bagimli": [
+      "e_sanity"
+    ],
+    "tahmini_dk": 120,
+    "aciklama": "ε K duyarlılığı (K = 1–8, sw 2000)"
+  },
+  "baslangic": "2026-12-20 13:47:47 UTC",
+  "bitis": "2026-12-20 14:36:23 UTC",
+  "sure_dk": 48.6,
+  "cikis_kodu": 0,
+  "kod_surumu": "0203d77fe4a9517f08a6150f7c1ce55297b629de",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}

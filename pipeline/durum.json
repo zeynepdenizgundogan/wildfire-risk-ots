@@ -30,7 +30,9 @@
     "ozet": "hepsi OPTIMAL; önceki ile aynı"
   },
   "e_k": {
-    "durum": "koşuyor",
-    "baslangic": "2026-12-20 13:21:12 UTC"
+    "durum": "bitti",
+    "baslangic": "2026-12-20 13:47:47 UTC",
+    "sure_dk": 48.604149783333334,
+    "ozet": "25 OPTIMAL değil; fark: Selected Lines"
   }
 }
