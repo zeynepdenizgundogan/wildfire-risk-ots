@@ -1,6 +1,6 @@
 # Test durumu
 
-Son güncelleme: 2026-12-20 17:02:14 UTC
+Son güncelleme: 2026-12-20 18:29:42 UTC
 
 | Aşama | Test | Açıklama | Durum | Süre | Karşılaştırma |
 |---|---|---|---|---|---|
@@ -10,8 +10,8 @@ Son güncelleme: 2026-12-20 17:02:14 UTC
 | 1 ε ana testler | `e_robust` | ε robust: üç metrik birlikte (şekil C 4. satır) | bitti | 12 dk | hepsi OPTIMAL; önceki ile aynı |
 | 1 ε ana testler | `e_k` | ε K duyarlılığı (K = 1–8, sw 2000) | bitti | 49 dk | 25 OPTIMAL değil; fark: Selected Lines |
 | 1 ε ana testler | `e_stress` | ε yük stresi ×1.00–1.20 | bitti | 24 dk | hepsi OPTIMAL; fark: Selected Lines, Minimum Achieved Risk Reduction % |
-| 1 ε ana testler | `e_gap` | ε MIP gap duyarlılığı (Stage 2 kapalı) | koşuyor |  |  |
-| 1 ε ana testler | `e_sw` | ε anahtarlama maliyeti taraması + statik | bekliyor |  |  |
+| 1 ε ana testler | `e_gap` | ε MIP gap duyarlılığı (Stage 2 kapalı) | bitti | 87 dk | fark: Selected Lines, Stage-1 Objective $/day |
+| 1 ε ana testler | `e_sw` | ε anahtarlama maliyeti taraması + statik | koşuyor |  |  |
 | 2 ε tanı testleri | `e_exp1` | Exp1: Stage 2 açık/kapalı × sw {0, 25} | bekliyor |  |  |
 | 2 ε tanı testleri | `e_exp2` | Exp2: ince sw ızgarası | bekliyor |  |  |
 | 2 ε tanı testleri | `e_exp3` | Exp3: sw=0'da toplam event limiti maliyeti değiştiriyor mu | bekliyor |  |  |

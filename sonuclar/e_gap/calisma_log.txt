@@ -110,3 +110,28 @@ Toplam weight     : 365
 [DONE] cum_rd1_tau10pct gap=1e-06 seed=1 | obj=1250013.4292 | lines=l21,l38 | solver=67.6s
 [RESUME] not cached (unpicklable, unused after solve): model
 [DONE] cum_rd1_tau10pct gap=1e-06 seed=2 | obj=1250013.4292 | lines=l21,l38 | solver=67.8s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] cum_rd1_tau10pct gap=1e-09 seed=0 | obj=1250013.4292 | lines=l21,l38 | solver=74.5s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] cum_rd1_tau10pct gap=1e-09 seed=1 | obj=1250013.4292 | lines=l21,l38 | solver=69.9s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] cum_rd1_tau10pct gap=1e-09 seed=2 | obj=1250013.4292 | lines=l21,l38 | solver=68.5s
+
+Optimality-gap sensitivity completed.
+Results: /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/sensitivity_results_claude/optimality_gap_analysis
+          Case ID      MIP Gap  Max Objective Deviation $/day  Max Deviation % of Incremental Cost  Runs Equivalent To Reference  Runs  Median Stage-1 Runtime s
+ cum_rd1_tau10pct 1.000000e-02                    2000.000000                         5.000000e+01                             0     3                  3.534042
+ cum_rd1_tau10pct 1.000000e-03                       0.000002                         4.460453e-08                             3     3                 70.266523
+ cum_rd1_tau10pct 1.000000e-04                       0.000002                         4.460453e-08                             3     3                 72.485182
+ cum_rd1_tau10pct 1.000000e-06                       0.000002                         4.460453e-08                             3     3                 67.847380
+ cum_rd1_tau10pct 1.000000e-09                       0.000002                         4.460453e-08                             3     3                 69.867471
+ max_rd1_tau10pct 1.000000e-02                       0.002453                         1.774830e-05                             3     3                 12.410586
+ max_rd1_tau10pct 1.000000e-03                       0.002453                         1.774830e-05                             3     3                 31.439787
+ max_rd1_tau10pct 1.000000e-04                       0.002453                         1.774830e-05                             3     3                 32.189835
+ max_rd1_tau10pct 1.000000e-06                       0.002453                         1.774830e-05                             3     3                 30.385724
+ max_rd1_tau10pct 1.000000e-09                       0.002453                         1.774830e-05                             3     3                 30.332958
+mean_rd1_tau10pct 1.000000e-02                       0.007187                         5.200813e-05                             3     3                  9.658392
+mean_rd1_tau10pct 1.000000e-03                       0.005489                         3.972110e-05                             3     3                335.150971
+mean_rd1_tau10pct 1.000000e-04                       0.002330                         1.686011e-05                             3     3                343.702020
+mean_rd1_tau10pct 1.000000e-06                       0.002330                         1.686011e-05                             3     3                354.336501
+mean_rd1_tau10pct 1.000000e-09                       0.002330                         1.686011e-05                             3     3                342.015945

@@ -1,0 +1,37 @@
+{
+  "test": {
+    "id": "e_gap",
+    "asama": 1,
+    "klasor": "spatial_risk_ots_epsilon",
+    "komut": [
+      "run_optimality_gap_analysis_claude.py"
+    ],
+    "env": {},
+    "cikti": "sensitivity_results_claude/optimality_gap_analysis",
+    "ana_csv": "all_runs.csv",
+    "onceki": "spatial_risk_ots/results_gap/all_runs.csv",
+    "anahtar": [
+      "Case ID",
+      "MIP Gap",
+      "Seed"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Stage-1 Objective $/day"
+    ],
+    "bagimli": [
+      "e_sanity"
+    ],
+    "tahmini_dk": 180,
+    "aciklama": "ε MIP gap duyarlılığı (Stage 2 kapalı)"
+  },
+  "baslangic": "2026-12-20 17:02:14 UTC",
+  "bitis": "2026-12-20 18:29:33 UTC",
+  "sure_dk": 87.31,
+  "cikis_kodu": 0,
+  "kod_surumu": "c428fe2170d47754a9cc03a791cce4af65e5c06d",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}

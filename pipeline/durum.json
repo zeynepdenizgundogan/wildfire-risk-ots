@@ -42,7 +42,13 @@
     "ozet": "hepsi OPTIMAL; fark: Selected Lines, Minimum Achieved Risk Reduction %"
   },
   "e_gap": {
+    "durum": "bitti",
+    "baslangic": "2026-12-20 17:02:14 UTC",
+    "sure_dk": 87.31311054999999,
+    "ozet": "fark: Selected Lines, Stage-1 Objective $/day"
+  },
+  "e_sw": {
     "durum": "koşuyor",
-    "baslangic": "2026-12-20 17:02:14 UTC"
+    "baslangic": "2026-12-20 18:29:42 UTC"
   }
 }
