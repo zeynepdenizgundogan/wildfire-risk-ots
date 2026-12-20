@@ -1,11 +1,11 @@
 # Test durumu
 
-Son güncelleme: 2026-12-19 23:38:31 UTC
+Son güncelleme: 2026-12-20 09:06:54 UTC
 
 | Aşama | Test | Açıklama | Durum | Süre | Karşılaştırma |
 |---|---|---|---|---|---|
 | 0 Kurulum | `e_sanity` | ε sanity (cum, gün 1, hedef 0/5/10 %): kurulum çalışıyor mu | bitti | 2 dk | hepsi OPTIMAL; önceki ile aynı |
-| 0 Kurulum | `l_sanity` | lex sanity: kurulum çalışıyor mu | bekliyor |  |  |
+| 0 Kurulum | `l_sanity` | lex sanity: kurulum çalışıyor mu | bitti | 2 dk | hepsi OPTIMAL; önceki ile aynı |
 | 1 ε ana testler | `e_full` | ε ana deney: 3 metrik × 5 gün × hedefler | bekliyor |  |  |
 | 1 ε ana testler | `e_robust` | ε robust: üç metrik birlikte (şekil C 4. satır) | bekliyor |  |  |
 | 1 ε ana testler | `e_k` | ε K duyarlılığı (K = 1–8, sw 2000) | bekliyor |  |  |

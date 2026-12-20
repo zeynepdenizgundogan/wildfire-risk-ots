@@ -1,0 +1,69 @@
+
+===== 2026-12-20 09:05:09 UTC | python run_risk_constraint_experiments_claude.py | env {'RISK_OTS_RUN_MODE': 'sanity', 'RISK_OTS_LEX_TOLERANCE': '0.01'} =====
+==============================================================================
+LINE-SPECIFIC SPATIAL RISK - RISK-CONSTRAINT FORMULATION (V5 CLAUDE)
+==============================================================================
+Framework version    : RISK_CONSTRAINT_V5_1_CLAUDE_2026-11-13
+Run mode             : sanity
+Results root         : /home/user/wildfire-risk-ots/spatial_risk_ots_lex/risk_constraint_results_v5_claude_sanity_lex
+Unique scenarios     : 4
+Risk monetization    : NONE
+Risk normalization   : line score / system score sum
+Risk constraint      : enforced every hour
+Base K               : 3
+Switching cost       : 2000.0 $/event
+Lexicographic stage 2: True
+Stage-2 mode         : lex (oa, delta=0.01 $, time limit 3600 s)
+Primary cost tolerance: 10.0 $/day
+Seed / threads       : 0 / default
+Polish fixed topology: True
+Parallel symmetry    : True
+DC tap convention    : legacy
+Terminal line status : None
+Hourly tau profile   : False
+Weight override     : False
+==============================================================================
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+[DONE] exp_all_on_baseline__metric_cum__rd_1__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1246013.43
+[DONE] exp_risk_target_sweep__metric_cum__rd_1__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1246013.43
+[DONE] exp_risk_target_sweep__metric_cum__rd_1__K_3__tau_5pct__sw_2000 | selected=l21 | target=5.0% | min_achieved=5.56% | obj=1248013.43
+[DONE] exp_risk_target_sweep__metric_cum__rd_1__K_3__tau_10pct__sw_2000 | selected=l21,l31 | target=10.0% | min_achieved=11.00% | obj=1250013.43
+
+Completed. Main summary:
+/home/user/wildfire-risk-ots/spatial_risk_ots_lex/risk_constraint_results_v5_claude_sanity_lex/00_master/all_runs.csv
+
+Per-run checks failed : 0 / 53
+Cross-tau checks      : 3 pairs | cost-monotone violations=0 | blended-nesting violations=0
+
+IMPORTANT checks:
+  1) K=0 all-on rows must have zero closed lines.
+  2) Target must be met EVERY hour (Minimum Risk Margin % >= 0).
+  3) Load shedding should remain zero.
+  4) Stage-2 Tie-Break Proven Optimal and Tie-Break Resolvable should be True.
+  5) cross_run_checks.csv: blended-nesting violations should be 0
+     (V4.1 had 13 - that was the tie-break noise).
+  6) Polish Cost Change $ shows how much of the old cost noise was
+     solver tolerance exploitation.
