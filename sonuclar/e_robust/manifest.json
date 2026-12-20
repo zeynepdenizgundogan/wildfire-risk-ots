@@ -1,0 +1,39 @@
+{
+  "test": {
+    "id": "e_robust",
+    "asama": 1,
+    "klasor": "spatial_risk_ots_epsilon",
+    "komut": [
+      "run_risk_constraint_experiments_claude.py"
+    ],
+    "env": {
+      "RISK_OTS_RUN_MODE": "robust"
+    },
+    "cikti": "risk_constraint_results_v5_claude_robust",
+    "ana_csv": "00_master/all_runs.csv",
+    "onceki": "spatial_risk_ots/results_robust/all_runs.csv",
+    "anahtar": [
+      "Scenario ID"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Total Objective $/day",
+      "Minimum Achieved Risk Reduction %",
+      "Solver Status"
+    ],
+    "bagimli": [
+      "e_sanity"
+    ],
+    "tahmini_dk": 60,
+    "aciklama": "ε robust: üç metrik birlikte (şekil C 4. satır)"
+  },
+  "baslangic": "2026-12-20 13:08:38 UTC",
+  "bitis": "2026-12-20 13:21:00 UTC",
+  "sure_dk": 12.37,
+  "cikis_kodu": 0,
+  "kod_surumu": "459de8f30020e018ca91a1c74485ca15f79e18ac",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}

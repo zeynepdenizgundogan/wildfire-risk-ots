@@ -1,14 +1,14 @@
 # Test durumu
 
-Son güncelleme: 2026-12-20 11:28:38 UTC
+Son güncelleme: 2026-12-20 13:21:12 UTC
 
 | Aşama | Test | Açıklama | Durum | Süre | Karşılaştırma |
 |---|---|---|---|---|---|
 | 0 Kurulum | `e_sanity` | ε sanity (cum, gün 1, hedef 0/5/10 %): kurulum çalışıyor mu | bitti | 2 dk | hepsi OPTIMAL; önceki ile aynı |
 | 0 Kurulum | `l_sanity` | lex sanity: kurulum çalışıyor mu | bitti | 2 dk | hepsi OPTIMAL; önceki ile aynı |
 | 1 ε ana testler | `e_full` | ε ana deney: 3 metrik × 5 gün × hedefler | bitti | 46 dk | hepsi OPTIMAL; fark: Selected Lines |
-| 1 ε ana testler | `e_robust` | ε robust: üç metrik birlikte (şekil C 4. satır) | bekliyor |  |  |
-| 1 ε ana testler | `e_k` | ε K duyarlılığı (K = 1–8, sw 2000) | bekliyor |  |  |
+| 1 ε ana testler | `e_robust` | ε robust: üç metrik birlikte (şekil C 4. satır) | bitti | 12 dk | hepsi OPTIMAL; önceki ile aynı |
+| 1 ε ana testler | `e_k` | ε K duyarlılığı (K = 1–8, sw 2000) | koşuyor |  |  |
 | 1 ε ana testler | `e_stress` | ε yük stresi ×1.00–1.20 | bekliyor |  |  |
 | 1 ε ana testler | `e_gap` | ε MIP gap duyarlılığı (Stage 2 kapalı) | bekliyor |  |  |
 | 1 ε ana testler | `e_sw` | ε anahtarlama maliyeti taraması + statik | bekliyor |  |  |

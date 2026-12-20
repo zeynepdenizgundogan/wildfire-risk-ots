@@ -22,5 +22,15 @@
     "baslangic": "2026-12-20 10:55:00 UTC",
     "sure_dk": 33.6274346,
     "ozet": "hepsi OPTIMAL; önceki ile aynı"
+  },
+  "e_robust": {
+    "durum": "bitti",
+    "baslangic": "2026-12-20 13:08:38 UTC",
+    "sure_dk": 12.366671,
+    "ozet": "hepsi OPTIMAL; önceki ile aynı"
+  },
+  "e_k": {
+    "durum": "koşuyor",
+    "baslangic": "2026-12-20 13:21:12 UTC"
   }
 }
