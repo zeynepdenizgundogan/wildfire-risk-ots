@@ -32,3 +32,81 @@ Toplam weight     : 365
 [DONE] max_rd1_tau10pct gap=1e-02 seed=1 | obj=1259833.3071 | lines=l12,l18,l20 | solver=12.4s
 [RESUME] not cached (unpicklable, unused after solve): model
 [DONE] max_rd1_tau10pct gap=1e-02 seed=2 | obj=1259833.3071 | lines=l13,l18,l20 | solver=8.5s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] max_rd1_tau10pct gap=1e-03 seed=0 | obj=1259833.3047 | lines=l13,l18,l20 | solver=31.4s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] max_rd1_tau10pct gap=1e-03 seed=1 | obj=1259833.3071 | lines=l12,l18,l20 | solver=32.4s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] max_rd1_tau10pct gap=1e-03 seed=2 | obj=1259833.3071 | lines=l13,l18,l20 | solver=21.9s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] max_rd1_tau10pct gap=1e-04 seed=0 | obj=1259833.3047 | lines=l13,l18,l20 | solver=32.2s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] max_rd1_tau10pct gap=1e-04 seed=1 | obj=1259833.3071 | lines=l12,l18,l20 | solver=33.5s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] max_rd1_tau10pct gap=1e-04 seed=2 | obj=1259833.3071 | lines=l13,l18,l20 | solver=22.0s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] max_rd1_tau10pct gap=1e-06 seed=0 | obj=1259833.3047 | lines=l13,l18,l20 | solver=31.8s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] max_rd1_tau10pct gap=1e-06 seed=1 | obj=1259833.3071 | lines=l12,l18,l20 | solver=30.4s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] max_rd1_tau10pct gap=1e-06 seed=2 | obj=1259833.3071 | lines=l13,l18,l20 | solver=21.7s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] max_rd1_tau10pct gap=1e-09 seed=0 | obj=1259833.3047 | lines=l13,l18,l20 | solver=30.4s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] max_rd1_tau10pct gap=1e-09 seed=1 | obj=1259833.3071 | lines=l12,l18,l20 | solver=30.3s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] max_rd1_tau10pct gap=1e-09 seed=2 | obj=1259833.3071 | lines=l13,l18,l20 | solver=21.5s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] mean_rd1_tau10pct gap=1e-02 seed=0 | obj=1259833.3071 | lines=l12,l18,l22 | solver=9.7s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] mean_rd1_tau10pct gap=1e-02 seed=1 | obj=1259833.3071 | lines=l12,l18,l22 | solver=10.0s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] mean_rd1_tau10pct gap=1e-02 seed=2 | obj=1259833.3071 | lines=l12,l18,l22 | solver=9.3s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] mean_rd1_tau10pct gap=1e-03 seed=0 | obj=1259833.3016 | lines=l12,l18,l22 | solver=264.5s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] mean_rd1_tau10pct gap=1e-03 seed=1 | obj=1259833.2999 | lines=l12,l18,l22 | solver=355.5s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] mean_rd1_tau10pct gap=1e-03 seed=2 | obj=1259833.3054 | lines=l12,l18,l22 | solver=335.2s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] mean_rd1_tau10pct gap=1e-04 seed=0 | obj=1259833.3016 | lines=l12,l18,l22 | solver=286.2s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] mean_rd1_tau10pct gap=1e-04 seed=1 | obj=1259833.2999 | lines=l12,l18,l22 | solver=353.9s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] mean_rd1_tau10pct gap=1e-04 seed=2 | obj=1259833.3023 | lines=l12,l18,l22 | solver=343.7s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] mean_rd1_tau10pct gap=1e-06 seed=0 | obj=1259833.3016 | lines=l12,l18,l22 | solver=310.6s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] mean_rd1_tau10pct gap=1e-06 seed=1 | obj=1259833.2999 | lines=l12,l18,l22 | solver=355.8s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] mean_rd1_tau10pct gap=1e-06 seed=2 | obj=1259833.3023 | lines=l12,l18,l22 | solver=354.3s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] mean_rd1_tau10pct gap=1e-09 seed=0 | obj=1259833.3016 | lines=l12,l18,l22 | solver=297.9s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] mean_rd1_tau10pct gap=1e-09 seed=1 | obj=1259833.2999 | lines=l12,l18,l22 | solver=342.0s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] mean_rd1_tau10pct gap=1e-09 seed=2 | obj=1259833.3023 | lines=l12,l18,l22 | solver=355.0s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] cum_rd1_tau10pct gap=1e-02 seed=0 | obj=1252013.4292 | lines=l2,l4,l6 | solver=3.4s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] cum_rd1_tau10pct gap=1e-02 seed=1 | obj=1252013.4292 | lines=l2,l4,l6 | solver=7.2s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] cum_rd1_tau10pct gap=1e-02 seed=2 | obj=1252013.4292 | lines=l2,l4,l6 | solver=3.5s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] cum_rd1_tau10pct gap=1e-03 seed=0 | obj=1250013.4292 | lines=l21,l38 | solver=75.5s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] cum_rd1_tau10pct gap=1e-03 seed=1 | obj=1250013.4292 | lines=l21,l38 | solver=70.3s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] cum_rd1_tau10pct gap=1e-03 seed=2 | obj=1250013.4292 | lines=l21,l38 | solver=67.6s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] cum_rd1_tau10pct gap=1e-04 seed=0 | obj=1250013.4292 | lines=l21,l38 | solver=72.7s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] cum_rd1_tau10pct gap=1e-04 seed=1 | obj=1250013.4292 | lines=l21,l38 | solver=72.5s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] cum_rd1_tau10pct gap=1e-04 seed=2 | obj=1250013.4292 | lines=l21,l38 | solver=71.7s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] cum_rd1_tau10pct gap=1e-06 seed=0 | obj=1250013.4292 | lines=l21,l38 | solver=73.8s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] cum_rd1_tau10pct gap=1e-06 seed=1 | obj=1250013.4292 | lines=l21,l38 | solver=67.6s
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] cum_rd1_tau10pct gap=1e-06 seed=2 | obj=1250013.4292 | lines=l21,l38 | solver=67.8s
