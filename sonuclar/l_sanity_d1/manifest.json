@@ -1,0 +1,39 @@
+{
+  "test": {
+    "id": "l_sanity_d1",
+    "asama": 0,
+    "klasor": "spatial_risk_ots_lex",
+    "komut": [
+      "run_risk_constraint_experiments_claude.py"
+    ],
+    "env": {
+      "RISK_OTS_RUN_MODE": "sanity",
+      "RISK_OTS_LEX_TOLERANCE": "1",
+      "RISK_OTS_RESULTS_SUFFIX": "_d1"
+    },
+    "cikti": "risk_constraint_results_v5_claude_sanity_lex_d1",
+    "ana_csv": "00_master/all_runs.csv",
+    "onceki": "sonuclar/l_sanity/cikti/00_master/all_runs.csv",
+    "anahtar": [
+      "Scenario ID"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Total Objective $/day",
+      "Minimum Achieved Risk Reduction %",
+      "Solver Status"
+    ],
+    "bagimli": [],
+    "tahmini_dk": 10,
+    "aciklama": "lex sanity: kurulum çalışıyor mu — δ = 1 $ (önceki = aynı test, δ = 0.01 $)"
+  },
+  "baslangic": "2026-12-21 23:01:39 UTC",
+  "bitis": "2026-12-21 23:03:31 UTC",
+  "sure_dk": 1.88,
+  "cikis_kodu": 0,
+  "kod_surumu": "5003e493dbe68e0e7fd09dfbad58ca5140b0fc61",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}
