@@ -1,0 +1,34 @@
+
+===== 2026-12-21 00:30:36 UTC | python run_k_sensitivity_claude.py | env {'RISK_OTS_LEX_TOLERANCE': '0.01'} =====
+Stage-2 mode: lex  ->  results: /home/user/wildfire-risk-ots/spatial_risk_ots_lex/sensitivity_results_claude/k_sensitivity_lex
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=cum rd=1 K=1

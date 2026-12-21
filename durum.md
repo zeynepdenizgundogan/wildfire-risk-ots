@@ -1,6 +1,6 @@
 # Test durumu
 
-Son güncelleme: 2026-12-21 00:20:02 UTC
+Son güncelleme: 2026-12-21 00:30:36 UTC
 
 | Aşama | Test | Açıklama | Durum | Süre | Karşılaştırma |
 |---|---|---|---|---|---|
@@ -18,8 +18,8 @@ Son güncelleme: 2026-12-21 00:20:02 UTC
 | 2 ε tanı testleri | `e_exp4` | Exp4ε: sw eşikleri δ ile ölçekleniyor mu | bekliyor |  |  |
 | 2 ε tanı testleri | `e_exp6` | Exp6: δ × sw birlikte | bekliyor |  |  |
 | 3 lex | `l_full` | lex ana deney | bitti | 34 dk | hepsi OPTIMAL; önceki ile aynı |
-| 3 lex | `l_robust` | lex robust | koşuyor |  |  |
-| 3 lex | `l_k` | lex K duyarlılığı (önceki = ε sonucu: lex vs ε karşılaştırması) | bekliyor |  |  |
+| 3 lex | `l_robust` | lex robust | bitti | 10 dk | hepsi OPTIMAL; önceki ile aynı |
+| 3 lex | `l_k` | lex K duyarlılığı (önceki = ε sonucu: lex vs ε karşılaştırması) | koşuyor |  |  |
 | 3 lex | `l_stress` | lex yük stresi (önceki = ε sonucu) | bekliyor |  |  |
 | 3 lex | `l_sw` | lex anahtarlama maliyeti taraması (önceki = ε sonucu) | bekliyor |  |  |
 | 4 ε vs lex | `l_exp4` | Exp4lex: lex Stage 2 güvenilir çözülüyor mu | bekliyor |  |  |

@@ -54,7 +54,13 @@
     "ozet": "hepsi OPTIMAL; fark: Selected Lines, Static Selected Lines"
   },
   "l_robust": {
+    "durum": "bitti",
+    "baslangic": "2026-12-21 00:20:02 UTC",
+    "sure_dk": 10.392907383333332,
+    "ozet": "hepsi OPTIMAL; önceki ile aynı"
+  },
+  "l_k": {
     "durum": "koşuyor",
-    "baslangic": "2026-12-21 00:20:02 UTC"
+    "baslangic": "2026-12-21 00:30:36 UTC"
   }
 }
