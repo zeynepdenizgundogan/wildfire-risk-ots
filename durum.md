@@ -1,6 +1,6 @@
 # Test durumu
 
-Son güncelleme: 2026-12-21 15:45:18 UTC
+Son güncelleme: 2026-12-21 23:03:40 UTC
 
 | Aşama | Test | Açıklama | Durum | Süre | Karşılaştırma |
 |---|---|---|---|---|---|
@@ -26,3 +26,9 @@ Son güncelleme: 2026-12-21 15:45:18 UTC
 | 3 lex | `l_delta_sweep` | lex δ taraması (Pareto): δ ∈ {0.1 … 100} × 15 ana vaka + 2 l_sw vakası | bitti | 103 dk | hepsi OPTIMAL; önceki yok |
 | 4 ε vs lex | `l_exp4` | Exp4lex: lex Stage 2 güvenilir çözülüyor mu | bekliyor |  |  |
 | 4 ε vs lex | `l_exp5` | Exp5: δ toleransı, ε vs lex | bekliyor |  |  |
+| 0 Kurulum | `l_sanity_d1` | lex sanity: kurulum çalışıyor mu — δ = 1 $ (önceki = aynı test, δ = 0.01 $) | bitti | 2 dk | hepsi OPTIMAL; önceki ile aynı |
+| 3 lex | `l_full_d1` | lex ana deney — δ = 1 $ (önceki = aynı test, δ = 0.01 $) | koşuyor |  |  |
+| 3 lex | `l_robust_d1` | lex robust — δ = 1 $ (önceki = aynı test, δ = 0.01 $) | bekliyor |  |  |
+| 3 lex | `l_k_d1` | lex K duyarlılığı — δ = 1 $ (önceki = aynı test, δ = 0.01 $) | bekliyor |  |  |
+| 3 lex | `l_stress_d1` | lex yük stresi — δ = 1 $ (önceki = aynı test, δ = 0.01 $) | bekliyor |  |  |
+| 3 lex | `l_sw_d1` | lex anahtarlama maliyeti taraması — δ = 1 $ (önceki = aynı test, δ = 0.01 $) | bekliyor |  |  |

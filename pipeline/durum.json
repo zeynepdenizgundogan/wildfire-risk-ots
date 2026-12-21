@@ -88,5 +88,15 @@
     "baslangic": "2026-12-21 14:02:17 UTC",
     "sure_dk": 103.01694673333333,
     "ozet": "hepsi OPTIMAL; önceki yok"
+  },
+  "l_sanity_d1": {
+    "durum": "bitti",
+    "baslangic": "2026-12-21 23:01:39 UTC",
+    "sure_dk": 1.8781417500000002,
+    "ozet": "hepsi OPTIMAL; önceki ile aynı"
+  },
+  "l_full_d1": {
+    "durum": "koşuyor",
+    "baslangic": "2026-12-21 23:03:40 UTC"
   }
 }
