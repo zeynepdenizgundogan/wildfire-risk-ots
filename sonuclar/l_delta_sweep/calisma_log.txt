@@ -28,3 +28,287 @@ Toplam weight     : 365
 [DONE] delta=0.1 cum rd=2 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1047675.207281 | lex=OPTIMAL | 24s
 [DONE] delta=0.1 cum rd=3 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1004882.129500 | lex=OPTIMAL | 34s
 [DONE] delta=0.1 cum rd=4 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1119252.423628 | lex=OPTIMAL | 61s
+[DONE] delta=0.1 cum rd=5 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1111822.794575 | lex=OPTIMAL | 58s
+[DONE] delta=0.1 mean rd=1 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1259833.307115 | lex=OPTIMAL | 353s
+[DONE] delta=0.1 mean rd=2 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1049675.207281 | lex=OPTIMAL | 35s
+[DONE] delta=0.1 mean rd=3 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1006882.129500 | lex=OPTIMAL | 32s
+[DONE] delta=0.1 mean rd=4 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1121622.824634 | lex=OPTIMAL | 37s
+[DONE] delta=0.1 mean rd=5 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1113834.003172 | lex=OPTIMAL | 33s
+[DONE] delta=0.1 max rd=1 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1259833.307115 | lex=OPTIMAL | 36s
+[DONE] delta=0.1 max rd=2 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1049675.207281 | lex=OPTIMAL | 13s
+[DONE] delta=0.1 max rd=3 sw=2000 | lines=l12,l18,l20 | risk=21.487999 | obj=1006882.129500 | lex=OPTIMAL | 12s
+[DONE] delta=0.1 max rd=4 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1121622.824634 | lex=OPTIMAL | 18s
+[DONE] delta=0.1 max rd=5 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1113834.003172 | lex=OPTIMAL | 10s
+[DONE] delta=0.1 cum rd=2 sw=1000 | lines=l12,l21 | risk=20.856176 | obj=1045675.207281 | lex=OPTIMAL | 26s
+[DONE] delta=0.1 mean rd=3 sw=250 | lines=l12,l18,l22 | risk=21.332975 | obj=1001632.129500 | lex=OPTIMAL | 35s
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+[DONE] delta=0.5 cum rd=1 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1250013.429221 | lex=OPTIMAL | 89s
+[DONE] delta=0.5 cum rd=2 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1047675.207281 | lex=OPTIMAL | 21s
+[DONE] delta=0.5 cum rd=3 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1004882.129500 | lex=OPTIMAL | 30s
+[DONE] delta=0.5 cum rd=4 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1119252.423628 | lex=OPTIMAL | 58s
+[DONE] delta=0.5 cum rd=5 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1111822.794575 | lex=OPTIMAL | 54s
+[DONE] delta=0.5 mean rd=1 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1259833.307115 | lex=OPTIMAL | 333s
+[DONE] delta=0.5 mean rd=2 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1049675.207281 | lex=OPTIMAL | 41s
+[DONE] delta=0.5 mean rd=3 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1006882.129500 | lex=OPTIMAL | 37s
+[DONE] delta=0.5 mean rd=4 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1121622.824634 | lex=OPTIMAL | 40s
+[DONE] delta=0.5 mean rd=5 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1113834.003172 | lex=OPTIMAL | 35s
+[DONE] delta=0.5 max rd=1 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1259833.307115 | lex=OPTIMAL | 39s
+[DONE] delta=0.5 max rd=2 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1049675.207281 | lex=OPTIMAL | 13s
+[DONE] delta=0.5 max rd=3 sw=2000 | lines=l12,l18,l20 | risk=21.487999 | obj=1006882.129500 | lex=OPTIMAL | 13s
+[DONE] delta=0.5 max rd=4 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1121622.824634 | lex=OPTIMAL | 18s
+[DONE] delta=0.5 max rd=5 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1113834.003172 | lex=OPTIMAL | 13s
+[DONE] delta=0.5 cum rd=2 sw=1000 | lines=l12,l21 | risk=20.856176 | obj=1045675.207281 | lex=OPTIMAL | 29s
+[DONE] delta=0.5 mean rd=3 sw=250 | lines=l12,l18,l22 | risk=21.332975 | obj=1001632.129500 | lex=OPTIMAL | 34s
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+[DONE] delta=1 cum rd=1 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1250013.429221 | lex=OPTIMAL | 97s
+[DONE] delta=1 cum rd=2 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1047675.207281 | lex=OPTIMAL | 23s
+[DONE] delta=1 cum rd=3 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1004882.129500 | lex=OPTIMAL | 31s
+[DONE] delta=1 cum rd=4 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1119252.423628 | lex=OPTIMAL | 64s
+[DONE] delta=1 cum rd=5 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1111822.794575 | lex=OPTIMAL | 56s
+[DONE] delta=1 mean rd=1 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1259833.307115 | lex=OPTIMAL | 359s
+[DONE] delta=1 mean rd=2 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1049675.207281 | lex=OPTIMAL | 35s
+[DONE] delta=1 mean rd=3 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1006882.129500 | lex=OPTIMAL | 35s
+[DONE] delta=1 mean rd=4 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1121622.824634 | lex=OPTIMAL | 36s
+[DONE] delta=1 mean rd=5 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1113834.003172 | lex=OPTIMAL | 31s
+[DONE] delta=1 max rd=1 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1259833.307115 | lex=OPTIMAL | 35s
+[DONE] delta=1 max rd=2 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1049675.207281 | lex=OPTIMAL | 12s
+[DONE] delta=1 max rd=3 sw=2000 | lines=l12,l18,l20 | risk=21.487999 | obj=1006882.129500 | lex=OPTIMAL | 13s
+[DONE] delta=1 max rd=4 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1121622.824634 | lex=OPTIMAL | 17s
+[DONE] delta=1 max rd=5 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1113834.003172 | lex=OPTIMAL | 11s
+[DONE] delta=1 cum rd=2 sw=1000 | lines=l12,l21 | risk=20.856176 | obj=1045675.207281 | lex=OPTIMAL | 26s
+[DONE] delta=1 mean rd=3 sw=250 | lines=l12,l18,l22 | risk=21.332975 | obj=1001632.129500 | lex=OPTIMAL | 32s
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+[DONE] delta=5 cum rd=1 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1250013.429221 | lex=OPTIMAL | 83s
+[DONE] delta=5 cum rd=2 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1047675.207281 | lex=OPTIMAL | 19s
+[DONE] delta=5 cum rd=3 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1004882.129500 | lex=OPTIMAL | 27s
+[DONE] delta=5 cum rd=4 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1119252.423628 | lex=OPTIMAL | 58s
+[DONE] delta=5 cum rd=5 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1111822.794575 | lex=OPTIMAL | 45s
+[DONE] delta=5 mean rd=1 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1259833.307115 | lex=OPTIMAL | 340s
+[DONE] delta=5 mean rd=2 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1049675.207281 | lex=OPTIMAL | 37s
+[DONE] delta=5 mean rd=3 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1006882.129500 | lex=OPTIMAL | 38s
+[DONE] delta=5 mean rd=4 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1121622.824634 | lex=OPTIMAL | 40s
+[DONE] delta=5 mean rd=5 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1113834.003172 | lex=OPTIMAL | 34s
+[DONE] delta=5 max rd=1 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1259833.307115 | lex=OPTIMAL | 40s
+[DONE] delta=5 max rd=2 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1049675.207281 | lex=OPTIMAL | 12s
+[DONE] delta=5 max rd=3 sw=2000 | lines=l12,l18,l20 | risk=21.487999 | obj=1006882.129500 | lex=OPTIMAL | 13s
+[DONE] delta=5 max rd=4 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1121622.824634 | lex=OPTIMAL | 19s
+[DONE] delta=5 max rd=5 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1113834.003172 | lex=OPTIMAL | 11s
+[DONE] delta=5 cum rd=2 sw=1000 | lines=l12,l21 | risk=20.856176 | obj=1045675.207281 | lex=OPTIMAL | 27s
+[DONE] delta=5 mean rd=3 sw=250 | lines=l12,l18,l22 | risk=21.332975 | obj=1001632.129500 | lex=OPTIMAL | 34s
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+[DONE] delta=10 cum rd=1 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1250013.429221 | lex=OPTIMAL | 94s
+[DONE] delta=10 cum rd=2 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1047675.207281 | lex=OPTIMAL | 22s
+[DONE] delta=10 cum rd=3 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1004882.129500 | lex=OPTIMAL | 35s
+[DONE] delta=10 cum rd=4 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1119252.423628 | lex=OPTIMAL | 65s
+[DONE] delta=10 cum rd=5 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1111822.794575 | lex=OPTIMAL | 57s
+[DONE] delta=10 mean rd=1 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1259833.307115 | lex=OPTIMAL | 359s
+[DONE] delta=10 mean rd=2 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1049675.207281 | lex=OPTIMAL | 35s
+[DONE] delta=10 mean rd=3 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1006882.129500 | lex=OPTIMAL | 38s
+[DONE] delta=10 mean rd=4 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1121622.824634 | lex=OPTIMAL | 39s
+[DONE] delta=10 mean rd=5 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1113834.003172 | lex=OPTIMAL | 33s
+[DONE] delta=10 max rd=1 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1259833.307115 | lex=OPTIMAL | 36s
+[DONE] delta=10 max rd=2 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1049675.207281 | lex=OPTIMAL | 12s
+[DONE] delta=10 max rd=3 sw=2000 | lines=l12,l18,l20 | risk=21.487999 | obj=1006882.129500 | lex=OPTIMAL | 13s
+[DONE] delta=10 max rd=4 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1121622.824634 | lex=OPTIMAL | 18s
+[DONE] delta=10 max rd=5 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1113834.003172 | lex=OPTIMAL | 10s
+[DONE] delta=10 cum rd=2 sw=1000 | lines=l12,l21 | risk=20.856176 | obj=1045675.207281 | lex=OPTIMAL | 27s
+[DONE] delta=10 mean rd=3 sw=250 | lines=l12,l18,l22 | risk=21.332975 | obj=1001632.129500 | lex=OPTIMAL | 33s
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+[DONE] delta=50 cum rd=1 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1250013.429221 | lex=OPTIMAL | 84s
+[DONE] delta=50 cum rd=2 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1047675.207281 | lex=OPTIMAL | 20s
+[DONE] delta=50 cum rd=3 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1004882.129500 | lex=OPTIMAL | 26s
+[DONE] delta=50 cum rd=4 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1119252.423628 | lex=OPTIMAL | 62s
+[DONE] delta=50 cum rd=5 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1111834.003172 | lex=OPTIMAL | 48s
+[DONE] delta=50 mean rd=1 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1259833.307115 | lex=OPTIMAL | 314s
+[DONE] delta=50 mean rd=2 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1049675.207281 | lex=OPTIMAL | 30s
+[DONE] delta=50 mean rd=3 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1006882.129500 | lex=OPTIMAL | 38s
+[DONE] delta=50 mean rd=4 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1121622.824634 | lex=OPTIMAL | 35s
+[DONE] delta=50 mean rd=5 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1113834.003172 | lex=OPTIMAL | 35s
+[DONE] delta=50 max rd=1 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1259833.307115 | lex=OPTIMAL | 39s
+[DONE] delta=50 max rd=2 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1049675.207281 | lex=OPTIMAL | 11s
+[DONE] delta=50 max rd=3 sw=2000 | lines=l12,l18,l20 | risk=21.487999 | obj=1006882.129500 | lex=OPTIMAL | 12s
+[DONE] delta=50 max rd=4 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1121622.824634 | lex=OPTIMAL | 18s
+[DONE] delta=50 max rd=5 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1113834.003172 | lex=OPTIMAL | 12s
+[DONE] delta=50 cum rd=2 sw=1000 | lines=l12,l21 | risk=20.856176 | obj=1045675.207281 | lex=OPTIMAL | 25s
+[DONE] delta=50 mean rd=3 sw=250 | lines=l12,l18,l22 | risk=21.332975 | obj=1001632.129500 | lex=OPTIMAL | 33s
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+[DONE] delta=100 cum rd=1 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1250013.429221 | lex=OPTIMAL | 84s
+[DONE] delta=100 cum rd=2 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1047675.207281 | lex=OPTIMAL | 21s
+[DONE] delta=100 cum rd=3 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1004882.129500 | lex=OPTIMAL | 30s
+[DONE] delta=100 cum rd=4 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1119252.423628 | lex=OPTIMAL | 55s
+[DONE] delta=100 cum rd=5 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1111834.003172 | lex=OPTIMAL | 48s
+[DONE] delta=100 mean rd=1 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1259833.307115 | lex=OPTIMAL | 315s
+[DONE] delta=100 mean rd=2 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1049675.207281 | lex=OPTIMAL | 30s
+[DONE] delta=100 mean rd=3 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1006882.129500 | lex=OPTIMAL | 31s
+[DONE] delta=100 mean rd=4 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1121622.824634 | lex=OPTIMAL | 34s
+[DONE] delta=100 mean rd=5 sw=2000 | lines=l12,l18,l22 | risk=21.332975 | obj=1113834.003172 | lex=OPTIMAL | 27s
+[DONE] delta=100 max rd=1 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1259833.307115 | lex=OPTIMAL | 33s
+[DONE] delta=100 max rd=2 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1049675.207281 | lex=OPTIMAL | 11s
+[DONE] delta=100 max rd=3 sw=2000 | lines=l12,l18,l20 | risk=21.487999 | obj=1006882.129500 | lex=OPTIMAL | 11s
+[DONE] delta=100 max rd=4 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1121622.824634 | lex=OPTIMAL | 15s
+[DONE] delta=100 max rd=5 sw=2000 | lines=l13,l18,l20 | risk=21.487999 | obj=1113834.003172 | lex=OPTIMAL | 10s
+[DONE] delta=100 cum rd=2 sw=1000 | lines=l12,l21 | risk=20.856176 | obj=1045675.207281 | lex=OPTIMAL | 25s
+[DONE] delta=100 mean rd=3 sw=250 | lines=l12,l18,l22 | risk=21.332975 | obj=1001632.129500 | lex=OPTIMAL | 28s
+Risk Metric  Lex Tolerance $  Gün Sayısı  Ağırlıklı Ek Maliyet $/day  Ağırlıklı Kalan Risk  Ağırlıklı Risk Azalışı vs δ=0.01 %  Ağırlıklı Min. Saatlik Azaltım %  Ağırlıklı Event  Topolojisi Değişen Gün  Lex OPTIMAL Değil
+        cum             0.01           5                    0.000000             21.202021                            0.000000                         11.658246              2.0                       0                  0
+        cum             0.10           5                    0.000000             21.202021                            0.000000                         11.658246              2.0                       0                  0
+        cum             0.50           5                    0.000000             21.202021                            0.000000                         11.658246              2.0                       0                  0
+        cum             1.00           5                    0.000000             21.202021                            0.000000                         11.658246              2.0                       0                  0
+        cum             5.00           5                    0.000000             21.202021                            0.000000                         11.658246              2.0                       0                  0
+        cum            10.00           5                    0.000000             21.202021                            0.000000                         11.658246              2.0                       0                  0
+        cum            50.00           5                    3.500767             21.044316                            0.738282                         12.315351              2.0                       1                  0
+        cum           100.00           5                    3.500767             21.044316                            0.738282                         12.315351              2.0                       1                  0
+        max             0.01           5                    0.000000             21.487999                            0.000000                         10.466671              3.0                       0                  0
+        max             0.10           5                    0.000000             21.487999                            0.000000                         10.466671              3.0                       0                  0
+        max             0.50           5                    0.000000             21.487999                            0.000000                         10.466671              3.0                       0                  0
+        max             1.00           5                    0.000000             21.487999                            0.000000                         10.466671              3.0                       0                  0
+        max             5.00           5                    0.000000             21.487999                            0.000000                         10.466671              3.0                       0                  0
+        max            10.00           5                    0.000000             21.487999                            0.000000                         10.466671              3.0                       0                  0
+        max            50.00           5                    0.000000             21.487999                            0.000000                         10.466671              3.0                       0                  0
+        max           100.00           5                    0.000000             21.487999                            0.000000                         10.466671              3.0                       0                  0
+       mean             0.01           5                    0.000000             21.332975                            0.000000                         11.112604              3.0                       0                  0
+       mean             0.10           5                    0.000000             21.332975                            0.000000                         11.112604              3.0                       0                  0
+       mean             0.50           5                    0.000000             21.332975                            0.000000                         11.112604              3.0                       0                  0
+       mean             1.00           5                    0.000000             21.332975                            0.000000                         11.112604              3.0                       0                  0
+       mean             5.00           5                    0.000000             21.332975                            0.000000                         11.112604              3.0                       0                  0
+       mean            10.00           5                    0.000000             21.332975                            0.000000                         11.112604              3.0                       0                  0
+       mean            50.00           5                    0.000000             21.332975                            0.000000                         11.112604              3.0                       0                  0
+       mean           100.00           5                    0.000000             21.332975                            0.000000                         11.112604              3.0                       0                  0

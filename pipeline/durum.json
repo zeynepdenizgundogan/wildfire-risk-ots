@@ -84,7 +84,9 @@
     "ozet": "hepsi OPTIMAL; önceki ile aynı"
   },
   "l_delta_sweep": {
-    "durum": "koşuyor",
-    "baslangic": "2026-12-21 14:02:17 UTC"
+    "durum": "bitti",
+    "baslangic": "2026-12-21 14:02:17 UTC",
+    "sure_dk": 103.01694673333333,
+    "ozet": "hepsi OPTIMAL; önceki yok"
   }
 }

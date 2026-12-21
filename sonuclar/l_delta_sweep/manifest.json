@@ -1,0 +1,39 @@
+{
+  "test": {
+    "id": "l_delta_sweep",
+    "asama": 3,
+    "klasor": "spatial_risk_ots_lex",
+    "komut": [
+      "run_lex_delta_sweep_claude.py"
+    ],
+    "env": {},
+    "cikti": "sensitivity_results_claude/lex_delta_sweep",
+    "ana_csv": "all_runs.csv",
+    "onceki": null,
+    "anahtar": [
+      "Risk Metric",
+      "RepDay",
+      "Switching Cost $/event",
+      "Lex Tolerance $"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Total Objective $/day"
+    ],
+    "bagimli": [
+      "l_full",
+      "l_sw"
+    ],
+    "tahmini_dk": 120,
+    "aciklama": "lex δ taraması (Pareto): δ ∈ {0.1 … 100} × 15 ana vaka + 2 l_sw vakası"
+  },
+  "baslangic": "2026-12-21 14:02:17 UTC",
+  "bitis": "2026-12-21 15:45:18 UTC",
+  "sure_dk": 103.02,
+  "cikis_kodu": 0,
+  "kod_surumu": "7ca2d04d749c4234858e8d8aeca194913206afc3",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}
