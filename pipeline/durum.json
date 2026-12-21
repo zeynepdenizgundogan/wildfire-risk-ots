@@ -72,7 +72,9 @@
     "ozet": "hepsi OPTIMAL; fark: Selected Lines"
   },
   "l_sw": {
-    "durum": "koşuyor",
-    "baslangic": "2026-12-21 07:41:56 UTC"
+    "durum": "bitti",
+    "baslangic": "2026-12-21 07:41:56 UTC",
+    "sure_dk": 86.44845364999999,
+    "ozet": "hepsi OPTIMAL; fark: Selected Lines, Static Selected Lines"
   }
 }

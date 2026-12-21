@@ -1040,3 +1040,138 @@ Toplam weight     : 365
 [RESUME] cached solve reused: k=3, metric='mean', rep_day=1, switching_cost=500.0, target=0.1
 [RESUME] cached solve reused: k=3, metric='mean', rep_day=1, switching_cost=500.0, target=0.1, topology_mode='static'
 [DONE] metric=mean rd=1 sw=500 | dynamic=False | lines=l12,l18,l22 | obj=1255333.31 | dyn_benefit=-0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=1 sw=1000 | dynamic=False | lines=l12,l18,l22 | obj=1256833.31 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=1 sw=2000 | dynamic=False | lines=l12,l18,l22 | obj=1259833.31 | dyn_benefit=-0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=1 sw=5000 | dynamic=False | lines=l12,l18,l22 | obj=1268833.31 | dyn_benefit=-0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=1 sw=10000 | dynamic=False | lines=l12,l18,l22 | obj=1283833.31 | dyn_benefit=-0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=2 sw=0 | dynamic=False | lines=l12,l18,l22 | obj=1043675.21 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=2 sw=25 | dynamic=False | lines=l12,l18,l22 | obj=1043750.21 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=2 sw=50 | dynamic=False | lines=l12,l18,l22 | obj=1043825.21 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=2 sw=100 | dynamic=False | lines=l12,l18,l22 | obj=1043975.21 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=2 sw=250 | dynamic=False | lines=l12,l18,l22 | obj=1044425.21 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=2 sw=500 | dynamic=False | lines=l12,l18,l22 | obj=1045175.21 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=2 sw=1000 | dynamic=False | lines=l12,l18,l22 | obj=1046675.21 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=2 sw=2000 | dynamic=False | lines=l12,l18,l22 | obj=1049675.21 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=2 sw=5000 | dynamic=False | lines=l12,l18,l22 | obj=1058675.21 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=2 sw=10000 | dynamic=False | lines=l12,l18,l22 | obj=1073675.21 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=3 sw=0 | dynamic=False | lines=l12,l18,l22 | obj=1000882.13 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=3 sw=25 | dynamic=False | lines=l12,l18,l22 | obj=1000957.13 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=3 sw=50 | dynamic=False | lines=l12,l18,l22 | obj=1001032.13 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=3 sw=100 | dynamic=False | lines=l12,l18,l22 | obj=1001182.13 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=3 sw=250 | dynamic=False | lines=l2,l12,l22 | obj=1001632.13 | dyn_benefit=-0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=3 sw=500 | dynamic=False | lines=l12,l18,l22 | obj=1002382.13 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=3 sw=1000 | dynamic=False | lines=l12,l18,l22 | obj=1003882.13 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=3 sw=2000 | dynamic=False | lines=l12,l18,l22 | obj=1006882.13 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=3 sw=5000 | dynamic=False | lines=l12,l18,l22 | obj=1015882.13 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=3 sw=10000 | dynamic=False | lines=l12,l18,l22 | obj=1030882.13 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=4 sw=0 | dynamic=False | lines=l12,l18,l22 | obj=1115622.82 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=4 sw=25 | dynamic=False | lines=l12,l18,l22 | obj=1115697.82 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=4 sw=50 | dynamic=False | lines=l12,l18,l22 | obj=1115772.82 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=4 sw=100 | dynamic=False | lines=l12,l18,l22 | obj=1115922.82 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=4 sw=250 | dynamic=False | lines=l12,l18,l22 | obj=1116372.82 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=4 sw=500 | dynamic=False | lines=l12,l18,l22 | obj=1117122.82 | dyn_benefit=-0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=4 sw=1000 | dynamic=False | lines=l12,l18,l22 | obj=1118622.82 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=4 sw=2000 | dynamic=False | lines=l12,l18,l22 | obj=1121622.82 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=4 sw=5000 | dynamic=False | lines=l12,l18,l22 | obj=1130622.82 | dyn_benefit=-0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=4 sw=10000 | dynamic=False | lines=l12,l18,l22 | obj=1145622.82 | dyn_benefit=-0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=5 sw=0 | dynamic=False | lines=l12,l18,l22 | obj=1107834.00 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=5 sw=25 | dynamic=False | lines=l12,l18,l22 | obj=1107909.00 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=5 sw=50 | dynamic=False | lines=l12,l18,l22 | obj=1107984.00 | dyn_benefit=-0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=5 sw=100 | dynamic=False | lines=l12,l18,l22 | obj=1108134.00 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=5 sw=250 | dynamic=False | lines=l12,l18,l22 | obj=1108584.00 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=5 sw=500 | dynamic=False | lines=l12,l18,l22 | obj=1109334.00 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=5 sw=1000 | dynamic=False | lines=l12,l18,l22 | obj=1110834.00 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=5 sw=2000 | dynamic=False | lines=l12,l18,l22 | obj=1113834.00 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=5 sw=5000 | dynamic=False | lines=l12,l18,l22 | obj=1122834.00 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=5 sw=10000 | dynamic=False | lines=l12,l18,l22 | obj=1137834.00 | dyn_benefit=0.00
+
+Switching-cost sensitivity completed (Stage-2 mode: lex).
+Results: /home/user/wildfire-risk-ots/spatial_risk_ots_lex/sensitivity_results_claude/switching_cost_sensitivity_lex
