@@ -1,0 +1,40 @@
+{
+  "test": {
+    "id": "l_k",
+    "asama": 3,
+    "klasor": "spatial_risk_ots_lex",
+    "komut": [
+      "run_k_sensitivity_claude.py"
+    ],
+    "env": {
+      "RISK_OTS_LEX_TOLERANCE": "0.01"
+    },
+    "cikti": "sensitivity_results_claude/k_sensitivity_lex",
+    "ana_csv": "all_runs.csv",
+    "onceki": "spatial_risk_ots/results_k/all_runs.csv",
+    "anahtar": [
+      "Risk Metric",
+      "RepDay",
+      "K"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Total Objective $/day",
+      "Solver Status"
+    ],
+    "bagimli": [
+      "l_sanity"
+    ],
+    "tahmini_dk": 120,
+    "aciklama": "lex K duyarlılığı (önceki = ε sonucu: lex vs ε karşılaştırması)"
+  },
+  "baslangic": "2026-12-21 00:30:36 UTC",
+  "bitis": "2026-12-21 01:33:12 UTC",
+  "sure_dk": 62.59,
+  "cikis_kodu": 0,
+  "kod_surumu": "a73765d62aa29c1ad3ce1a86de7f857fb0b3bb03",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}

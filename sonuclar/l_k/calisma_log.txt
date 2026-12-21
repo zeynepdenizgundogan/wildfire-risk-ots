@@ -32,3 +32,215 @@ Toplam weight     : 365
 [RESUME] not cached (unpicklable, unused after solve): model
 [RESUME] not cached (unpicklable, unused after solve): model
 [INFEASIBLE] metric=cum rd=1 K=1
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=1 K=2 | risk=10.995% | lines=l21,l31 | obj=1250013.43
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=1 K=3 | risk=10.995% | lines=l21,l31 | obj=1250013.43
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=1 K=4 | risk=10.995% | lines=l21,l31 | obj=1250013.43
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=1 K=5 | risk=10.995% | lines=l21,l31 | obj=1250013.43
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=1 K=6 | risk=10.995% | lines=l21,l31 | obj=1250013.43
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=1 K=8 | risk=10.995% | lines=l21,l31 | obj=1250013.43
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=cum rd=2 K=1
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=2 K=2 | risk=13.099% | lines=l12,l21 | obj=1047675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=2 K=3 | risk=13.099% | lines=l12,l21 | obj=1047675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=2 K=4 | risk=13.099% | lines=l12,l21 | obj=1047675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=2 K=5 | risk=13.099% | lines=l12,l21 | obj=1047675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=2 K=6 | risk=13.099% | lines=l12,l21 | obj=1047675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=2 K=8 | risk=13.099% | lines=l12,l21 | obj=1047675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=cum rd=3 K=1
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=3 K=2 | risk=13.099% | lines=l12,l21 | obj=1004882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=3 K=3 | risk=13.099% | lines=l12,l21 | obj=1004882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=3 K=4 | risk=13.099% | lines=l12,l21 | obj=1004882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=3 K=5 | risk=13.099% | lines=l12,l21 | obj=1004882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=3 K=6 | risk=13.099% | lines=l12,l21 | obj=1004882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=3 K=8 | risk=13.099% | lines=l12,l21 | obj=1004882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=cum rd=4 K=1
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=4 K=2 | risk=10.995% | lines=l21,l31 | obj=1119252.42
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=4 K=3 | risk=10.995% | lines=l21,l31 | obj=1119252.42
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=4 K=4 | risk=10.995% | lines=l21,l31 | obj=1119252.42
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=4 K=5 | risk=10.995% | lines=l21,l31 | obj=1119252.42
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=4 K=6 | risk=10.995% | lines=l21,l31 | obj=1119252.42
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=4 K=8 | risk=10.995% | lines=l21,l31 | obj=1119252.42
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=cum rd=5 K=1
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=5 K=2 | risk=10.995% | lines=l21,l31 | obj=1111822.79
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=5 K=3 | risk=10.995% | lines=l21,l31 | obj=1111822.79
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=5 K=4 | risk=10.995% | lines=l21,l31 | obj=1111822.79
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=5 K=5 | risk=10.995% | lines=l21,l31 | obj=1111822.79
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=5 K=6 | risk=10.995% | lines=l21,l31 | obj=1111822.79
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=5 K=8 | risk=10.995% | lines=l21,l31 | obj=1111822.79
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=max rd=1 K=1
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=max rd=1 K=2
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=1 K=3 | risk=10.467% | lines=l13,l18,l20 | obj=1259833.31
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=1 K=4 | risk=12.075% | lines=l6,l8,l18,l20 | obj=1254013.43
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=1 K=5 | risk=12.075% | lines=l6,l8,l18,l20 | obj=1254013.43
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=1 K=6 | risk=12.075% | lines=l6,l8,l18,l20 | obj=1254013.43
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=1 K=8 | risk=12.075% | lines=l6,l8,l18,l20 | obj=1254013.43
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=max rd=2 K=1
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=max rd=2 K=2
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=2 K=3 | risk=10.467% | lines=l13,l18,l20 | obj=1049675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=2 K=4 | risk=10.467% | lines=l13,l18,l20 | obj=1049675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=2 K=5 | risk=10.467% | lines=l12,l18,l20 | obj=1049675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=2 K=6 | risk=10.467% | lines=l13,l18,l20 | obj=1049675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=2 K=8 | risk=10.467% | lines=l13,l18,l20 | obj=1049675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=max rd=3 K=1
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=max rd=3 K=2
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=3 K=3 | risk=10.467% | lines=l12,l18,l20 | obj=1006882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=3 K=4 | risk=10.467% | lines=l13,l18,l20 | obj=1006882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=3 K=5 | risk=10.467% | lines=l13,l18,l20 | obj=1006882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=3 K=6 | risk=10.467% | lines=l13,l18,l20 | obj=1006882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=3 K=8 | risk=10.467% | lines=l13,l18,l20 | obj=1006882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=max rd=4 K=1
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=max rd=4 K=2
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=4 K=3 | risk=10.467% | lines=l13,l18,l20 | obj=1121622.82
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=4 K=4 | risk=10.467% | lines=l13,l18,l20 | obj=1121622.82
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=4 K=5 | risk=10.467% | lines=l13,l18,l20 | obj=1121622.82
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=4 K=6 | risk=10.467% | lines=l12,l18,l20 | obj=1121622.82
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=4 K=8 | risk=10.467% | lines=l13,l18,l20 | obj=1121622.82
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=max rd=5 K=1
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=max rd=5 K=2
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=5 K=3 | risk=10.467% | lines=l13,l18,l20 | obj=1113834.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=5 K=4 | risk=10.467% | lines=l13,l18,l20 | obj=1113834.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=5 K=5 | risk=10.467% | lines=l13,l18,l20 | obj=1113834.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=5 K=6 | risk=10.467% | lines=l13,l18,l20 | obj=1113834.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=max rd=5 K=8 | risk=10.467% | lines=l13,l18,l20 | obj=1113834.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=mean rd=1 K=1
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=mean rd=1 K=2
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=1 K=3 | risk=11.113% | lines=l12,l18,l22 | obj=1259833.31
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=1 K=4 | risk=12.544% | lines=l6,l8,l18,l22 | obj=1254013.43
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=1 K=5 | risk=12.544% | lines=l6,l8,l18,l22 | obj=1254013.43
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=1 K=6 | risk=12.544% | lines=l6,l8,l18,l22 | obj=1254013.43
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=1 K=8 | risk=12.544% | lines=l6,l8,l18,l22 | obj=1254013.43
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=mean rd=2 K=1
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=mean rd=2 K=2
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=2 K=3 | risk=11.113% | lines=l12,l18,l22 | obj=1049675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=2 K=4 | risk=11.113% | lines=l12,l18,l22 | obj=1049675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=2 K=5 | risk=11.113% | lines=l12,l18,l22 | obj=1049675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=2 K=6 | risk=11.113% | lines=l12,l18,l22 | obj=1049675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=2 K=8 | risk=11.113% | lines=l12,l18,l22 | obj=1049675.21
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=mean rd=3 K=1
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=mean rd=3 K=2
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=3 K=3 | risk=11.113% | lines=l12,l18,l22 | obj=1006882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=3 K=4 | risk=11.113% | lines=l12,l18,l22 | obj=1006882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=3 K=5 | risk=11.113% | lines=l12,l18,l22 | obj=1006882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=3 K=6 | risk=11.113% | lines=l12,l18,l22 | obj=1006882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=3 K=8 | risk=11.113% | lines=l12,l18,l22 | obj=1006882.13
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=mean rd=4 K=1
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=mean rd=4 K=2
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=4 K=3 | risk=11.113% | lines=l12,l18,l22 | obj=1121622.82
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=4 K=4 | risk=11.113% | lines=l12,l18,l22 | obj=1121622.82
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=4 K=5 | risk=11.113% | lines=l12,l18,l22 | obj=1121622.82
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=4 K=6 | risk=11.113% | lines=l12,l18,l22 | obj=1121622.82
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=4 K=8 | risk=11.113% | lines=l12,l18,l22 | obj=1121622.82
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=mean rd=5 K=1
+[RESUME] not cached (unpicklable, unused after solve): model
+[INFEASIBLE] metric=mean rd=5 K=2
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=5 K=3 | risk=11.113% | lines=l12,l18,l22 | obj=1113834.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=5 K=4 | risk=11.113% | lines=l12,l18,l22 | obj=1113834.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=5 K=5 | risk=11.113% | lines=l12,l18,l22 | obj=1113834.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=5 K=6 | risk=11.113% | lines=l12,l18,l22 | obj=1113834.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=mean rd=5 K=8 | risk=11.113% | lines=l12,l18,l22 | obj=1113834.00
+
+K sensitivity completed (Stage-2 mode: lex).
+Results: /home/user/wildfire-risk-ots/spatial_risk_ots_lex/sensitivity_results_claude/k_sensitivity_lex
+K-nesting violations: 0 / 175 pairs (V4.1 had 4; expected 0 now)
