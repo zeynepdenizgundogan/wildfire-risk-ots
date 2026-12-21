@@ -96,7 +96,13 @@
     "ozet": "hepsi OPTIMAL; önceki ile aynı"
   },
   "l_full_d1": {
+    "durum": "bitti",
+    "baslangic": "2026-12-21 23:03:40 UTC",
+    "sure_dk": 34.83718645,
+    "ozet": "hepsi OPTIMAL; önceki ile aynı"
+  },
+  "l_robust_d1": {
     "durum": "koşuyor",
-    "baslangic": "2026-12-21 23:03:40 UTC"
+    "baslangic": "2026-12-21 23:38:43 UTC"
   }
 }
