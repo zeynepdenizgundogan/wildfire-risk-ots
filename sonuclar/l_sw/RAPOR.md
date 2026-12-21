@@ -1,5 +1,9 @@
 # Rapor: `l_sw`
 
+> **Not (2026-12-21):** Bu test lex δ = 0.01 $ ile koşuldu. `l_sw` ve `l_delta_tani`, δ = 0.01'in çözücünün
+> maliyet gürültüsüyle (≈ 0.01–0.04 $) aynı büyüklükte olduğunu gösterdi. δ seçimi lex δ taramasının (Pareto)
+> sonucuna göre gözden geçirilecek; bu test gerekirse yeni δ ile yeniden koşulacak.
+
 ## 1. Amaç
 lex anahtarlama maliyeti taraması + statik
 

@@ -150,6 +150,7 @@ Rapor yazıldıktan sonra: commit + push. Kullanıcıya Türkçe kısa özet ver
 - **Exp6:**
   - Asıl düşüş sw 0 ile 0.001 $ arasında. CUME'deki ara basamaklar δ'ya bağlı. sw ≥ 1'de her δ aynı sonucu veriyor.
   - Küçük δ ile ara sw birleşince ε daha riskli topoloji seçebiliyor.
+- **Lex δ = 0.01 sorunu (2026-12-21, yeniden koşu):** `l_sw`'de 2/150 satırda (CUME g2 sw=1000, MEAN g3 sw=250) lex, aynı maliyetli ama %1.1–1.3 daha düşük riskli topolojiyi kaçırdı (MEAN g3'te lex Stage 2 INFEASIBLE). Neden: lex J_ref'i son polish maliyetinden 0.010–0.015 $ düşük; gürültü (≈ 0.01–0.04 $) δ=0.01 ile aynı büyüklükte. `l_delta_tani`: δ ≥ 0.05 iki satırı da düzeltiyor. **Şimdiye kadarki tüm lex testleri (l_sanity, l_full, l_robust, l_k, l_stress, l_sw) δ = 0.01 ile koşuldu;** kullanıcı kararı: lex δ sweep (0.1, 0.5, 1, 5, 10, 50, 100) ile Pareto çıkarılacak, en mantıklı δ'ya göre lex testleri belki yeniden koşulacak.
 - **Sayısal not:** δ=0.01, 1e6 $'lık amaçta yaklaşık 1e-8 görecelidir. lex bütçesi nadiren çöker (kullanıcının yerel koşusunda CUME g2 sw=2000'de görüldü). δ=0.001 kullanılmamalı.
 - **Hocaya ana mesaj:** sw=0'daki yüksek anahtarlama sayısı, aynı maliyetteki çözümlerden rastgele seçilmesinden geliyor. 0–25 $ arası kademeli düşüş ε ağırlığının yan etkisi; fiziksel bir ödünleşim değil.
 
