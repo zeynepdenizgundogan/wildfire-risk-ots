@@ -1,0 +1,30 @@
+
+===== 2026-12-21 14:02:17 UTC | python run_lex_delta_sweep_claude.py | env {} =====
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+[DONE] delta=0.1 cum rd=1 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1250013.429221 | lex=OPTIMAL | 93s
+[DONE] delta=0.1 cum rd=2 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1047675.207281 | lex=OPTIMAL | 24s
+[DONE] delta=0.1 cum rd=3 sw=2000 | lines=l12,l21 | risk=20.856176 | obj=1004882.129500 | lex=OPTIMAL | 34s
+[DONE] delta=0.1 cum rd=4 sw=2000 | lines=l21,l31 | risk=21.361110 | obj=1119252.423628 | lex=OPTIMAL | 61s
