@@ -52,7 +52,7 @@ CUME 0, MEAN/MAX 1 407 $/gün.)
 - 150/150 eşleşti: çözücü durumu, toplam amaç (en büyük fark 0.0007 $), statik çözümün amacı
   (≤ 0.0003 $), dinamik kazanç, hat sayısı (sw > 0), yük atma.
 - **Seçilen hatlar 26 satırda (statik çözümde 28 satırda) farklı:**
-  - Dinamikte 23, statikte 28 satır MAX, sw > 0: l12 ↔ l13 (`bres_max` ikisi için de 1.0; aynı risk,
+  - Dinamikte 23 satır (sw > 0) ve statikte 28 satır MAX: l12 ↔ l13 (`bres_max` ikisi için de 1.0; aynı risk,
     aynı maliyet).
   - 3 satır sw = 0 (MAX g2, MAX g3, MEAN g1): yeni koşu gün içinde bir kez topoloji değiştiren bir
     çözüm, PC statik bir çözüm buldu. Maliyet aynı; sw = 0'da event sayısı amaçta yer almıyor.
