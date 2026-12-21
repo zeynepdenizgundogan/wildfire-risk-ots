@@ -143,6 +143,25 @@ TESTLER = [
           180, "Exp5: δ toleransı, ε vs lex", ["l_sanity"], anahtar=("Key",)),
 ]
 
+# ---- Aşama 3b: lex δ = 1 $ yeniden koşu (l_delta_sweep kararı, 2026-12-21) ----
+# Her lex testinin aynısı; yalnız δ = 1 $ ve ayrı sonuç klasörü (sonek "_d1": δ=0.01
+# klasörlerine yazmaz, onlardan devam etmez). Önceki = aynı testin δ=0.01 sonucu.
+LEX_D1 = ["l_sanity", "l_full", "l_robust", "l_k", "l_stress", "l_sw"]
+
+
+def _d1(t: dict) -> dict:
+    y = dict(t)
+    y["id"] = t["id"] + "_d1"
+    y["env"] = {**t["env"], "RISK_OTS_LEX_TOLERANCE": "1", "RISK_OTS_RESULTS_SUFFIX": "_d1"}
+    y["cikti"] = t["cikti"] + "_d1"
+    y["onceki"] = f"sonuclar/{t['id']}/cikti/{t['ana_csv']}"
+    y["bagimli"] = [b + "_d1" for b in t["bagimli"] if b in LEX_D1]
+    y["aciklama"] = t["aciklama"].split(" (önceki")[0] + " — δ = 1 $ (önceki = aynı test, δ = 0.01 $)"
+    return y
+
+
+TESTLER += [_d1(next(t for t in TESTLER if t["id"] == i)) for i in LEX_D1]
+
 TEST = {t["id"]: t for t in TESTLER}
 assert len(TEST) == len(TESTLER), "tekrarlanan test id"
 for _t in TESTLER:
@@ -193,4 +212,9 @@ RAPOR_BILGI = {
     "l_exp5": (f"{_ORTAK}; K=3, τ=10 %; CUME g1-2, MEAN g4, MAX g1",
                "δ ∈ {0.001, 0.01, 0.1, 1, 10} × sw ∈ {0, 25} × yöntem {ε, lex}"),
 }
+for _i in LEX_D1:
+    _s, _d = RAPOR_BILGI[_i]
+    RAPOR_BILGI[_i + "_d1"] = (_s.replace("δ=0.01 $", "δ=1 $").replace("lex Stage 2", "lex Stage 2 (δ=1 $)", 1)
+                               if "δ=0.01 $" not in _s else _s.replace("δ=0.01 $", "δ=1 $"),
+                               _d + "; δ = 1 $ (önceki koşu δ = 0.01 $)")
 assert set(RAPOR_BILGI) == set(TEST), "RAPOR_BILGI her testi kapsamalı"

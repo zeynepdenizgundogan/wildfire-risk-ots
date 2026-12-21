@@ -113,6 +113,7 @@ except ModuleNotFoundError:
 STAGE2_MODE = os.environ.get("RISK_OTS_STAGE2_MODE", "lex").strip().lower()  # lex folder: default lex
 RESULTS_DIR = THIS_DIR / "sensitivity_results_claude" / (
     "k_sensitivity" + ("_lex" if STAGE2_MODE == "lex" else "")
+    + os.environ.get("RISK_OTS_RESULTS_SUFFIX", "").strip()  # optional, e.g. "_d1"
 )
 FIGURES_DIR = RESULTS_DIR / "figures"
 

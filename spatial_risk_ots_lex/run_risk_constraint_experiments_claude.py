@@ -111,10 +111,14 @@ LEX_TIME_LIMIT = float(os.environ.get("RISK_OTS_LEX_TIME_LIMIT", "3600"))
 # ..._stress, ...): running a second mode never overwrites the first, and the
 # V4.1 folders are never touched. RESUME / re-running the SAME mode does
 # overwrite that mode's own folder.
+# Optional folder suffix (e.g. "_d1" for a delta = 1 $ rerun): keeps a rerun with other
+# settings from resuming into / overwriting the default folder. Empty = default folder.
+RESULTS_SUFFIX = os.environ.get("RISK_OTS_RESULTS_SUFFIX", "").strip()
 RESULTS_ROOT = (
     THIS_DIR / (
         f"risk_constraint_results_v5_claude_{RUN_MODE.strip().lower()}"
         + ("_lex" if STAGE2_MODE == "lex" else "")
+        + RESULTS_SUFFIX
     )
 )
 MASTER_DIR = RESULTS_ROOT / "00_master"
