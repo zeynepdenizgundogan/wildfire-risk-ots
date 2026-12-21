@@ -102,7 +102,13 @@
     "ozet": "hepsi OPTIMAL; önceki ile aynı"
   },
   "l_robust_d1": {
+    "durum": "bitti",
+    "baslangic": "2026-12-21 23:38:43 UTC",
+    "sure_dk": 9.320006083333334,
+    "ozet": "hepsi OPTIMAL; önceki ile aynı"
+  },
+  "l_k_d1": {
     "durum": "koşuyor",
-    "baslangic": "2026-12-21 23:38:43 UTC"
+    "baslangic": "2026-12-21 23:48:13 UTC"
   }
 }
