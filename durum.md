@@ -1,6 +1,6 @@
 # Test durumu
 
-Son güncelleme: 2026-12-21 09:08:24 UTC
+Son güncelleme: 2026-12-21 12:56:01 UTC
 
 | Aşama | Test | Açıklama | Durum | Süre | Karşılaştırma |
 |---|---|---|---|---|---|
@@ -22,5 +22,6 @@ Son güncelleme: 2026-12-21 09:08:24 UTC
 | 3 lex | `l_k` | lex K duyarlılığı (önceki = ε sonucu: lex vs ε karşılaştırması) | bitti | 63 dk | 25 OPTIMAL değil; fark: Selected Lines |
 | 3 lex | `l_stress` | lex yük stresi (önceki = ε sonucu) | bitti | 8 dk | hepsi OPTIMAL; fark: Selected Lines |
 | 3 lex | `l_sw` | lex anahtarlama maliyeti taraması (önceki = ε sonucu) | bitti | 86 dk | hepsi OPTIMAL; fark: Selected Lines, Static Selected Lines |
+| 3 lex | `l_delta_tani` | lex δ tanısı: l_sw'de sorunlu 2 satır × δ ∈ {0.01, 0.05, 0.1} (önceki = l_sw, δ=0.01) | bitti | 3 dk | hepsi OPTIMAL; önceki ile aynı |
 | 4 ε vs lex | `l_exp4` | Exp4lex: lex Stage 2 güvenilir çözülüyor mu | bekliyor |  |  |
 | 4 ε vs lex | `l_exp5` | Exp5: δ toleransı, ε vs lex | bekliyor |  |  |

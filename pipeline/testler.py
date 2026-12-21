@@ -120,6 +120,13 @@ TESTLER = [
          karsilastir=["Selected Lines", "Total Objective $/day", "Static Selected Lines"],
          bagimli=["l_sanity"], tahmini_dk=540,
          aciklama="lex anahtarlama maliyeti taraması (önceki = ε sonucu)"),
+    dict(id="l_delta_tani", asama=3, klasor=LEX, komut=["run_lex_delta_tani_claude.py"], env={},
+         cikti="sensitivity_results_claude/lex_delta_tani", ana_csv="all_runs.csv",
+         onceki=f"{LEX}/sensitivity_results_claude/switching_cost_sensitivity_lex/all_runs.csv",
+         anahtar=["Risk Metric", "RepDay", "Switching Cost $/event", "Lex Tolerance $"],
+         karsilastir=["Selected Lines", "Total Objective $/day", "Final Remaining Risk Score-Hours"],
+         bagimli=["l_sw"], tahmini_dk=10,
+         aciklama="lex δ tanısı: l_sw'de sorunlu 2 satır × δ ∈ {0.01, 0.05, 0.1} (önceki = l_sw, δ=0.01)"),
 
     # ---- Aşama 4: ε vs lex karşılaştırma ----
     _diag("l_exp4", 4, LEX, ["run_lexicographic_diagnostic.py"],
@@ -171,6 +178,8 @@ RAPOR_BILGI = {
     "l_k": (f"{_ORTAK}; sw=2000, τ=10 %; lex Stage 2", "e_k ile aynı ızgara"),
     "l_stress": (f"{_ORTAK}; K=3, sw=2000; lex Stage 2", "e_stress ile aynı ızgara"),
     "l_sw": (f"{_ORTAK}; K=3, τ=10 %; lex Stage 2", "e_sw ile aynı ızgara"),
+    "l_delta_tani": ("RTS-24, 24 saat, MIPGap 1e-9, seed 0, polish açık; K=3, τ=10 %, dinamik; lex Stage 2 (oa, J_ref polished)",
+                     "δ ∈ {0.01, 0.05, 0.1} $ × {CUME g2 sw=1000, MEAN g3 sw=250}"),
     "l_exp4": (f"{_ORTAK}; K=3, τ=10 %; CUME gün 1",
                "sw ∈ {0, 0.1, 1, 25} × δ ∈ {0, 0.01, 1} × lex formülasyonu (qcshift, oa, qcraw_old)"),
     "l_exp5": (f"{_ORTAK}; K=3, τ=10 %; CUME g1-2, MEAN g4, MAX g1",

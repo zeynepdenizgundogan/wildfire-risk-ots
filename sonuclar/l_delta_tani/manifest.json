@@ -1,0 +1,39 @@
+{
+  "test": {
+    "id": "l_delta_tani",
+    "asama": 3,
+    "klasor": "spatial_risk_ots_lex",
+    "komut": [
+      "run_lex_delta_tani_claude.py"
+    ],
+    "env": {},
+    "cikti": "sensitivity_results_claude/lex_delta_tani",
+    "ana_csv": "all_runs.csv",
+    "onceki": "spatial_risk_ots_lex/sensitivity_results_claude/switching_cost_sensitivity_lex/all_runs.csv",
+    "anahtar": [
+      "Risk Metric",
+      "RepDay",
+      "Switching Cost $/event",
+      "Lex Tolerance $"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Total Objective $/day",
+      "Final Remaining Risk Score-Hours"
+    ],
+    "bagimli": [
+      "l_sw"
+    ],
+    "tahmini_dk": 10,
+    "aciklama": "lex δ tanısı: l_sw'de sorunlu 2 satır × δ ∈ {0.01, 0.05, 0.1} (önceki = l_sw, δ=0.01)"
+  },
+  "baslangic": "2026-12-21 12:52:58 UTC",
+  "bitis": "2026-12-21 12:56:00 UTC",
+  "sure_dk": 3.03,
+  "cikis_kodu": 0,
+  "kod_surumu": "a82d07b437aafb98b8d06da2dd514544cfa123c2 (+yerel değişiklik)",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}
