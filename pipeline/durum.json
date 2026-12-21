@@ -48,7 +48,13 @@
     "ozet": "fark: Selected Lines, Stage-1 Objective $/day"
   },
   "e_sw": {
+    "durum": "bitti",
+    "baslangic": "2026-12-20 22:30:04 UTC",
+    "sure_dk": 109.77431353333333,
+    "ozet": "hepsi OPTIMAL; fark: Selected Lines, Static Selected Lines"
+  },
+  "l_robust": {
     "durum": "koşuyor",
-    "baslangic": "2026-12-20 22:30:04 UTC"
+    "baslangic": "2026-12-21 00:20:02 UTC"
   }
 }
