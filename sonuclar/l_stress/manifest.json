@@ -1,0 +1,40 @@
+{
+  "test": {
+    "id": "l_stress",
+    "asama": 3,
+    "klasor": "spatial_risk_ots_lex",
+    "komut": [
+      "run_risk_constraint_experiments_claude.py"
+    ],
+    "env": {
+      "RISK_OTS_RUN_MODE": "stress",
+      "RISK_OTS_LEX_TOLERANCE": "0.01"
+    },
+    "cikti": "risk_constraint_results_v5_claude_stress_lex",
+    "ana_csv": "00_master/all_runs.csv",
+    "onceki": "spatial_risk_ots/results_stress/all_runs.csv",
+    "anahtar": [
+      "Scenario ID"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Total Objective $/day",
+      "Minimum Achieved Risk Reduction %",
+      "Solver Status"
+    ],
+    "bagimli": [
+      "l_sanity"
+    ],
+    "tahmini_dk": 240,
+    "aciklama": "lex yük stresi (önceki = ε sonucu)"
+  },
+  "baslangic": "2026-12-21 03:33:33 UTC",
+  "bitis": "2026-12-21 03:41:25 UTC",
+  "sure_dk": 7.87,
+  "cikis_kodu": 0,
+  "kod_surumu": "1e299d50dce32b25517eb1f99ab9bb89ad2486f2",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}

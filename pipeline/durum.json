@@ -66,7 +66,13 @@
     "ozet": "25 OPTIMAL değil; fark: Selected Lines"
   },
   "l_stress": {
+    "durum": "bitti",
+    "baslangic": "2026-12-21 03:33:33 UTC",
+    "sure_dk": 7.868041633333333,
+    "ozet": "hepsi OPTIMAL; fark: Selected Lines"
+  },
+  "l_sw": {
     "durum": "koşuyor",
-    "baslangic": "2026-12-21 03:33:33 UTC"
+    "baslangic": "2026-12-21 03:41:41 UTC"
   }
 }
