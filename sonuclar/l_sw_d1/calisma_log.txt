@@ -36,3 +36,6 @@ Toplam weight     : 365
 [RESUME] not cached (unpicklable, unused after solve): model
 [RESUME] not cached (unpicklable, unused after solve): model
 [DONE] metric=cum rd=1 sw=25 | dynamic=False | lines=l21,l31 | obj=1246063.43 | dyn_benefit=0.00
+[RESUME] not cached (unpicklable, unused after solve): model
+[RESUME] not cached (unpicklable, unused after solve): model
+[DONE] metric=cum rd=1 sw=50 | dynamic=False | lines=l21,l31 | obj=1246113.43 | dyn_benefit=0.00
