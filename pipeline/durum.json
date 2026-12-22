@@ -120,7 +120,9 @@
     "ozet": "hepsi OPTIMAL; önceki ile aynı"
   },
   "l_sw_d1": {
-    "durum": "koşuyor",
-    "baslangic": "2026-12-22 06:37:55 UTC"
+    "durum": "bitti",
+    "baslangic": "2026-12-22 06:37:55 UTC",
+    "sure_dk": 109.56347805,
+    "ozet": "hepsi OPTIMAL; fark: Selected Lines, Static Selected Lines"
   }
 }

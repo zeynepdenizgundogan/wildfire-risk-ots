@@ -1,0 +1,41 @@
+{
+  "test": {
+    "id": "l_sw_d1",
+    "asama": 3,
+    "klasor": "spatial_risk_ots_lex",
+    "komut": [
+      "run_switching_cost_sensitivity_claude.py"
+    ],
+    "env": {
+      "RISK_OTS_LEX_TOLERANCE": "1",
+      "RISK_OTS_RESULTS_SUFFIX": "_d1"
+    },
+    "cikti": "sensitivity_results_claude/switching_cost_sensitivity_lex_d1",
+    "ana_csv": "all_runs.csv",
+    "onceki": "sonuclar/l_sw/cikti/all_runs.csv",
+    "anahtar": [
+      "Risk Metric",
+      "RepDay",
+      "Switching Cost $/event"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Total Objective $/day",
+      "Static Selected Lines"
+    ],
+    "bagimli": [
+      "l_sanity_d1"
+    ],
+    "tahmini_dk": 540,
+    "aciklama": "lex anahtarlama maliyeti taraması — δ = 1 $ (önceki = aynı test, δ = 0.01 $)"
+  },
+  "baslangic": "2026-12-22 06:37:55 UTC",
+  "bitis": "2026-12-22 08:27:28 UTC",
+  "sure_dk": 109.56,
+  "cikis_kodu": 0,
+  "kod_surumu": "ca2ba0b6c9aed01e2a1be82dcaf7ebbf4adb0b05",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}
