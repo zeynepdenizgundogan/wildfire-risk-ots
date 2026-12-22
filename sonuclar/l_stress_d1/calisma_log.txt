@@ -49,3 +49,318 @@ Toplam weight     : 365
 ==========================================
 [DONE] exp_all_on_baseline__metric_cum__rd_1__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1246013.43
 [DONE] exp_risk_target_sweep__metric_cum__rd_1__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1246013.43
+[DONE] exp_risk_target_sweep__metric_cum__rd_1__K_3__tau_10pct__sw_2000 | selected=l21,l31 | target=10.0% | min_achieved=11.00% | obj=1250013.43
+[DONE] exp_all_on_baseline__metric_cum__rd_2__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1043675.21
+[DONE] exp_risk_target_sweep__metric_cum__rd_2__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1043675.21
+[DONE] exp_risk_target_sweep__metric_cum__rd_2__K_3__tau_10pct__sw_2000 | selected=l12,l21 | target=10.0% | min_achieved=13.10% | obj=1047675.21
+[DONE] exp_all_on_baseline__metric_cum__rd_3__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1000882.13
+[DONE] exp_risk_target_sweep__metric_cum__rd_3__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1000882.13
+[DONE] exp_risk_target_sweep__metric_cum__rd_3__K_3__tau_10pct__sw_2000 | selected=l12,l21 | target=10.0% | min_achieved=13.10% | obj=1004882.13
+[DONE] exp_all_on_baseline__metric_cum__rd_4__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1115252.42
+[DONE] exp_risk_target_sweep__metric_cum__rd_4__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1115252.42
+[DONE] exp_risk_target_sweep__metric_cum__rd_4__K_3__tau_10pct__sw_2000 | selected=l21,l31 | target=10.0% | min_achieved=11.00% | obj=1119252.42
+[DONE] exp_all_on_baseline__metric_cum__rd_5__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1107822.79
+[DONE] exp_risk_target_sweep__metric_cum__rd_5__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1107822.79
+[DONE] exp_risk_target_sweep__metric_cum__rd_5__K_3__tau_10pct__sw_2000 | selected=l21,l31 | target=10.0% | min_achieved=11.00% | obj=1111822.79
+[DONE] exp_all_on_baseline__metric_max__rd_1__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1246013.43
+[DONE] exp_risk_target_sweep__metric_max__rd_1__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1246013.43
+[DONE] exp_risk_target_sweep__metric_max__rd_1__K_3__tau_10pct__sw_2000 | selected=l13,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1259833.31
+[DONE] exp_all_on_baseline__metric_max__rd_2__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1043675.21
+[DONE] exp_risk_target_sweep__metric_max__rd_2__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1043675.21
+[DONE] exp_risk_target_sweep__metric_max__rd_2__K_3__tau_10pct__sw_2000 | selected=l13,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1049675.21
+[DONE] exp_all_on_baseline__metric_max__rd_3__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1000882.13
+[DONE] exp_risk_target_sweep__metric_max__rd_3__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1000882.13
+[DONE] exp_risk_target_sweep__metric_max__rd_3__K_3__tau_10pct__sw_2000 | selected=l12,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1006882.13
+[DONE] exp_all_on_baseline__metric_max__rd_4__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1115252.42
+[DONE] exp_risk_target_sweep__metric_max__rd_4__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1115252.42
+[DONE] exp_risk_target_sweep__metric_max__rd_4__K_3__tau_10pct__sw_2000 | selected=l13,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1121622.82
+[DONE] exp_all_on_baseline__metric_max__rd_5__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1107822.79
+[DONE] exp_risk_target_sweep__metric_max__rd_5__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1107822.79
+[DONE] exp_risk_target_sweep__metric_max__rd_5__K_3__tau_10pct__sw_2000 | selected=l13,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1113834.00
+[DONE] exp_all_on_baseline__metric_mean__rd_1__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1246013.43
+[DONE] exp_risk_target_sweep__metric_mean__rd_1__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1246013.43
+[DONE] exp_risk_target_sweep__metric_mean__rd_1__K_3__tau_10pct__sw_2000 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1259833.31
+[DONE] exp_all_on_baseline__metric_mean__rd_2__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1043675.21
+[DONE] exp_risk_target_sweep__metric_mean__rd_2__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1043675.21
+[DONE] exp_risk_target_sweep__metric_mean__rd_2__K_3__tau_10pct__sw_2000 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1049675.21
+[DONE] exp_all_on_baseline__metric_mean__rd_3__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1000882.13
+[DONE] exp_risk_target_sweep__metric_mean__rd_3__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1000882.13
+[DONE] exp_risk_target_sweep__metric_mean__rd_3__K_3__tau_10pct__sw_2000 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1006882.13
+[DONE] exp_all_on_baseline__metric_mean__rd_4__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1115252.42
+[DONE] exp_risk_target_sweep__metric_mean__rd_4__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1115252.42
+[DONE] exp_risk_target_sweep__metric_mean__rd_4__K_3__tau_10pct__sw_2000 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1121622.82
+[DONE] exp_all_on_baseline__metric_mean__rd_5__K_0__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1107822.79
+[DONE] exp_risk_target_sweep__metric_mean__rd_5__K_3__tau_0pct__sw_2000 | selected=None | target=0.0% | min_achieved=0.00% | obj=1107822.79
+[DONE] exp_risk_target_sweep__metric_mean__rd_5__K_3__tau_10pct__sw_2000 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1113834.00
+[DONE] exp_all_on_baseline__metric_cum__rd_1__K_0__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1340350.39
+[DONE] exp_risk_target_sweep__metric_cum__rd_1__K_3__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1340350.39
+[DONE] exp_risk_target_sweep__metric_cum__rd_1__K_3__tau_10pct__sw_2000__stress_1p05 | selected=l21,l31 | target=10.0% | min_achieved=11.00% | obj=1344350.39
+[DONE] exp_all_on_baseline__metric_cum__rd_2__K_0__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1069148.02
+[DONE] exp_risk_target_sweep__metric_cum__rd_2__K_3__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1069148.02
+[DONE] exp_risk_target_sweep__metric_cum__rd_2__K_3__tau_10pct__sw_2000__stress_1p05 | selected=l12,l21 | target=10.0% | min_achieved=13.10% | obj=1073148.02
+[DONE] exp_all_on_baseline__metric_cum__rd_3__K_0__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1014829.43
+[DONE] exp_risk_target_sweep__metric_cum__rd_3__K_3__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1014829.43
+[DONE] exp_risk_target_sweep__metric_cum__rd_3__K_3__tau_10pct__sw_2000__stress_1p05 | selected=l12,l21 | target=10.0% | min_achieved=13.10% | obj=1018829.43
+[DONE] exp_all_on_baseline__metric_cum__rd_4__K_0__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1148970.17
+[DONE] exp_risk_target_sweep__metric_cum__rd_4__K_3__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1148970.17
+[DONE] exp_risk_target_sweep__metric_cum__rd_4__K_3__tau_10pct__sw_2000__stress_1p05 | selected=l21,l31 | target=10.0% | min_achieved=11.00% | obj=1152970.17
+[DONE] exp_all_on_baseline__metric_cum__rd_5__K_0__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1140168.83
+[DONE] exp_risk_target_sweep__metric_cum__rd_5__K_3__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1140168.83
+[DONE] exp_risk_target_sweep__metric_cum__rd_5__K_3__tau_10pct__sw_2000__stress_1p05 | selected=l21,l31 | target=10.0% | min_achieved=11.00% | obj=1144168.83
+[DONE] exp_all_on_baseline__metric_max__rd_1__K_0__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1340350.39
+[DONE] exp_risk_target_sweep__metric_max__rd_1__K_3__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1340350.39
+[DONE] exp_risk_target_sweep__metric_max__rd_1__K_3__tau_10pct__sw_2000__stress_1p05 | selected=l13,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1349197.44
+[DONE] exp_all_on_baseline__metric_max__rd_2__K_0__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1069148.02
+[DONE] exp_risk_target_sweep__metric_max__rd_2__K_3__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1069148.02
+[DONE] exp_risk_target_sweep__metric_max__rd_2__K_3__tau_10pct__sw_2000__stress_1p05 | selected=l13,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1075148.02
+[DONE] exp_all_on_baseline__metric_max__rd_3__K_0__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1014829.43
+[DONE] exp_risk_target_sweep__metric_max__rd_3__K_3__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1014829.43
+[DONE] exp_risk_target_sweep__metric_max__rd_3__K_3__tau_10pct__sw_2000__stress_1p05 | selected=l13,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1020829.43
+[DONE] exp_all_on_baseline__metric_max__rd_4__K_0__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1148970.17
+[DONE] exp_risk_target_sweep__metric_max__rd_4__K_3__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1148970.17
+[DONE] exp_risk_target_sweep__metric_max__rd_4__K_3__tau_10pct__sw_2000__stress_1p05 | selected=l13,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1157973.72
+[DONE] exp_all_on_baseline__metric_max__rd_5__K_0__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1140168.83
+[DONE] exp_risk_target_sweep__metric_max__rd_5__K_3__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1140168.83
+[DONE] exp_risk_target_sweep__metric_max__rd_5__K_3__tau_10pct__sw_2000__stress_1p05 | selected=l13,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1148287.96
+[DONE] exp_all_on_baseline__metric_mean__rd_1__K_0__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1340350.39
+[DONE] exp_risk_target_sweep__metric_mean__rd_1__K_3__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1340350.39
+[DONE] exp_risk_target_sweep__metric_mean__rd_1__K_3__tau_10pct__sw_2000__stress_1p05 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1349197.44
+[DONE] exp_all_on_baseline__metric_mean__rd_2__K_0__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1069148.02
+[DONE] exp_risk_target_sweep__metric_mean__rd_2__K_3__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1069148.02
+[DONE] exp_risk_target_sweep__metric_mean__rd_2__K_3__tau_10pct__sw_2000__stress_1p05 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1075148.02
+[DONE] exp_all_on_baseline__metric_mean__rd_3__K_0__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1014829.43
+[DONE] exp_risk_target_sweep__metric_mean__rd_3__K_3__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1014829.43
+[DONE] exp_risk_target_sweep__metric_mean__rd_3__K_3__tau_10pct__sw_2000__stress_1p05 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1020829.43
+[DONE] exp_all_on_baseline__metric_mean__rd_4__K_0__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1148970.17
+[DONE] exp_risk_target_sweep__metric_mean__rd_4__K_3__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1148970.17
+[DONE] exp_risk_target_sweep__metric_mean__rd_4__K_3__tau_10pct__sw_2000__stress_1p05 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1157973.72
+[DONE] exp_all_on_baseline__metric_mean__rd_5__K_0__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1140168.83
+[DONE] exp_risk_target_sweep__metric_mean__rd_5__K_3__tau_0pct__sw_2000__stress_1p05 | selected=None | target=0.0% | min_achieved=0.00% | obj=1140168.83
+[DONE] exp_risk_target_sweep__metric_mean__rd_5__K_3__tau_10pct__sw_2000__stress_1p05 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1148287.96
+[DONE] exp_all_on_baseline__metric_cum__rd_1__K_0__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1451584.72
+[DONE] exp_risk_target_sweep__metric_cum__rd_1__K_3__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1451584.72
+[DONE] exp_risk_target_sweep__metric_cum__rd_1__K_3__tau_10pct__sw_2000__stress_1p1 | selected=l21,l31 | target=10.0% | min_achieved=11.00% | obj=1455584.72
+[DONE] exp_all_on_baseline__metric_cum__rd_2__K_0__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1096527.93
+[DONE] exp_risk_target_sweep__metric_cum__rd_2__K_3__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1096527.93
+[DONE] exp_risk_target_sweep__metric_cum__rd_2__K_3__tau_10pct__sw_2000__stress_1p1 | selected=l12,l21 | target=10.0% | min_achieved=13.10% | obj=1100527.93
+[DONE] exp_all_on_baseline__metric_cum__rd_3__K_0__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1031806.10
+[DONE] exp_risk_target_sweep__metric_cum__rd_3__K_3__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1031806.10
+[DONE] exp_risk_target_sweep__metric_cum__rd_3__K_3__tau_10pct__sw_2000__stress_1p1 | selected=l12,l21 | target=10.0% | min_achieved=13.10% | obj=1035806.10
+[DONE] exp_all_on_baseline__metric_cum__rd_4__K_0__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1186924.88
+[DONE] exp_risk_target_sweep__metric_cum__rd_4__K_3__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1186924.88
+[DONE] exp_risk_target_sweep__metric_cum__rd_4__K_3__tau_10pct__sw_2000__stress_1p1 | selected=l21,l31 | target=10.0% | min_achieved=11.00% | obj=1190924.88
+[DONE] exp_all_on_baseline__metric_cum__rd_5__K_0__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1177308.80
+[DONE] exp_risk_target_sweep__metric_cum__rd_5__K_3__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1177308.80
+[DONE] exp_risk_target_sweep__metric_cum__rd_5__K_3__tau_10pct__sw_2000__stress_1p1 | selected=l21,l31 | target=10.0% | min_achieved=11.00% | obj=1181308.80
+[DONE] exp_all_on_baseline__metric_max__rd_1__K_0__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1451584.72
+[DONE] exp_risk_target_sweep__metric_max__rd_1__K_3__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1451584.72
+[DONE] exp_risk_target_sweep__metric_max__rd_1__K_3__tau_10pct__sw_2000__stress_1p1 | selected=l12,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1459469.87
+[DONE] exp_all_on_baseline__metric_max__rd_2__K_0__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1096527.93
+[DONE] exp_risk_target_sweep__metric_max__rd_2__K_3__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1096527.93
+[DONE] exp_risk_target_sweep__metric_max__rd_2__K_3__tau_10pct__sw_2000__stress_1p1 | selected=l13,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1102527.93
+[DONE] exp_all_on_baseline__metric_max__rd_3__K_0__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1031806.10
+[DONE] exp_risk_target_sweep__metric_max__rd_3__K_3__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1031806.10
+[DONE] exp_risk_target_sweep__metric_max__rd_3__K_3__tau_10pct__sw_2000__stress_1p1 | selected=l13,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1037806.10
+[DONE] exp_all_on_baseline__metric_max__rd_4__K_0__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1186924.88
+[DONE] exp_risk_target_sweep__metric_max__rd_4__K_3__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1186924.88
+[DONE] exp_risk_target_sweep__metric_max__rd_4__K_3__tau_10pct__sw_2000__stress_1p1 | selected=l13,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1200262.87
+[DONE] exp_all_on_baseline__metric_max__rd_5__K_0__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1177308.80
+[DONE] exp_risk_target_sweep__metric_max__rd_5__K_3__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1177308.80
+[DONE] exp_risk_target_sweep__metric_max__rd_5__K_3__tau_10pct__sw_2000__stress_1p1 | selected=l13,l18,l20 | target=10.0% | min_achieved=10.47% | obj=1189619.98
+[DONE] exp_all_on_baseline__metric_mean__rd_1__K_0__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1451584.72
+[DONE] exp_risk_target_sweep__metric_mean__rd_1__K_3__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1451584.72
+[DONE] exp_risk_target_sweep__metric_mean__rd_1__K_3__tau_10pct__sw_2000__stress_1p1 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1459469.87
+[DONE] exp_all_on_baseline__metric_mean__rd_2__K_0__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1096527.93
+[DONE] exp_risk_target_sweep__metric_mean__rd_2__K_3__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1096527.93
+[DONE] exp_risk_target_sweep__metric_mean__rd_2__K_3__tau_10pct__sw_2000__stress_1p1 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1102527.93
+[DONE] exp_all_on_baseline__metric_mean__rd_3__K_0__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1031806.10
+[DONE] exp_risk_target_sweep__metric_mean__rd_3__K_3__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1031806.10
+[DONE] exp_risk_target_sweep__metric_mean__rd_3__K_3__tau_10pct__sw_2000__stress_1p1 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1037806.10
+[DONE] exp_all_on_baseline__metric_mean__rd_4__K_0__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1186924.88
+[DONE] exp_risk_target_sweep__metric_mean__rd_4__K_3__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1186924.88
+[DONE] exp_risk_target_sweep__metric_mean__rd_4__K_3__tau_10pct__sw_2000__stress_1p1 | selected=l12,l18,l22 | target=10.0% | min_achieved=11.11% | obj=1200262.87
+[DONE] exp_all_on_baseline__metric_mean__rd_5__K_0__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1177308.80
+[DONE] exp_risk_target_sweep__metric_mean__rd_5__K_3__tau_0pct__sw_2000__stress_1p1 | selected=None | target=0.0% | min_achieved=0.00% | obj=1177308.80
+
+===== 2026-12-22 01:29:36 UTC | python run_risk_constraint_experiments_claude.py | env {'RISK_OTS_RUN_MODE': 'stress', 'RISK_OTS_LEX_TOLERANCE': '1', 'RISK_OTS_RESULTS_SUFFIX': '_d1'} =====
+==============================================================================
+LINE-SPECIFIC SPATIAL RISK - RISK-CONSTRAINT FORMULATION (V5 CLAUDE)
+==============================================================================
+Framework version    : RISK_CONSTRAINT_V5_1_CLAUDE_2026-11-13
+Run mode             : stress
+Results root         : /home/user/wildfire-risk-ots/spatial_risk_ots_lex/risk_constraint_results_v5_claude_stress_lex_d1
+Unique scenarios     : 225
+Risk monetization    : NONE
+Risk normalization   : line score / system score sum
+Risk constraint      : enforced every hour
+Base K               : 3
+Switching cost       : 2000.0 $/event
+Lexicographic stage 2: True
+Stage-2 mode         : lex (oa, delta=1.0 $, time limit 3600 s)
+Primary cost tolerance: 10.0 $/day
+Seed / threads       : 0 / default
+Polish fixed topology: True
+Parallel symmetry    : True
+DC tap convention    : legacy
+Terminal line status : None
+Hourly tau profile   : False
+Weight override     : False
+==============================================================================
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+[SKIP] exp_all_on_baseline__metric_cum__rd_1__K_0__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_cum__rd_1__K_3__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_cum__rd_1__K_3__tau_10pct__sw_2000
+[SKIP] exp_all_on_baseline__metric_cum__rd_2__K_0__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_cum__rd_2__K_3__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_cum__rd_2__K_3__tau_10pct__sw_2000
+[SKIP] exp_all_on_baseline__metric_cum__rd_3__K_0__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_cum__rd_3__K_3__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_cum__rd_3__K_3__tau_10pct__sw_2000
+[SKIP] exp_all_on_baseline__metric_cum__rd_4__K_0__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_cum__rd_4__K_3__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_cum__rd_4__K_3__tau_10pct__sw_2000
+[SKIP] exp_all_on_baseline__metric_cum__rd_5__K_0__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_cum__rd_5__K_3__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_cum__rd_5__K_3__tau_10pct__sw_2000
+[SKIP] exp_all_on_baseline__metric_max__rd_1__K_0__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_max__rd_1__K_3__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_max__rd_1__K_3__tau_10pct__sw_2000
+[SKIP] exp_all_on_baseline__metric_max__rd_2__K_0__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_max__rd_2__K_3__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_max__rd_2__K_3__tau_10pct__sw_2000
+[SKIP] exp_all_on_baseline__metric_max__rd_3__K_0__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_max__rd_3__K_3__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_max__rd_3__K_3__tau_10pct__sw_2000
+[SKIP] exp_all_on_baseline__metric_max__rd_4__K_0__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_max__rd_4__K_3__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_max__rd_4__K_3__tau_10pct__sw_2000
+[SKIP] exp_all_on_baseline__metric_max__rd_5__K_0__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_max__rd_5__K_3__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_max__rd_5__K_3__tau_10pct__sw_2000
+[SKIP] exp_all_on_baseline__metric_mean__rd_1__K_0__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_mean__rd_1__K_3__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_mean__rd_1__K_3__tau_10pct__sw_2000
+[SKIP] exp_all_on_baseline__metric_mean__rd_2__K_0__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_mean__rd_2__K_3__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_mean__rd_2__K_3__tau_10pct__sw_2000
+[SKIP] exp_all_on_baseline__metric_mean__rd_3__K_0__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_mean__rd_3__K_3__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_mean__rd_3__K_3__tau_10pct__sw_2000
+[SKIP] exp_all_on_baseline__metric_mean__rd_4__K_0__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_mean__rd_4__K_3__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_mean__rd_4__K_3__tau_10pct__sw_2000
+[SKIP] exp_all_on_baseline__metric_mean__rd_5__K_0__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_mean__rd_5__K_3__tau_0pct__sw_2000
+[SKIP] exp_risk_target_sweep__metric_mean__rd_5__K_3__tau_10pct__sw_2000
+[SKIP] exp_all_on_baseline__metric_cum__rd_1__K_0__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_cum__rd_1__K_3__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_cum__rd_1__K_3__tau_10pct__sw_2000__stress_1p05
+[SKIP] exp_all_on_baseline__metric_cum__rd_2__K_0__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_cum__rd_2__K_3__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_cum__rd_2__K_3__tau_10pct__sw_2000__stress_1p05
+[SKIP] exp_all_on_baseline__metric_cum__rd_3__K_0__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_cum__rd_3__K_3__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_cum__rd_3__K_3__tau_10pct__sw_2000__stress_1p05
+[SKIP] exp_all_on_baseline__metric_cum__rd_4__K_0__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_cum__rd_4__K_3__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_cum__rd_4__K_3__tau_10pct__sw_2000__stress_1p05
+[SKIP] exp_all_on_baseline__metric_cum__rd_5__K_0__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_cum__rd_5__K_3__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_cum__rd_5__K_3__tau_10pct__sw_2000__stress_1p05
+[SKIP] exp_all_on_baseline__metric_max__rd_1__K_0__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_max__rd_1__K_3__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_max__rd_1__K_3__tau_10pct__sw_2000__stress_1p05
+[SKIP] exp_all_on_baseline__metric_max__rd_2__K_0__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_max__rd_2__K_3__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_max__rd_2__K_3__tau_10pct__sw_2000__stress_1p05
+[SKIP] exp_all_on_baseline__metric_max__rd_3__K_0__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_max__rd_3__K_3__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_max__rd_3__K_3__tau_10pct__sw_2000__stress_1p05
+[SKIP] exp_all_on_baseline__metric_max__rd_4__K_0__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_max__rd_4__K_3__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_max__rd_4__K_3__tau_10pct__sw_2000__stress_1p05
+[SKIP] exp_all_on_baseline__metric_max__rd_5__K_0__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_max__rd_5__K_3__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_max__rd_5__K_3__tau_10pct__sw_2000__stress_1p05
+[SKIP] exp_all_on_baseline__metric_mean__rd_1__K_0__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_mean__rd_1__K_3__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_mean__rd_1__K_3__tau_10pct__sw_2000__stress_1p05
+[SKIP] exp_all_on_baseline__metric_mean__rd_2__K_0__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_mean__rd_2__K_3__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_mean__rd_2__K_3__tau_10pct__sw_2000__stress_1p05
+[SKIP] exp_all_on_baseline__metric_mean__rd_3__K_0__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_mean__rd_3__K_3__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_mean__rd_3__K_3__tau_10pct__sw_2000__stress_1p05
+[SKIP] exp_all_on_baseline__metric_mean__rd_4__K_0__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_mean__rd_4__K_3__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_mean__rd_4__K_3__tau_10pct__sw_2000__stress_1p05
+[SKIP] exp_all_on_baseline__metric_mean__rd_5__K_0__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_mean__rd_5__K_3__tau_0pct__sw_2000__stress_1p05
+[SKIP] exp_risk_target_sweep__metric_mean__rd_5__K_3__tau_10pct__sw_2000__stress_1p05
+[SKIP] exp_all_on_baseline__metric_cum__rd_1__K_0__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_cum__rd_1__K_3__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_cum__rd_1__K_3__tau_10pct__sw_2000__stress_1p1
+[SKIP] exp_all_on_baseline__metric_cum__rd_2__K_0__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_cum__rd_2__K_3__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_cum__rd_2__K_3__tau_10pct__sw_2000__stress_1p1
+[SKIP] exp_all_on_baseline__metric_cum__rd_3__K_0__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_cum__rd_3__K_3__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_cum__rd_3__K_3__tau_10pct__sw_2000__stress_1p1
+[SKIP] exp_all_on_baseline__metric_cum__rd_4__K_0__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_cum__rd_4__K_3__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_cum__rd_4__K_3__tau_10pct__sw_2000__stress_1p1
+[SKIP] exp_all_on_baseline__metric_cum__rd_5__K_0__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_cum__rd_5__K_3__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_cum__rd_5__K_3__tau_10pct__sw_2000__stress_1p1
+[SKIP] exp_all_on_baseline__metric_max__rd_1__K_0__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_max__rd_1__K_3__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_max__rd_1__K_3__tau_10pct__sw_2000__stress_1p1
+[SKIP] exp_all_on_baseline__metric_max__rd_2__K_0__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_max__rd_2__K_3__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_max__rd_2__K_3__tau_10pct__sw_2000__stress_1p1
+[SKIP] exp_all_on_baseline__metric_max__rd_3__K_0__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_max__rd_3__K_3__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_max__rd_3__K_3__tau_10pct__sw_2000__stress_1p1
+[SKIP] exp_all_on_baseline__metric_max__rd_4__K_0__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_max__rd_4__K_3__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_max__rd_4__K_3__tau_10pct__sw_2000__stress_1p1
+[SKIP] exp_all_on_baseline__metric_max__rd_5__K_0__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_max__rd_5__K_3__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_max__rd_5__K_3__tau_10pct__sw_2000__stress_1p1
+[SKIP] exp_all_on_baseline__metric_mean__rd_1__K_0__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_mean__rd_1__K_3__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_mean__rd_1__K_3__tau_10pct__sw_2000__stress_1p1
+[SKIP] exp_all_on_baseline__metric_mean__rd_2__K_0__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_mean__rd_2__K_3__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_mean__rd_2__K_3__tau_10pct__sw_2000__stress_1p1
+[SKIP] exp_all_on_baseline__metric_mean__rd_3__K_0__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_mean__rd_3__K_3__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_mean__rd_3__K_3__tau_10pct__sw_2000__stress_1p1
+[SKIP] exp_all_on_baseline__metric_mean__rd_4__K_0__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_mean__rd_4__K_3__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_mean__rd_4__K_3__tau_10pct__sw_2000__stress_1p1
+[SKIP] exp_all_on_baseline__metric_mean__rd_5__K_0__tau_0pct__sw_2000__stress_1p1
+[SKIP] exp_risk_target_sweep__metric_mean__rd_5__K_3__tau_0pct__sw_2000__stress_1p1
