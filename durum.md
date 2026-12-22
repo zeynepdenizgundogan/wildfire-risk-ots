@@ -1,6 +1,6 @@
 # Test durumu
 
-Son güncelleme: 2026-12-21 23:48:13 UTC
+Son güncelleme: 2026-12-22 00:41:20 UTC
 
 | Aşama | Test | Açıklama | Durum | Süre | Karşılaştırma |
 |---|---|---|---|---|---|
@@ -29,6 +29,6 @@ Son güncelleme: 2026-12-21 23:48:13 UTC
 | 0 Kurulum | `l_sanity_d1` | lex sanity: kurulum çalışıyor mu — δ = 1 $ (önceki = aynı test, δ = 0.01 $) | bitti | 2 dk | hepsi OPTIMAL; önceki ile aynı |
 | 3 lex | `l_full_d1` | lex ana deney — δ = 1 $ (önceki = aynı test, δ = 0.01 $) | bitti | 35 dk | hepsi OPTIMAL; önceki ile aynı |
 | 3 lex | `l_robust_d1` | lex robust — δ = 1 $ (önceki = aynı test, δ = 0.01 $) | bitti | 9 dk | hepsi OPTIMAL; önceki ile aynı |
-| 3 lex | `l_k_d1` | lex K duyarlılığı — δ = 1 $ (önceki = aynı test, δ = 0.01 $) | koşuyor |  |  |
-| 3 lex | `l_stress_d1` | lex yük stresi — δ = 1 $ (önceki = aynı test, δ = 0.01 $) | bekliyor |  |  |
+| 3 lex | `l_k_d1` | lex K duyarlılığı — δ = 1 $ (önceki = aynı test, δ = 0.01 $) | bitti | 53 dk | 25 OPTIMAL değil; önceki ile aynı |
+| 3 lex | `l_stress_d1` | lex yük stresi — δ = 1 $ (önceki = aynı test, δ = 0.01 $) | koşuyor |  |  |
 | 3 lex | `l_sw_d1` | lex anahtarlama maliyeti taraması — δ = 1 $ (önceki = aynı test, δ = 0.01 $) | bekliyor |  |  |
