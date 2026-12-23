@@ -167,3 +167,30 @@ exp2: 88 solves, 57 already done -> /home/user/wildfire-risk-ots/spatial_risk_ot
 [59/88] mean|1|5|OFF: OPTIMAL events=3 lines=l13,l20,l22 avg_red=10.896% (144.2s)
 [60/88] mean|1|5|ON: OPTIMAL events=3 lines=l12,l18,l22 avg_red=11.113% (457.9s)
 [61/88] mean|1|10|OFF: OPTIMAL events=3 lines=l12,l18,l22 avg_red=11.113% (2002.6s)
+
+===== 2026-12-23 19:54:29 UTC | python run_switching_stage2_diagnostic.py exp2 | env {} =====
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+exp2: 88 solves, 61 already done -> /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/results_diag_switching/exp2
