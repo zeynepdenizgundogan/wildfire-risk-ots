@@ -224,3 +224,29 @@ Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int6
 Toplam weight     : 365
 ==========================================
 exp2: 88 solves, 64 already done -> /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/results_diag_switching/exp2
+[65/88] mean|1|25|OFF: OPTIMAL events=3 lines=l12,l18,l22 avg_red=11.113% (1312.5s)
+[66/88] mean|1|25|ON: OPTIMAL events=3 lines=l12,l18,l22 avg_red=11.113% (1580.0s)
+[67/88] max|1|0|OFF: OPTIMAL events=33 lines=l4,l12,l13,l18,l20,l22 avg_red=10.435% (1.0s)
+[68/88] max|1|0|ON: OPTIMAL events=13 lines=l12,l13,l18,l20 avg_red=10.467% (1.6s)
+[69/88] max|1|0.001|OFF: OPTIMAL events=3 lines=l13,l18,l22 avg_red=10.305% (44.7s)
+[70/88] max|1|0.001|ON: OPTIMAL events=3 lines=l13,l18,l20 avg_red=10.467% (47.8s)
+[71/88] max|1|0.01|OFF: OPTIMAL events=3 lines=l12,l18,l22 avg_red=10.305% (48.3s)
+[72/88] max|1|0.01|ON: OPTIMAL events=3 lines=l12,l18,l20 avg_red=10.467% (53.4s)
+[73/88] max|1|0.1|OFF: OPTIMAL events=3 lines=l12,l18,l22 avg_red=10.305% (57.5s)
+[74/88] max|1|0.1|ON: OPTIMAL events=3 lines=l12,l18,l20 avg_red=10.467% (60.5s)
+[75/88] max|1|0.5|OFF: OPTIMAL events=3 lines=l12,l18,l20 avg_red=10.467% (41.1s)
+[76/88] max|1|0.5|ON: OPTIMAL events=3 lines=l12,l18,l20 avg_red=10.467% (76.3s)
+[77/88] max|1|1|OFF: OPTIMAL events=3 lines=l12,l18,l20 avg_red=10.467% (40.1s)
+[78/88] max|1|1|ON: OPTIMAL events=3 lines=l12,l18,l20 avg_red=10.467% (65.2s)
+[79/88] max|1|2|OFF: OPTIMAL events=3 lines=l12,l18,l20 avg_red=10.467% (43.8s)
+[80/88] max|1|2|ON: OPTIMAL events=3 lines=l12,l18,l20 avg_red=10.467% (59.0s)
+[81/88] max|1|5|OFF: OPTIMAL events=3 lines=l13,l18,l20 avg_red=10.467% (55.9s)
+[82/88] max|1|5|ON: OPTIMAL events=3 lines=l13,l18,l20 avg_red=10.467% (74.4s)
+[83/88] max|1|10|OFF: OPTIMAL events=3 lines=l13,l18,l20 avg_red=10.467% (47.5s)
+[84/88] max|1|10|ON: OPTIMAL events=3 lines=l13,l18,l20 avg_red=10.467% (70.1s)
+[85/88] max|1|15|OFF: OPTIMAL events=3 lines=l13,l18,l20 avg_red=10.467% (39.6s)
+[86/88] max|1|15|ON: OPTIMAL events=3 lines=l13,l18,l20 avg_red=10.467% (55.0s)
+[87/88] max|1|25|OFF: OPTIMAL events=3 lines=l12,l18,l22 avg_red=10.305% (24.4s)
+[88/88] max|1|25|ON: OPTIMAL events=3 lines=l12,l18,l20 avg_red=10.467% (32.9s)
+Event-count check: OK
+Done.

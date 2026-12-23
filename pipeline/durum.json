@@ -138,7 +138,9 @@
     "ozet": "hepsi OPTIMAL; önceki yok"
   },
   "e_exp2": {
-    "durum": "koşuyor",
-    "baslangic": "2026-12-23 21:54:36 UTC"
+    "durum": "bitti",
+    "baslangic": "2026-12-23 21:54:36 UTC",
+    "sure_dk": 65.59013031666667,
+    "ozet": "hepsi OPTIMAL; fark: Selected Lines"
   }
 }
