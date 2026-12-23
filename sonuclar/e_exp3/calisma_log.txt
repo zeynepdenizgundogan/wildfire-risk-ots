@@ -30,3 +30,45 @@ exp1    : /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/results_diag_swi
 exp3: 35 solves -> /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/results_diag_switching/exp3
 [1/35] cum|1|0|OFF|N2: OPTIMAL events=2 cost=1246013.4292 (8.6s)
 [2/35] cum|1|0|OFF|N3: OPTIMAL events=3 cost=1246013.4292 (36.7s)
+[3/35] cum|1|0|OFF|N5: OPTIMAL events=3 cost=1246013.4292 (26.3s)
+[4/35] cum|2|0|OFF|N2: OPTIMAL events=2 cost=1043675.2073 (1.9s)
+[5/35] cum|2|0|OFF|N3: OPTIMAL events=3 cost=1043675.2073 (35.8s)
+[6/35] cum|2|0|OFF|N5: OPTIMAL events=3 cost=1043675.2073 (0.6s)
+[7/35] cum|3|0|OFF|N2: OPTIMAL events=2 cost=1000882.1295 (2.2s)
+[8/35] cum|3|0|OFF|N3: OPTIMAL events=3 cost=1000882.1295 (36.8s)
+[9/35] cum|3|0|OFF|N5: OPTIMAL events=3 cost=1000882.1295 (23.4s)
+[10/35] cum|4|0|OFF|N2: OPTIMAL events=2 cost=1115252.4236 (8.8s)
+[11/35] cum|4|0|OFF|N3: OPTIMAL events=3 cost=1115252.4236 (41.9s)
+[12/35] cum|4|0|OFF|N5: OPTIMAL events=3 cost=1115252.4236 (0.7s)
+[13/35] cum|5|0|OFF|N2: OPTIMAL events=2 cost=1107822.7946 (10.6s)
+[14/35] cum|5|0|OFF|N3: OPTIMAL events=3 cost=1107822.7946 (31.1s)
+[15/35] cum|5|0|OFF|N5: OPTIMAL events=3 cost=1107822.7946 (0.7s)
+[16/35] mean|1|0|OFF|N3: OPTIMAL events=3 cost=1253833.3071 (28.7s)
+[17/35] mean|1|0|OFF|N5: OPTIMAL events=3 cost=1253833.3071 (1323.7s)
+[18/35] mean|2|0|OFF|N3: OPTIMAL events=3 cost=1043675.2073 (3.1s)
+[19/35] mean|2|0|OFF|N5: OPTIMAL events=3 cost=1043675.2073 (44.5s)
+[20/35] mean|3|0|OFF|N3: OPTIMAL events=3 cost=1000882.1295 (3.4s)
+[21/35] mean|3|0|OFF|N5: OPTIMAL events=3 cost=1000882.1295 (42.2s)
+[22/35] mean|4|0|OFF|N3: OPTIMAL events=3 cost=1115622.8246 (18.2s)
+[23/35] mean|4|0|OFF|N5: OPTIMAL events=3 cost=1115622.8246 (951.8s)
+[24/35] mean|5|0|OFF|N3: OPTIMAL events=3 cost=1107834.0032 (33.5s)
+[25/35] mean|5|0|OFF|N5: OPTIMAL events=3 cost=1107834.0032 (251.4s)
+[26/35] max|1|0|OFF|N3: OPTIMAL events=3 cost=1253833.3071 (5.1s)
+[27/35] max|1|0|OFF|N5: OPTIMAL events=3 cost=1253833.3071 (21.8s)
+[28/35] max|2|0|OFF|N3: OPTIMAL events=3 cost=1043675.2073 (3.6s)
+[29/35] max|2|0|OFF|N5: OPTIMAL events=3 cost=1043675.2073 (13.8s)
+[30/35] max|3|0|OFF|N3: OPTIMAL events=3 cost=1000882.1295 (2.9s)
+[31/35] max|3|0|OFF|N5: OPTIMAL events=3 cost=1000882.1295 (11.9s)
+[32/35] max|4|0|OFF|N3: OPTIMAL events=3 cost=1115622.8246 (6.5s)
+[33/35] max|4|0|OFF|N5: OPTIMAL events=3 cost=1115622.8246 (29.2s)
+[34/35] max|5|0|OFF|N3: OPTIMAL events=3 cost=1107834.0032 (6.7s)
+[35/35] max|5|0|OFF|N5: OPTIMAL events=5 cost=1107834.0032 (26.4s)
+Event-count check: OK
+Risk Metric  N Limit  Days  Feasible Days  Cost-Equivalent Days (solver tol)  Equivalence Proven Days  Max |Delta| $  W.Avg Switch Events  W.Avg Unlimited Events  W.Avg Avg Risk Reduction %  W.Avg Min Risk Reduction %
+        cum        2     5              5                                  5                        5   1.164153e-10             2.000000               16.709589                   10.462462                   10.462462
+        cum        3     5              5                                  5                        5   2.328306e-09             3.000000               16.709589                   12.309917                   12.309917
+        cum        5     5              5                                  5                        5   2.328306e-10             3.000000               16.709589                   10.034661                   10.034661
+        max        3     5              5                                  5                        5   2.412125e-07             3.000000               29.071233                   10.433897                   10.433897
+        max        5     5              5                                  5                        5   2.412125e-07             3.624658               29.071233                   10.430908                   10.416182
+       mean        3     5              5                                  5                        5   7.243361e-07             3.000000               46.539726                   10.947179                   10.947179
+       mean        5     5              5                                  5                        3   1.228182e-06             3.000000               46.539726                   11.018640                   11.018640

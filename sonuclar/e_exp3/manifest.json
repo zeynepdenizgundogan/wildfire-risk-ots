@@ -1,0 +1,35 @@
+{
+  "test": {
+    "id": "e_exp3",
+    "asama": 2,
+    "klasor": "spatial_risk_ots_epsilon",
+    "komut": [
+      "run_switching_limit_diagnostic.py"
+    ],
+    "env": {},
+    "cikti": "results_diag_switching/exp3",
+    "ana_csv": "runs.csv",
+    "onceki": null,
+    "anahtar": [
+      "Scenario Key"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Solver Status"
+    ],
+    "bagimli": [
+      "e_exp1"
+    ],
+    "tahmini_dk": 60,
+    "aciklama": "Exp3: sw=0'da toplam event limiti maliyeti değiştiriyor mu"
+  },
+  "baslangic": "2026-12-23 11:01:18 UTC",
+  "bitis": "2026-12-23 11:52:55 UTC",
+  "sure_dk": 51.62,
+  "cikis_kodu": 0,
+  "kod_surumu": "6229d42d59eb15cab96d3e84d58779b6e0af9392",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}
