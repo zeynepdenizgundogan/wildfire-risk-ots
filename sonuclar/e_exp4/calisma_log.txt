@@ -34,3 +34,4 @@ Toplam weight     : 365
 -- delta=0.01: predicted c* = [0.000543]
 cum|2|0|ON|tol0.01 [base]: OPTIMAL events=7 R=19.63143 lines=l12,l20,l21,l31,l36 dev=-0.0000$ gap2=0.0e+00 (1.6s)
 cum|2|0.000434784|ON|tol0.01 [theory-bracket]: OPTIMAL events=3 R=21.51459 lines=l2,l4,l6 dev=+0.0000$ gap2=7.8e-10 (33.9s)
+cum|2|0.00067935|ON|tol0.01 [theory-bracket]: OPTIMAL events=3 R=21.51459 lines=l2,l4,l6 dev=+0.0000$ gap2=9.8e-10 (67.2s)
