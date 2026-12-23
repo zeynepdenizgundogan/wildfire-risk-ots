@@ -1,6 +1,6 @@
 # Test durumu
 
-Son güncelleme: 2026-12-23 23:00:12 UTC
+Son güncelleme: 2026-12-23 23:01:41 UTC
 
 | Aşama | Test | Açıklama | Durum | Süre | Karşılaştırma |
 |---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Son güncelleme: 2026-12-23 23:00:12 UTC
 | 2 ε tanı testleri | `e_exp1` | Exp1: Stage 2 açık/kapalı × sw {0, 25} | bitti | 87 dk | hepsi OPTIMAL; fark: Selected Lines |
 | 2 ε tanı testleri | `e_exp2` | Exp2: ince sw ızgarası | bitti | 66 dk | hepsi OPTIMAL; fark: Selected Lines |
 | 2 ε tanı testleri | `e_exp3` | Exp3: sw=0'da toplam event limiti maliyeti değiştiriyor mu | bitti | 52 dk | hepsi OPTIMAL; önceki yok |
-| 2 ε tanı testleri | `e_exp4` | Exp4ε: sw eşikleri δ ile ölçekleniyor mu | bekliyor |  |  |
+| 2 ε tanı testleri | `e_exp4` | Exp4ε: sw eşikleri δ ile ölçekleniyor mu | koşuyor |  |  |
 | 2 ε tanı testleri | `e_exp6` | Exp6: δ × sw birlikte | bekliyor |  |  |
 | 3 lex | `l_full` | lex ana deney | bitti | 34 dk | hepsi OPTIMAL; önceki ile aynı |
 | 3 lex | `l_robust` | lex robust | bitti | 10 dk | hepsi OPTIMAL; önceki ile aynı |
