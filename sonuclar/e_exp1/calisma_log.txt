@@ -1,0 +1,33 @@
+
+===== 2026-12-23 09:33:39 UTC | python run_switching_stage2_diagnostic.py exp1 | env {} =====
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+exp1: 60 solves, 0 already done -> /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/results_diag_switching/exp1
+[1/60] cum|1|0|OFF: OPTIMAL events=33 lines=l2,l4,l6,l13,l20,l21,l36 avg_red=10.609% (1.8s)
+[2/60] cum|1|0|ON: OPTIMAL events=9 lines=l2,l12,l21,l31 avg_red=16.995% (1.4s)
+[3/60] cum|1|25|OFF: OPTIMAL events=2 lines=l21,l38 avg_red=10.060% (25.2s)
+[4/60] cum|1|25|ON: OPTIMAL events=2 lines=l21,l31 avg_red=10.995% (29.5s)
+[5/60] cum|2|0|OFF: OPTIMAL events=3 lines=l20,l21,l36 avg_red=10.574% (0.6s)
+[6/60] cum|2|0|ON: OPTIMAL events=3 lines=l12,l21,l31 avg_red=18.534% (1.2s)

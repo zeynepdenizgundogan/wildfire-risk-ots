@@ -1,6 +1,6 @@
 # Test durumu
 
-Son güncelleme: 2026-12-22 08:27:29 UTC
+Son güncelleme: 2026-12-23 09:33:39 UTC
 
 | Aşama | Test | Açıklama | Durum | Süre | Karşılaştırma |
 |---|---|---|---|---|---|
@@ -12,7 +12,7 @@ Son güncelleme: 2026-12-22 08:27:29 UTC
 | 1 ε ana testler | `e_stress` | ε yük stresi ×1.00–1.20 | bitti | 24 dk | hepsi OPTIMAL; fark: Selected Lines, Minimum Achieved Risk Reduction % |
 | 1 ε ana testler | `e_gap` | ε MIP gap duyarlılığı (Stage 2 kapalı) | bitti | 87 dk | fark: Selected Lines, Stage-1 Objective $/day |
 | 1 ε ana testler | `e_sw` | ε anahtarlama maliyeti taraması + statik | bitti | 110 dk | hepsi OPTIMAL; fark: Selected Lines, Static Selected Lines |
-| 2 ε tanı testleri | `e_exp1` | Exp1: Stage 2 açık/kapalı × sw {0, 25} | bekliyor |  |  |
+| 2 ε tanı testleri | `e_exp1` | Exp1: Stage 2 açık/kapalı × sw {0, 25} | koşuyor |  |  |
 | 2 ε tanı testleri | `e_exp2` | Exp2: ince sw ızgarası | bekliyor |  |  |
 | 2 ε tanı testleri | `e_exp3` | Exp3: sw=0'da toplam event limiti maliyeti değiştiriyor mu | bekliyor |  |  |
 | 2 ε tanı testleri | `e_exp4` | Exp4ε: sw eşikleri δ ile ölçekleniyor mu | bekliyor |  |  |
