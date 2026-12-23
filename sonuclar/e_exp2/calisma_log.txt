@@ -194,3 +194,6 @@ Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int6
 Toplam weight     : 365
 ==========================================
 exp2: 88 solves, 61 already done -> /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/results_diag_switching/exp2
+[62/88] mean|1|10|ON: OPTIMAL events=3 lines=l12,l18,l22 avg_red=11.113% (2379.2s)
+[63/88] mean|1|15|OFF: OPTIMAL events=3 lines=l12,l18,l22 avg_red=11.113% (1971.3s)
+[64/88] mean|1|15|ON: OPTIMAL events=3 lines=l12,l18,l22 avg_red=11.113% (2356.1s)
