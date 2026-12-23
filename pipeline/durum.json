@@ -126,7 +126,13 @@
     "ozet": "hepsi OPTIMAL; fark: Selected Lines, Static Selected Lines"
   },
   "e_exp1": {
+    "durum": "bitti",
+    "baslangic": "2026-12-23 09:33:39 UTC",
+    "sure_dk": 87.37218418333333,
+    "ozet": "hepsi OPTIMAL; fark: Selected Lines"
+  },
+  "e_exp3": {
     "durum": "koşuyor",
-    "baslangic": "2026-12-23 09:33:39 UTC"
+    "baslangic": "2026-12-23 11:01:18 UTC"
   }
 }

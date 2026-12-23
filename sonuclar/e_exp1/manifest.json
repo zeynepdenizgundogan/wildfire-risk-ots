@@ -1,0 +1,36 @@
+{
+  "test": {
+    "id": "e_exp1",
+    "asama": 2,
+    "klasor": "spatial_risk_ots_epsilon",
+    "komut": [
+      "run_switching_stage2_diagnostic.py",
+      "exp1"
+    ],
+    "env": {},
+    "cikti": "results_diag_switching/exp1",
+    "ana_csv": "runs.csv",
+    "onceki": "onceki_sonuclar/epsilon/diag/exp1/runs.csv",
+    "anahtar": [
+      "Scenario Key"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Solver Status"
+    ],
+    "bagimli": [
+      "e_sanity"
+    ],
+    "tahmini_dk": 60,
+    "aciklama": "Exp1: Stage 2 açık/kapalı × sw {0, 25}"
+  },
+  "baslangic": "2026-12-23 09:33:39 UTC",
+  "bitis": "2026-12-23 11:01:01 UTC",
+  "sure_dk": 87.37,
+  "cikis_kodu": 0,
+  "kod_surumu": "8c0a676352d167cd0f6b2bd36a322679d37e00fb",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}

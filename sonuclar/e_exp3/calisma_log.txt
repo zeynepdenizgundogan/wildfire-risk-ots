@@ -1,0 +1,32 @@
+
+===== 2026-12-23 11:01:18 UTC | python run_switching_limit_diagnostic.py | env {} =====
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+config  : /home/user/wildfire-risk-ots/config.py
+risk csv: /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/inputs/region1_branches_risk_finall.csv
+exp1    : /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/results_diag_switching/exp1
+exp3: 35 solves -> /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/results_diag_switching/exp3
+[1/35] cum|1|0|OFF|N2: OPTIMAL events=2 cost=1246013.4292 (8.6s)
+[2/35] cum|1|0|OFF|N3: OPTIMAL events=3 cost=1246013.4292 (36.7s)
