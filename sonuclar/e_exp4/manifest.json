@@ -1,0 +1,36 @@
+{
+  "test": {
+    "id": "e_exp4",
+    "asama": 2,
+    "klasor": "spatial_risk_ots_epsilon",
+    "komut": [
+      "run_eps_sensitivity_diagnostic.py"
+    ],
+    "env": {},
+    "cikti": "results_diag_switching/exp4_eps_sensitivity",
+    "ana_csv": "runs.csv",
+    "onceki": "onceki_sonuclar/epsilon/diag/exp4_eps_sensitivity/runs.csv",
+    "anahtar": [
+      "Scenario Key"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Solver Status"
+    ],
+    "bagimli": [
+      "e_exp2"
+    ],
+    "tahmini_dk": 120,
+    "aciklama": "Exp4ε: sw eşikleri δ ile ölçekleniyor mu"
+  },
+  "baslangic": "2026-12-23 23:01:41 UTC",
+  "bitis": "2026-12-27 19:32:03 UTC",
+  "sure_dk": 113.0,
+  "cikis_kodu": null,
+  "not": "2 saatlik arka plan sınırında durdu; kullanıcı kararıyla MEAN g4 ve MAX g1 atlandı; rapor --report-only ile CUME g2+g1 verisinden üretildi",
+  "kod_surumu": "652e2fcb6d6be76cc6846403b1a6067422e2f85a",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}
