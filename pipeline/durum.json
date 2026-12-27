@@ -150,7 +150,9 @@
     "sure_dk": 113.0
   },
   "l_exp4": {
-    "durum": "koşuyor",
-    "baslangic": "2026-12-27 21:36:07 UTC"
+    "durum": "bitti",
+    "baslangic": "2026-12-27 21:36:07 UTC",
+    "sure_dk": 31.662132666666665,
+    "ozet": "hepsi OPTIMAL; fark: Selected Lines"
   }
 }

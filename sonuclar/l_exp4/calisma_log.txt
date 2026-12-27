@@ -130,3 +130,8 @@ Toplam satır      : 120
 Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
 Toplam weight     : 365
 ==========================================
+[41/44] cum|1|1|lex:qcraw_old|1: OPTIMAL events=3 R=21.33281 cost+=+1.0000 lex=TIME_LIMIT proven=False budget_viol=+2.33e-10$ maxvio=2.7e-12 (1825.5s)
+[42/44] cum|1|25|lex:qcraw_old|0: OPTIMAL events=2 R=21.58559 cost+=+0.0000 lex=SUBOPTIMAL proven=False budget_viol=+1.51e-06$ maxvio=3.2e-10 (24.6s)
+[43/44] cum|1|25|lex:qcraw_old|0.01: OPTIMAL events=2 R=21.58559 cost+=+0.0000 lex=SUBOPTIMAL proven=False budget_viol=-1.00e-02$ maxvio=3.2e-10 (24.6s)
+[44/44] cum|1|25|lex:qcraw_old|1: OPTIMAL events=2 R=21.36111 cost+=+0.0000 lex=OPTIMAL proven=True budget_viol=-1.00e+00$ maxvio=2.7e-09 (23.7s)
+done -> /home/user/wildfire-risk-ots/spatial_risk_ots_lex/results_diag_switching/exp4_lex

@@ -1,0 +1,13 @@
+Risk Metric,RepDay,Switching Cost $/event,Delta $,Variants,Proven Variants,Budget Violations,R min (proven),R max (proven),Proven Agree?,Events (proven)
+cum,1,0.0,0.0,"lex:qcshift,lex:oa,lex:qcraw_old",lex:oa,,19.92120600166529,19.92120600166529,True,9
+cum,1,0.0,0.01,"lex:qcshift,lex:oa,lex:qcraw_old","lex:qcshift,lex:oa,lex:qcraw_old",,19.92120600166529,19.92120600166529,True,9
+cum,1,0.0,1.0,"lex:qcshift,lex:oa,lex:qcraw_old","lex:qcshift,lex:oa,lex:qcraw_old",,19.92120600166529,19.92120600166529,True,9
+cum,1,0.1,0.0,"lex:qcshift,lex:oa,lex:qcraw_old","lex:oa,lex:qcraw_old",,21.361109634904714,21.361109634904714,True,2
+cum,1,0.1,0.01,"lex:qcshift,lex:oa,lex:qcraw_old","lex:qcshift,lex:oa,lex:qcraw_old",,21.361109634904714,21.361109634904714,True,2
+cum,1,0.1,1.0,"lex:qcshift,lex:oa,lex:qcraw_old","lex:qcshift,lex:oa,lex:qcraw_old",,19.92120600166529,19.92120600166529,True,9
+cum,1,1.0,0.0,"lex:qcshift,lex:oa,lex:qcraw_old","lex:oa,lex:qcraw_old",,21.361109634904714,21.361109634904714,True,2
+cum,1,1.0,0.01,"lex:qcshift,lex:oa,lex:qcraw_old","lex:qcshift,lex:oa,lex:qcraw_old",,21.361109634904714,21.361109634904714,True,2
+cum,1,1.0,1.0,"lex:qcshift,lex:oa,lex:qcraw_old","lex:qcshift,lex:oa",,20.290588297815944,20.760470732729974,False,3
+cum,1,25.0,0.0,"lex:qcshift,lex:oa,lex:qcraw_old","lex:qcshift,lex:oa",,21.361109634904714,21.361109634904714,True,2
+cum,1,25.0,0.01,"lex:qcshift,lex:oa,lex:qcraw_old","lex:qcshift,lex:oa",,21.361109634904714,21.361109634904714,True,2
+cum,1,25.0,1.0,"lex:qcshift,lex:oa,lex:qcraw_old","lex:qcshift,lex:oa,lex:qcraw_old",,21.361109634904714,21.361109634904714,True,2

@@ -1,0 +1,49 @@
+{
+  "test": {
+    "id": "l_exp4",
+    "asama": 4,
+    "klasor": "spatial_risk_ots_lex",
+    "komut": [
+      "run_lexicographic_diagnostic.py",
+      "pilot",
+      "--costs",
+      "0",
+      "0.1",
+      "1",
+      "25",
+      "--deltas",
+      "0",
+      "0.01",
+      "1",
+      "--variants",
+      "qcshift",
+      "oa",
+      "qcraw_old"
+    ],
+    "env": {},
+    "cikti": "results_diag_switching/exp4_lex",
+    "ana_csv": "runs.csv",
+    "onceki": "onceki_sonuclar/lex/diag/exp4_lex/runs.csv",
+    "anahtar": [
+      "Scenario Key"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Solver Status"
+    ],
+    "bagimli": [
+      "l_sanity"
+    ],
+    "tahmini_dk": 60,
+    "aciklama": "Exp4lex: lex Stage 2 güvenilir çözülüyor mu"
+  },
+  "baslangic": "2026-12-27 21:36:07 UTC",
+  "bitis": "2026-12-27 22:07:46 UTC",
+  "sure_dk": 31.66,
+  "cikis_kodu": 0,
+  "kod_surumu": "588b67ae243dbb872393b81576c0a1e84f77d291",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}
