@@ -135,7 +135,9 @@ TESTLER = [
          aciklama="lex δ taraması (Pareto): δ ∈ {0.1 … 100} × 15 ana vaka + 2 l_sw vakası"),
 
     # ---- Aşama 4: ε vs lex karşılaştırma ----
-    _diag("l_exp4", 4, LEX, ["run_lexicographic_diagnostic.py"],
+    _diag("l_exp4", 4, LEX, ["run_lexicographic_diagnostic.py", "pilot",
+                           "--costs", "0", "0.1", "1", "25", "--deltas", "0", "0.01", "1",
+                           "--variants", "qcshift", "oa", "qcraw_old"],  # önceki koşunun ızgarası (44 çözüm)
           "results_diag_switching/exp4_lex", "onceki_sonuclar/lex/diag/exp4_lex/runs.csv", 60,
           "Exp4lex: lex Stage 2 güvenilir çözülüyor mu", ["l_sanity"]),
     _diag("l_exp5", 4, LEX, ["run_tolerance_diagnostic.py"],

@@ -32,3 +32,35 @@ Toplam weight     : 365
 [2/162] cum|1|0|eps|-: OPTIMAL events=9 R=19.92121 cost+=-0.0000 (1.3s)
 [3/162] cum|1|0.01|econ|-: OPTIMAL events=2 R=21.36111 cost+=-0.0000 (43.6s)
 [4/162] cum|1|0.01|eps|-: OPTIMAL events=5 R=20.01355 cost+=+0.0300 (48.7s)
+[5/162] cum|1|0.1|econ|-: OPTIMAL events=2 R=21.36111 cost+=-0.0000 (40.6s)
+
+===== 2026-12-27 19:35:52 UTC | python run_lexicographic_diagnostic.py pilot --costs 0 0.1 1 25 --deltas 0 0.01 1 --variants qcshift oa qcraw_old | env {} =====
+config.py dir : /home/user/wildfire-risk-ots
+risk csv      : /home/user/wildfire-risk-ots/spatial_risk_ots_lex/inputs/region1_branches_risk_finall.csv
+output        : /home/user/wildfire-risk-ots/spatial_risk_ots_lex/results_diag_switching/exp4_lex
+pilot: 44 solves planned, 3 already done
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+[4/44] cum|1|0.1|eps|-: OPTIMAL events=3 R=20.29059 cost+=+0.1000 (45.2s)
