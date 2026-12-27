@@ -1,0 +1,38 @@
+
+===== 2026-12-27 22:09:10 UTC | python run_tolerance_diagnostic.py | env {} =====
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+[1/80] epsilon|cum|d2|sw0|delta0.001 | lines=l12,l20,l21,l31,l36 | events=23 | topologies=2 | R=20.5071 | minRed=10.57% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | wall=1.11s
+[2/80] lex|cum|d2|sw0|delta0.001 | lines=l12,l21,l31 | events=3 | topologies=1 | R=19.5518 | minRed=18.53% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | lex=OPTIMAL budget_ok=True | wall=1.0s
+[3/80] epsilon|cum|d2|sw0|delta0.01 | lines=l12,l20,l21,l31,l36 | events=7 | topologies=2 | R=19.6314 | minRed=10.57% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | wall=1.24s
+[4/80] lex|cum|d2|sw0|delta0.01 | lines=l12,l21,l31 | events=3 | topologies=1 | R=19.5518 | minRed=18.53% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | lex=OPTIMAL budget_ok=True | wall=0.97s
+[5/80] epsilon|cum|d2|sw0|delta0.1 | lines=l12,l20,l21,l31,l36 | events=7 | topologies=2 | R=19.6314 | minRed=10.57% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | wall=1.26s
+[6/80] lex|cum|d2|sw0|delta0.1 | lines=l12,l21,l31 | events=3 | topologies=1 | R=19.5518 | minRed=18.53% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | lex=OPTIMAL budget_ok=True | wall=0.97s
+[7/80] epsilon|cum|d2|sw0|delta1 | lines=l12,l21,l31 | events=3 | topologies=1 | R=19.5518 | minRed=18.53% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | wall=1.14s
+[8/80] lex|cum|d2|sw0|delta1 | lines=l12,l21,l31 | events=3 | topologies=1 | R=19.5518 | minRed=18.53% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | lex=OPTIMAL budget_ok=True | wall=0.97s
+[9/80] epsilon|cum|d2|sw0|delta10 | lines=l12,l21,l31 | events=3 | topologies=1 | R=19.5518 | minRed=18.53% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | wall=1.12s
+[10/80] lex|cum|d2|sw0|delta10 | lines=l12,l21,l31 | events=3 | topologies=1 | R=19.5518 | minRed=18.53% | cost-S1=-0.0000$ | stage1=l20,l21,l36 | lex=OPTIMAL budget_ok=True | wall=1.0s
+[11/80] epsilon|cum|d2|sw25|delta0.001 | lines=l2,l12 | events=2 | topologies=1 | R=21.1202 | minRed=12.00% | cost-S1=-0.0000$ | stage1=l2,l12 | wall=61.07s
+[12/80] lex|cum|d2|sw25|delta0.001 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | lex=OPTIMAL budget_ok=True | wall=16.52s
