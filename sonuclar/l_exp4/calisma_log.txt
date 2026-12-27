@@ -64,3 +64,4 @@ Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int6
 Toplam weight     : 365
 ==========================================
 [4/44] cum|1|0.1|eps|-: OPTIMAL events=3 R=20.29059 cost+=+0.1000 (45.2s)
+[5/44] cum|1|1|econ|-: OPTIMAL events=2 R=21.36111 cost+=+0.0000 (25.8s)
