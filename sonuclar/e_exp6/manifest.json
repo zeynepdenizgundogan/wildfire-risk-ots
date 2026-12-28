@@ -1,0 +1,36 @@
+{
+  "test": {
+    "id": "e_exp6",
+    "asama": 2,
+    "klasor": "spatial_risk_ots_epsilon",
+    "komut": [
+      "run_eps_sw_sensitivity.py"
+    ],
+    "env": {},
+    "cikti": "results_diag_switching/exp6_eps_sw",
+    "ana_csv": "runs.csv",
+    "onceki": "onceki_sonuclar/epsilon/diag/exp6_eps_sw/runs.csv",
+    "anahtar": [
+      "Key"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Solver Status"
+    ],
+    "bagimli": [
+      "e_sanity"
+    ],
+    "tahmini_dk": 330,
+    "aciklama": "Exp6: δ × sw birlikte"
+  },
+  "baslangic": "2026-12-28 19:49:18 UTC",
+  "bitis": "2026-12-28 20:50:30 UTC",
+  "sure_dk": 62.0,
+  "cikis_kodu": null,
+  "not": "Kullanıcı kararıyla MEAN g4 olmadan koşuldu. İlk koşu 30 dk'lık arka plan süre sınırında 45. çözümde kesildi, aynı komutla devam ettirildi; 84. çözümden (CUME g1, CUME g2, MAX g1 tamam) sonra durduruldu. Durdurmadan önce MEAN g4'ün 3 hızlı sw=0 çözümü de yazıldı. Rapor --report-only ile üretildi.",
+  "kod_surumu": "ac1bfd3393f909c09c4b6d732d6c66e8976096ef",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}

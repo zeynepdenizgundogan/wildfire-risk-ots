@@ -96,3 +96,46 @@ Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int6
 Toplam weight     : 365
 ==========================================
 [46/112] epsilon|cum|d2|sw0.5|delta0.1 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | wall=60.23s
+[47/112] epsilon|cum|d2|sw0.5|delta1 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | wall=78.27s
+[48/112] epsilon|cum|d2|sw0.5|delta10 | lines=l12,l21,l31 | events=3 | topologies=1 | R=19.5518 | minRed=18.53% | cost-S1=0.5000$ | stage1=l2,l12 | wall=55.14s
+[49/112] epsilon|cum|d2|sw1|delta0.01 | lines=l2,l12 | events=2 | topologies=1 | R=21.1202 | minRed=12.00% | cost-S1=0.0000$ | stage1=l2,l12 | wall=69.43s
+[50/112] epsilon|cum|d2|sw1|delta0.1 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | wall=51.42s
+[51/112] epsilon|cum|d2|sw1|delta1 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | wall=44.53s
+[52/112] epsilon|cum|d2|sw1|delta10 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | wall=43.56s
+[53/112] epsilon|cum|d2|sw25|delta0.01 | lines=l2,l12 | events=2 | topologies=1 | R=21.1202 | minRed=12.00% | cost-S1=0.0000$ | stage1=l2,l12 | wall=29.62s
+[54/112] epsilon|cum|d2|sw25|delta0.1 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | wall=30.04s
+[55/112] epsilon|cum|d2|sw25|delta1 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | wall=23.71s
+[56/112] epsilon|cum|d2|sw25|delta10 | lines=l12,l21 | events=2 | topologies=1 | R=20.8562 | minRed=13.10% | cost-S1=0.0000$ | stage1=l2,l12 | wall=20.17s
+[57/112] epsilon|max|d1|sw0|delta0.01 | lines=l12,l13,l18,l20 | events=13 | topologies=2 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l4,l12,l13,l18,l20,l22 | wall=1.39s
+[58/112] epsilon|max|d1|sw0|delta0.1 | lines=l12,l13,l18,l20 | events=13 | topologies=2 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l4,l12,l13,l18,l20,l22 | wall=1.45s
+[59/112] epsilon|max|d1|sw0|delta1 | lines=l12,l13,l18,l20 | events=13 | topologies=2 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l4,l12,l13,l18,l20,l22 | wall=1.42s
+[60/112] epsilon|max|d1|sw0|delta10 | lines=l12,l13,l18,l20 | events=13 | topologies=2 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l4,l12,l13,l18,l20,l22 | wall=1.39s
+[61/112] epsilon|max|d1|sw0.001|delta0.01 | lines=l13,l18,l22 | events=3 | topologies=1 | R=21.5268 | minRed=10.31% | cost-S1=-0.0000$ | stage1=l13,l18,l22 | wall=65.37s
+[62/112] epsilon|max|d1|sw0.001|delta0.1 | lines=l13,l18,l22 | events=3 | topologies=1 | R=21.5268 | minRed=10.31% | cost-S1=-0.0000$ | stage1=l13,l18,l22 | wall=44.92s
+[63/112] epsilon|max|d1|sw0.001|delta1 | lines=l13,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l13,l18,l22 | wall=41.23s
+[64/112] epsilon|max|d1|sw0.001|delta10 | lines=l13,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l13,l18,l22 | wall=38.91s
+[65/112] epsilon|max|d1|sw0.01|delta0.01 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.5268 | minRed=10.31% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | wall=82.11s
+[66/112] epsilon|max|d1|sw0.01|delta0.1 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.5268 | minRed=10.31% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | wall=57.48s
+[67/112] epsilon|max|d1|sw0.01|delta1 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | wall=45.12s
+[68/112] epsilon|max|d1|sw0.01|delta10 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | wall=44.08s
+[69/112] epsilon|max|d1|sw0.1|delta0.01 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.5268 | minRed=10.31% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | wall=77.26s
+[70/112] epsilon|max|d1|sw0.1|delta0.1 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | wall=86.88s
+[71/112] epsilon|max|d1|sw0.1|delta1 | lines=l13,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | wall=70.8s
+[72/112] epsilon|max|d1|sw0.1|delta10 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | wall=50.19s
+[73/112] epsilon|max|d1|sw0.5|delta0.01 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=0.0043$ | stage1=l12,l18,l20 | wall=65.94s
+[74/112] epsilon|max|d1|sw0.5|delta0.1 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=0.0043$ | stage1=l12,l18,l20 | wall=55.29s
+[75/112] epsilon|max|d1|sw0.5|delta1 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=0.0043$ | stage1=l12,l18,l20 | wall=60.14s
+[76/112] epsilon|max|d1|sw0.5|delta10 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=0.0043$ | stage1=l12,l18,l20 | wall=61.92s
+[77/112] epsilon|max|d1|sw1|delta0.01 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l20 | wall=58.88s
+[78/112] epsilon|max|d1|sw1|delta0.1 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l20 | wall=64.56s
+[79/112] epsilon|max|d1|sw1|delta1 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l20 | wall=50.17s
+[80/112] epsilon|max|d1|sw1|delta10 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l20 | wall=56.78s
+[81/112] epsilon|max|d1|sw25|delta0.01 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.5268 | minRed=10.31% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | wall=62.84s
+[82/112] epsilon|max|d1|sw25|delta0.1 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.5268 | minRed=10.31% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | wall=33.77s
+[83/112] epsilon|max|d1|sw25|delta1 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=0.0000$ | stage1=l12,l18,l22 | wall=37.07s
+[84/112] epsilon|max|d1|sw25|delta10 | lines=l12,l18,l20 | events=3 | topologies=1 | R=21.4880 | minRed=10.47% | cost-S1=-0.0000$ | stage1=l12,l18,l22 | wall=29.43s
+[85/112] epsilon|mean|d4|sw0|delta0.01 | lines=l12,l13,l18,l20,l22 | events=53 | topologies=6 | R=21.3744 | minRed=10.79% | cost-S1=0.0015$ | stage1=l12,l13,l18,l20,l22 | wall=1.59s
+[86/112] epsilon|mean|d4|sw0|delta0.1 | lines=l12,l13,l18,l20,l22 | events=53 | topologies=6 | R=21.3744 | minRed=10.79% | cost-S1=0.0015$ | stage1=l12,l13,l18,l20,l22 | wall=1.55s
+[87/112] epsilon|mean|d4|sw0|delta1 | lines=l12,l18,l20,l22 | events=5 | topologies=2 | R=21.3345 | minRed=10.96% | cost-S1=0.0015$ | stage1=l12,l13,l18,l20,l22 | wall=1.52s
+=== --report-only (kullanıcı kararı: MEAN g4 olmadan; 84. çözümden sonra durduruldu) ===
+done -> /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/results_diag_switching/exp6_eps_sw
