@@ -156,7 +156,9 @@
     "ozet": "hepsi OPTIMAL; fark: Selected Lines"
   },
   "l_exp5": {
-    "durum": "koşuyor",
-    "baslangic": "2026-12-27 22:09:10 UTC"
+    "durum": "bitti",
+    "baslangic": "2026-12-27 22:09:10 UTC",
+    "sure_dk": 117.22235241666667,
+    "ozet": "hepsi OPTIMAL; önceki ile aynı"
   }
 }

@@ -1,0 +1,35 @@
+{
+  "test": {
+    "id": "l_exp5",
+    "asama": 4,
+    "klasor": "spatial_risk_ots_lex",
+    "komut": [
+      "run_tolerance_diagnostic.py"
+    ],
+    "env": {},
+    "cikti": "results_diag_switching/exp5_tolerance",
+    "ana_csv": "runs.csv",
+    "onceki": "onceki_sonuclar/lex/diag/exp5_tolerance/runs.csv",
+    "anahtar": [
+      "Key"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Solver Status"
+    ],
+    "bagimli": [
+      "l_sanity"
+    ],
+    "tahmini_dk": 180,
+    "aciklama": "Exp5: δ toleransı, ε vs lex"
+  },
+  "baslangic": "2026-12-27 22:09:10 UTC",
+  "bitis": "2026-12-28 00:06:23 UTC",
+  "sure_dk": 117.22,
+  "cikis_kodu": 0,
+  "kod_surumu": "297217b60dffd544eedd6760ca6704d361309747",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}
