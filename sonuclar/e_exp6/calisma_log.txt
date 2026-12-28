@@ -1,0 +1,31 @@
+
+===== 2026-12-28 19:49:18 UTC | python run_eps_sw_sensitivity.py | env {} =====
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+[1/112] epsilon|cum|d1|sw0|delta0.01 | lines=l2,l4,l6,l12,l20,l21,l31,l36 | events=25 | topologies=4 | R=20.0518 | minRed=10.36% | cost-S1=-0.0000$ | stage1=l2,l4,l6,l13,l20,l21,l36 | wall=2.42s
+[2/112] epsilon|cum|d1|sw0|delta0.1 | lines=l2,l12,l20,l21,l31,l36 | events=17 | topologies=3 | R=20.0008 | minRed=10.57% | cost-S1=-0.0000$ | stage1=l2,l4,l6,l13,l20,l21,l36 | wall=1.42s
+[3/112] epsilon|cum|d1|sw0|delta1 | lines=l2,l12,l21,l31 | events=9 | topologies=2 | R=19.9212 | minRed=15.46% | cost-S1=-0.0000$ | stage1=l2,l4,l6,l13,l20,l21,l36 | wall=1.26s
+[4/112] epsilon|cum|d1|sw0|delta10 | lines=l2,l12,l21,l31 | events=9 | topologies=2 | R=19.9212 | minRed=15.46% | cost-S1=-0.0000$ | stage1=l2,l4,l6,l13,l20,l21,l36 | wall=1.36s
+[5/112] epsilon|cum|d1|sw0.001|delta0.01 | lines=l2,l4,l6 | events=3 | topologies=1 | R=21.5146 | minRed=10.36% | cost-S1=0.0000$ | stage1=l2,l4,l6 | wall=54.02s
