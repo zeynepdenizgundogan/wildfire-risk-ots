@@ -96,6 +96,10 @@ TESTLER = [
     _diag("e_exp6", 2, EPS, ["run_eps_sw_sensitivity.py"],
           "results_diag_switching/exp6_eps_sw", "onceki_sonuclar/epsilon/diag/exp6_eps_sw/runs.csv",
           330, "Exp6: δ × sw birlikte", ["e_sanity"], anahtar=("Key",)),
+    _diag("e_delta_sweep", 2, EPS, ["run_eps_delta_sweep_sw2000.py"],
+          "results_diag_switching/exp7_delta_sw2000", None, 120,
+          "ε δ taraması (Pareto), sw=2000: δ ∈ {0 … 10⁵} × CUME g1-2, MAX g1, MEAN g4",
+          ["e_full"], anahtar=("Key",)),
 
     # ---- Aşama 3: lex ----
     _main("l_full", 3, LEX, "full", "onceki_sonuclar/lex/full_lex/00_master/all_runs.csv", 120,
@@ -200,6 +204,8 @@ RAPOR_BILGI = {
     "e_exp4": (f"{_ORTAK}; K=3, τ=10 %; ε Stage 2", "δ ∈ {0.01, 0.1, 1, 10, 100} × sw ızgarası"),
     "e_exp6": (f"{_ORTAK}; K=3, τ=10 %; ε Stage 2; CUME g1-2, MAX g1, MEAN g4",
                "δ ∈ {0.01, 0.1, 1, 10} × sw ∈ {0, 0.001, 0.01, 0.1, 0.5, 1, 25}"),
+    "e_delta_sweep": (f"{_ORTAK}; K=3, τ=10 %, sw=2000; ε Stage 2; CUME g1-2, MAX g1, MEAN g4",
+                      "δ ∈ {0 (Stage 2 kapalı), 0.01, 0.1, 1, 10, 100, 1 000, 10⁴, 10⁵} $"),
     "l_full": (f"{_ORTAK}; K=3, sw=2000; lex Stage 2 (δ=0.01 $)", "e_full ile aynı ızgara"),
     "l_robust": (f"{_ORTAK}; K=3, sw=2000; CUME; lex Stage 2", "e_robust ile aynı ızgara"),
     "l_k": (f"{_ORTAK}; sw=2000, τ=10 %; lex Stage 2", "e_k ile aynı ızgara"),
