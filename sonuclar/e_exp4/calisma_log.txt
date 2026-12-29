@@ -318,3 +318,13 @@ Toplam weight     : 365
 -- delta=0.01: predicted c* = []
 -- delta=0.1: predicted c* = []
 -- delta=1: predicted c* = []
+mean|4|0.01|ON|tol1 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=+0.0000$ gap2=0.0e+00 (620.9s)
+mean|4|0.1|ON|tol1 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=-0.0003$ gap2=0.0e+00 (977.5s)
+mean|4|0.5|ON|tol1 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=-0.0050$ gap2=0.0e+00 (591.0s)
+mean|4|1|ON|tol1 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=+0.0000$ gap2=0.0e+00 (787.1s)
+mean|4|5|ON|tol1 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=+0.0000$ gap2=0.0e+00 (1492.4s)
+mean|4|10|ON|tol1 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=-0.0011$ gap2=0.0e+00 (1164.2s)
+mean|4|25|ON|tol1 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=-0.0008$ gap2=0.0e+00 (620.1s)
+-- delta=100: predicted c* = []
+mean|4|0|ON|tol100 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=+0.0015$ gap2=4.4e-11 (1.6s)
+mean|4|0.001|ON|tol100 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=-0.0012$ gap2=0.0e+00 (693.7s)
