@@ -24,13 +24,13 @@
     "aciklama": "Exp4ε: sw eşikleri δ ile ölçekleniyor mu"
   },
   "baslangic": "2026-12-23 23:01:41 UTC",
-  "bitis": "2026-12-27 19:32:03 UTC",
-  "sure_dk": 113.0,
-  "cikis_kodu": null,
-  "not": "2 saatlik arka plan sınırında durdu; kullanıcı kararıyla MEAN g4 ve MAX g1 atlandı; rapor --report-only ile CUME g2+g1 verisinden üretildi",
-  "kod_surumu": "652e2fcb6d6be76cc6846403b1a6067422e2f85a",
+  "bitis": "2026-12-29 13:11:33 UTC",
+  "sure_dk": 615,
+  "cikis_kodu": 0,
+  "kod_surumu": "54c0183ac999cff6074e3ea73356452e60d48478",
   "gurobi": "14.0.0",
   "python": "3.13.18",
   "isletim_sistemi": "Linux",
-  "cekirdek": 4
+  "cekirdek": 4,
+  "not": "6 parçada koşuldu: ilk parça ≈120 dk (CUME g2+g1, MEAN g4'ten 3 çözüm; 2 sa sınırı), 2026-12-29'da kullanıcı kararıyla devam: 4×120 dk + 14.9 dk. Çözüm süresi toplamı 591 dk, duvar saati ≈615 dk. Kapsam tam: CUME g2, CUME g1, MEAN g4, MAX g1."
 }

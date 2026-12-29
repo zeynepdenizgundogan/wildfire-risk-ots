@@ -458,3 +458,25 @@ Toplam weight     : 365
 == MAX day 1: Exp2 slopes s/24 = []
 -- delta=0.01: predicted c* = []
 -- delta=0.1: predicted c* = []
+max|1|25|ON|tol0.1 [base]: OPTIMAL events=3 R=21.52680 lines=l12,l18,l22 dev=-0.0004$ gap2=0.0e+00 (36.6s)
+-- delta=1: predicted c* = []
+max|1|0|ON|tol1 [base]: OPTIMAL events=13 R=21.48800 lines=l12,l13,l18,l20 dev=-0.0000$ gap2=0.0e+00 (1.5s)
+max|1|0.001|ON|tol1 [base]: OPTIMAL events=3 R=21.48800 lines=l13,l18,l20 dev=-0.0000$ gap2=9.9e-13 (43.5s)
+max|1|0.01|ON|tol1 [base]: OPTIMAL events=3 R=21.48800 lines=l12,l18,l20 dev=-0.0000$ gap2=0.0e+00 (49.2s)
+max|1|0.1|ON|tol1 [base]: OPTIMAL events=3 R=21.48800 lines=l13,l18,l20 dev=-0.0000$ gap2=0.0e+00 (75.6s)
+max|1|0.5|ON|tol1 [base]: OPTIMAL events=3 R=21.48800 lines=l12,l18,l20 dev=-0.0101$ gap2=0.0e+00 (61.8s)
+max|1|1|ON|tol1 [base]: OPTIMAL events=3 R=21.48800 lines=l12,l18,l20 dev=-0.0000$ gap2=0.0e+00 (52.6s)
+max|1|5|ON|tol1 [base]: OPTIMAL events=3 R=21.48800 lines=l13,l18,l20 dev=-0.0003$ gap2=0.0e+00 (71.7s)
+max|1|10|ON|tol1 [base]: OPTIMAL events=3 R=21.48800 lines=l13,l18,l20 dev=-0.0004$ gap2=0.0e+00 (60.6s)
+max|1|25|ON|tol1 [base]: OPTIMAL events=3 R=21.48800 lines=l12,l18,l20 dev=-0.0023$ gap2=0.0e+00 (39.5s)
+-- delta=100: predicted c* = []
+max|1|0|ON|tol100 [base]: OPTIMAL events=17 R=21.48800 lines=l12,l13,l18,l20 dev=-0.0000$ gap2=5.6e-11 (1.4s)
+max|1|0.001|ON|tol100 [base]: OPTIMAL events=3 R=21.48800 lines=l13,l18,l20 dev=-0.0000$ gap2=0.0e+00 (40.8s)
+max|1|0.01|ON|tol100 [base]: OPTIMAL events=3 R=21.48800 lines=l12,l18,l20 dev=-0.0000$ gap2=0.0e+00 (47.3s)
+max|1|0.1|ON|tol100 [base]: OPTIMAL events=3 R=21.48800 lines=l13,l18,l20 dev=-0.0000$ gap2=1.7e-14 (53.9s)
+max|1|0.5|ON|tol100 [base]: OPTIMAL events=3 R=21.48800 lines=l12,l18,l20 dev=-0.0101$ gap2=0.0e+00 (43.3s)
+max|1|1|ON|tol100 [base]: OPTIMAL events=3 R=21.48800 lines=l12,l18,l20 dev=-0.0010$ gap2=0.0e+00 (46.7s)
+max|1|5|ON|tol100 [base]: OPTIMAL events=3 R=21.48800 lines=l13,l18,l20 dev=-0.0000$ gap2=0.0e+00 (74.4s)
+max|1|10|ON|tol100 [base]: OPTIMAL events=3 R=21.48800 lines=l13,l18,l20 dev=-0.0012$ gap2=0.0e+00 (54.3s)
+max|1|25|ON|tol100 [base]: OPTIMAL events=3 R=21.48800 lines=l13,l18,l20 dev=-0.0000$ gap2=1.0e-11 (37.1s)
+done -> /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/results_diag_switching/exp4_eps_sensitivity
