@@ -405,3 +405,56 @@ max|1|0.5|ON|tol0.1 [base]: OPTIMAL events=3 R=21.48800 lines=l12,l18,l20 dev=-0
 max|1|1|ON|tol0.1 [base]: OPTIMAL events=3 R=21.48800 lines=l12,l18,l20 dev=-0.0000$ gap2=0.0e+00 (60.8s)
 max|1|5|ON|tol0.1 [base]: OPTIMAL events=3 R=21.48800 lines=l13,l18,l20 dev=-0.0028$ gap2=0.0e+00 (88.8s)
 max|1|10|ON|tol0.1 [base]: OPTIMAL events=3 R=21.48800 lines=l13,l18,l20 dev=-0.0055$ gap2=0.0e+00 (69.1s)
+
+===== 2026-12-29 12:56:37 UTC | python run_eps_sensitivity_diagnostic.py | env {} =====
+config.py dir : /home/user/wildfire-risk-ots
+risk csv      : /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/inputs/region1_branches_risk_finall.csv
+exp2 dir      : /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/results_diag_switching/exp2
+output        : /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/results_diag_switching/exp4_eps_sensitivity
+Exp2 reuse OK: 88 rows from /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/results_diag_switching/exp2/runs.csv
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
+
+== CUME day 2: Exp2 slopes s/24 = [0.054348]
+-- delta=0.01: predicted c* = [0.000543]
+-- delta=0.1: predicted c* = [0.005435]
+-- delta=1: predicted c* = [0.054348]
+-- delta=100: predicted c* = [5.434802]
+
+== CUME day 1: Exp2 slopes s/24 = [0.044605, 0.005772, 0.000962]
+-- delta=0.01: predicted c* = [0.000446, 5.8e-05, 1e-05]
+-- delta=0.1: predicted c* = [0.004461, 0.000577, 9.6e-05]
+-- delta=1: predicted c* = [0.044605, 0.005772, 0.000962]
+-- delta=100: predicted c* = [4.460506, 0.57716, 0.096193]
+
+== MEAN day 4: Exp2 slopes s/24 = []
+-- delta=0.01: predicted c* = []
+-- delta=0.1: predicted c* = []
+-- delta=1: predicted c* = []
+-- delta=100: predicted c* = []
+
+== MAX day 1: Exp2 slopes s/24 = []
+-- delta=0.01: predicted c* = []
+-- delta=0.1: predicted c* = []
