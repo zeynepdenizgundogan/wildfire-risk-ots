@@ -202,3 +202,39 @@ Toplam satır      : 120
 Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
 Toplam weight     : 365
 ==========================================
+[99/112] epsilon|mean|d4|sw0.1|delta1 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0136$ | stage1=l12,l18,l22 | wall=929.79s
+[100/112] epsilon|mean|d4|sw0.1|delta10 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0136$ | stage1=l12,l18,l22 | wall=863.63s
+[101/112] epsilon|mean|d4|sw0.5|delta0.01 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0097$ | stage1=l12,l18,l22 | wall=544.64s
+[102/112] epsilon|mean|d4|sw0.5|delta0.1 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0097$ | stage1=l12,l18,l22 | wall=547.03s
+[103/112] epsilon|mean|d4|sw0.5|delta1 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0097$ | stage1=l12,l18,l22 | wall=532.1s
+[104/112] epsilon|mean|d4|sw0.5|delta10 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0097$ | stage1=l12,l18,l22 | wall=549.78s
+[105/112] epsilon|mean|d4|sw1|delta0.01 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0260$ | stage1=l12,l18,l22 | wall=772.15s
+[106/112] epsilon|mean|d4|sw1|delta0.1 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0260$ | stage1=l12,l18,l22 | wall=843.17s
+[107/112] epsilon|mean|d4|sw1|delta1 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0260$ | stage1=l12,l18,l22 | wall=792.91s
+[108/112] epsilon|mean|d4|sw1|delta10 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0260$ | stage1=l12,l18,l22 | wall=800.1s
+
+===== 2026-12-29 03:41:01 UTC | python run_eps_sw_sensitivity.py | env {} =====
+
+==========================================
+CASE24 VERİ YÜKLEME ÖZETİ
+==========================================
+Case dosyası       : /home/user/wildfire-risk-ots/data/case/case24_ieee_rts.m
+Base MVA           : 100.0
+Bus sayısı         : 24
+Aktif jeneratör    : 33
+Aktif hat          : 38
+Slack bus          : 13
+Toplam baz yük     : 2850.000 MW
+Toplam Pmin        : 1036.000 MW
+Toplam Pmax        : 3405.000 MW
+Zaman adımı        : 60 dakika
+==========================================
+
+==========================================
+REPRESENTATIVE PROFILE ÖZETİ
+==========================================
+Dosya             : /home/user/wildfire-risk-ots/data/load/representative_5_days_load_price.xlsx
+Toplam satır      : 120
+Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+Toplam weight     : 365
+==========================================
