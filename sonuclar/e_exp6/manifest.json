@@ -24,13 +24,13 @@
     "aciklama": "Exp6: δ × sw birlikte"
   },
   "baslangic": "2026-12-28 19:49:18 UTC",
-  "bitis": "2026-12-28 20:50:30 UTC",
-  "sure_dk": 62.0,
-  "cikis_kodu": null,
-  "not": "Kullanıcı kararıyla MEAN g4 olmadan koşuldu. İlk koşu 30 dk'lık arka plan süre sınırında 45. çözümde kesildi, aynı komutla devam ettirildi; 84. çözümden (CUME g1, CUME g2, MAX g1 tamam) sonra durduruldu. Durdurmadan önce MEAN g4'ün 3 hızlı sw=0 çözümü de yazıldı. Rapor --report-only ile üretildi.",
-  "kod_surumu": "ac1bfd3393f909c09c4b6d732d6c66e8976096ef",
+  "bitis": "2026-12-29 04:25:42 UTC",
+  "sure_dk": 347.0,
+  "cikis_kodu": 0,
+  "kod_surumu": "499599e00947d546d7ce0635f0630f6439a68942",
   "gurobi": "14.0.0",
   "python": "3.13.18",
   "isletim_sistemi": "Linux",
-  "cekirdek": 4
+  "cekirdek": 4,
+  "not": "5 parçada koşuldu (30 + 32 + 120 + 120 + 45 dk): ilk parça 30 dk'lık varsayılan süre sınırında, sonraki ikisi 2 saatlik arka plan sınırında kesildi; her seferinde aynı komutla kaldığı yerden devam edildi. Arada (2026-12-28 20:50 – 23:40) kullanıcı kararıyla MEAN g4 bir süre atlanıp CUME+MAX ile ara rapor yazıldı; sonra kullanıcı isteğiyle MEAN g4 de tamamlandı. sure_dk = parçaların toplamı; cikis_kodu son parçanın."
 }

@@ -238,3 +238,8 @@ Toplam satır      : 120
 Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
 Toplam weight     : 365
 ==========================================
+[109/112] epsilon|mean|d4|sw25|delta0.01 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0037$ | stage1=l12,l18,l22 | wall=694.47s
+[110/112] epsilon|mean|d4|sw25|delta0.1 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0036$ | stage1=l12,l18,l22 | wall=659.69s
+[111/112] epsilon|mean|d4|sw25|delta1 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0036$ | stage1=l12,l18,l22 | wall=665.78s
+[112/112] epsilon|mean|d4|sw25|delta10 | lines=l12,l18,l22 | events=3 | topologies=1 | R=21.3330 | minRed=11.11% | cost-S1=0.0036$ | stage1=l12,l18,l22 | wall=657.55s
+done -> /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/results_diag_switching/exp6_eps_sw

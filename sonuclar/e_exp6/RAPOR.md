@@ -13,20 +13,21 @@ RTS-24, 24 saat, 5 temsili gün, MIPGap 1e-9, seed 0, polish açık; K=3, τ=10 
 
 ## 4. Nasıl koşuldu
 - Klasör: `spatial_risk_ots_epsilon`, komut: `python run_eps_sw_sensitivity.py`, ortam: `{}`
-- Kod sürümü: `ac1bfd3393f909c09c4b6d732d6c66e8976096ef`, Gurobi 14.0.0, süre 62 dk (iki parça: 30 + 32 dk), çıkış kodu yok (elle durduruldu)
-- **Kapsam (kullanıcı kararı): MEAN g4 olmadan.**
-  - Betiğin durum seçme seçeneği yok, ama MEAN g4 planın sonunda. Bu yüzden betik değiştirilmeden koşuldu ve 84. çözümden sonra (CUME g1, CUME g2, MAX g1 tamam) elle durduruldu.
-  - Durdurma anına kadar MEAN g4'ün 3 hızlı sw=0 çözümü de yazıldı (δ 0.01, 0.1, 1). Bunlar tabloya alınmadı; şekillerdeki MEAN paneli bu yüzden eksik.
-- İlk koşu 30 dk'lık arka plan süre sınırında, 45. çözümde kesildi. Aynı komutla kaldığı yerden devam ettirildi.
-- Rapor dosyaları `python run_eps_sw_sensitivity.py --report-only` ile üretildi.
-- Betik, Exp5 ε satırlarını (`results_diag_switching/exp5_tolerance/runs.csv`) hazır almak istiyor. Bu dosya ε klasöründe yok, bu yüzden 87 satırın hepsi bu koşuda çözüldü (Source = exp6). Önceki koşuda 32 satır Exp5'ten kopyalanmıştı.
+- Kod sürümü: `499599e00947d546d7ce0635f0630f6439a68942` (son parça), Gurobi 14.0.0, toplam süre 347 dk, çıkış kodu 0
+- **Kapsam: tam ızgara, 112 çözüm** (CUME g1, CUME g2, MAX g1, MEAN g4).
+  - Önce kullanıcı kararıyla MEAN g4 atlanmış ve CUME + MAX için ara rapor yazılmıştı (commit 31c38ec).
+  - Sonra kullanıcı isteğiyle MEAN g4 de koşuldu ve bu rapor tam sonuçla güncellendi.
+- 5 parçada koşuldu: 30 + 32 + 120 + 120 + 45 dk.
+  - İlk parça 30 dk'lık varsayılan süre sınırında kesildi; iki parça 2 saatlik arka plan sınırında kesildi.
+  - Her seferinde aynı komutla kaldığı yerden devam edildi. Betik biten satırları atlıyor.
+- Betik, Exp5 ε satırlarını (`results_diag_switching/exp5_tolerance/runs.csv`) hazır almak istiyor. Bu dosya ε klasöründe yok, bu yüzden 112 satırın hepsi bu koşuda çözüldü (Source = exp6). Önceki koşuda 32 satır Exp5'ten kopyalanmıştı.
 - Çıktılar: `sonuclar/e_exp6/cikti/`
 
 ## 5. Sonuçlar
 - Otomatik kontrol: hepsi OPTIMAL; önceki ile aynı (ayrıntı: `karsilastirma.md`)
 
-- 87 çözümün 87'si OPTIMAL. Çözüm süresi toplamı 60.2 dk.
-- Stage 1'in üzerindeki maliyet her hücrede δ'yı aşmıyor. En büyük değer δ = 10'da 0.50 $, δ = 1'de 0.010 $, δ = 0.1'de 0.001 $.
+- 112 çözümün 112'si OPTIMAL. Çözüm süresi toplamı 340.6 dk: CUME + MAX 60.2 dk, MEAN g4 280.5 dk. MEAN g4'te sw > 0 hücreleri tek başına 8–11 dk sürüyor.
+- Stage 1'in üzerindeki maliyet her hücrede δ'yı aşmıyor. CUME ve MAX'ta en büyük değer δ = 10'da 0.50 $, δ = 1'de 0.010 $, δ = 0.1'de 0.001 $. MEAN g4'te en fazla 0.026 $.
 - Şekiller `cikti/figures/` içinde: `risk_vs_sw`, `events_vs_sw`, `risk_above_best_vs_sw` ve iki ısı haritası.
 
 **En iyi riskin üstü.** Referans, aynı durum ve aynı sw'de dört δ'nın verdiği en düşük R. 0, o sw'de ulaşılabilen en iyi riske ulaşıldığı anlamına geliyor:
@@ -60,6 +61,15 @@ RTS-24, 24 saat, 5 temsili gün, MIPGap 1e-9, seed 0, polish açık; K=3, τ=10 
 | CUME g2 | 10 | 3 | 3 | 3 | 3 | 3 | 2 | 2 |
 | MAX g1 | tüm δ | 13 | 3 | 3 | 3 | 3 | 3 | 3 |
 
+**MEAN g4** (kalan risk R; parantez içinde en iyinin üstü ve olay sayısı):
+
+| δ | sw 0 | sw 0.001 – 25 (hepsi) |
+|---|---|---|
+| 0.01 | 21.3744 (+0.0398; 53 olay) | 21.3330 (0; 3 olay) |
+| 0.1 | 21.3744 (+0.0398; 53 olay) | 21.3330 (0; 3 olay) |
+| 1 | 21.3345 (0; 5 olay) | 21.3330 (0; 3 olay) |
+| 10 | 21.3345 (0; 5 olay) | 21.3330 (0; 3 olay) |
+
 **Bulgular:**
 - **δ ve sw aynı eşiğin iki yüzü.** Bir hattı daha açmak (ΔN olay, ΔR risk kazancı) ancak sw < ε·ΔR/ΔN = (δ/24)·ΔR/ΔN ise seçiliyor. Bu yüzden δ'yı 10 kat artırmak, eşiği 10 kat yukarı taşıyor.
   - Örnek, CUME g1, 2→3 olay (ΔR = 1.07): gereken δ > 24·0.1/1.07 ≈ 2.2. Bu yüzden sw = 0.1'de δ ≤ 1 iken 2 olayda kalıyor (R 21.36), δ = 10'da 3 olaya geçiyor. Bu, e_exp2 ve e_exp4'teki eşiklerle (c* ≈ 0.045·δ) tutarlı.
@@ -67,16 +77,21 @@ RTS-24, 24 saat, 5 temsili gün, MIPGap 1e-9, seed 0, polish açık; K=3, τ=10 
 - **sw ≥ 0.5'te CUME g1'de bütün δ'lar aynı 2 olaylı topolojiyi veriyor** (R 21.3611). Tablodaki 0 değerleri burada "o sw'deki en iyiye ulaştı" demek. Mutlak risk ise sw = 0'daki 19.92'den yüksek. Yani bu sw'de δ ≤ 10 Stage 2'ye risk azaltma imkânı bırakmıyor.
 - **Küçük ama sıfırdan büyük sw (0.001–0.1) ile küçük δ en kötü bölge.** sw = 0'da Stage 2 gereksiz olayları maliyetsiz temizleyebiliyor. sw > 0 olduğunda, olay sayısını azaltan ama riski 1.3–2.0 yükselten topolojiler seçiliyor (CUME g2 δ = 0.01, sw = 0.1'de +2.00).
 - **sw = 0 ayrı bir rejim.** Olay sayısı yüksek (CUME g1 9–25, MAX g1 13), çünkü anahtarlamanın bir bedeli yok ve δ küçükken ε·R gereksiz olayları ayıramıyor.
+- **MEAN g4 sw > 0'da tamamen duyarsız.** 4 δ × 6 sw'nin hepsinde aynı topoloji (l12, l18, l22), 3 olay, R = 21.3330.
+  - sw = 0'da δ ≤ 0.1 iken Stage 1'in 53 olayı temizlenemiyor. δ ≥ 1'de 5 olaya iniyor.
+  - sw = 0'da ε, δ = 10'da bile 21.3330'a değil 21.3345'e ulaşıyor. Bu, sw > 0'daki çözümden ve l_exp5'te lex'in sw = 0'da bulduğu 21.3330'dan 0.0015 yüksek.
+  - Nedeni ε'un çözünürlük sınırı: MEAN'de topolojiler arasındaki risk farkları 0.001 düzeyinde (l_exp5 ve e_exp2 ile aynı bulgu).
 - **MAX g1 neredeyse duyarsız.** Tavanlı metrik yüzünden fark yalnızca 0.0388 ve δ ≥ 1'de her sw'de en iyiye ulaşılıyor.
 
 ## 6. Önceki sonuçla karşılaştırma
 Önceki koşu: `onceki_sonuclar/epsilon/diag/exp6_eps_sw/runs.csv`, 112 satır.
-- Eşleşen 87 satırın hepsinde seçilen hatlar, durum, R, üretim maliyeti, toplam amaç ve olay sayısı **birebir aynı**; en büyük sayısal fark 0.
-- Sadece önceki koşuda olan 25 satır, bu koşuda kasıtlı olarak atlanan MEAN g4 hücreleri.
-- Önceki koşuda 32 satır Exp5'ten kopyalanmıştı; bu koşuda hepsi yeniden çözüldü ve aynı çıktı. Bu, Exp5 ile Exp6'nın aynı çözüm fonksiyonunu kullandığını ve sonuçların tekrarlanabildiğini gösteriyor.
-- Süre: CUME ve MAX bölümü önceki koşuda 59.2 dk, şimdi 60.2 dk.
+- Eşleşen 112 satırın hepsinde seçilen hatlar, durum, R, üretim maliyeti, toplam amaç ve olay sayısı **birebir aynı**; en büyük sayısal fark 0.
+- Önceki koşuda 32 satır Exp5'ten kopyalanmıştı. Bu koşuda hepsi yeniden çözüldü ve aynı çıktı; Exp5 ile Exp6 aynı çözüm fonksiyonunu kullanıyor ve sonuçlar tekrarlanabiliyor.
+- Süre: CUME + MAX önceki koşuda 59.2 dk, şimdi 60.2 dk. MEAN g4 önceki koşuda 258.3 dk, şimdi 280.5 dk.
+- DEVIR §7'deki önceki bulgu doğrulandı: "Asıl düşüş sw 0 ile 0.001 $ arasında. CUME'deki ara basamaklar δ'ya bağlı. sw ≥ 1'de her δ aynı sonucu veriyor. Küçük δ ile ara sw birleşince ε daha riskli topoloji seçebiliyor."
+  - Tek ayrıntı: CUME g2 δ = 0.01'de sw = 1'de bile en iyinin 0.264 üstünde kalıyor. "sw ≥ 1'de her δ aynı" ifadesi bu hücre için tam geçerli değil; önceki koşuda da aynıydı.
 
 ## 7. Yorum ve sonraki adım
 - **Makale için:** ε yönteminin sonucu δ ve sw'ye birlikte bağlı ve tek bir eşik formülüyle (sw ≶ (δ/24)·ΔR/ΔN) açıklanıyor. Bu yüzden ε'da δ seçimi tek başına yorumlanamaz; sw ile birlikte rapor edilmeli. Lex'te (l_exp5, l_sw_d1) böyle bir etkileşim yok, çünkü olay sayısı lex'in Stage 2 amacına girmiyor.
 - Ana deneylerdeki sw = 2000 için, ε'da δ = 10 ile hiçbir ek hat açılamaz; Stage 2 yalnızca eşit maliyetli seçenekler arasında seçim yapar. Bu, ana sonuçların yorumuyla tutarlı.
-- **Test listesi bu raporla tamamlandı.** Kalan işler listede değil ve onay bekliyor: sw = 2000'de yeni ε δ sweep'i ve Aşama 5 analizleri.
+- **Sıradaki:** `e_delta_sweep` (sw = 2000'de ε δ taraması, kullanıcı onayıyla), ardından `e_exp4`'ün eksik MEAN g4 ve MAX g1 kısmı.

@@ -162,9 +162,13 @@
     "ozet": "hepsi OPTIMAL; önceki ile aynı"
   },
   "e_exp6": {
-    "durum": "koşuyor",
+    "durum": "bitti",
     "baslangic": "2026-12-29 03:41:01 UTC",
     "ozet": "hepsi OPTIMAL; önceki ile aynı",
-    "sure_dk": 62.0
+    "sure_dk": 347.0
+  },
+  "e_delta_sweep": {
+    "durum": "koşuyor",
+    "baslangic": "2026-12-29 04:25:52 UTC"
   }
 }
