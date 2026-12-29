@@ -377,3 +377,31 @@ Toplam weight     : 365
 -- delta=0.1: predicted c* = []
 -- delta=1: predicted c* = []
 -- delta=100: predicted c* = []
+mean|4|0.01|ON|tol100 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=+0.0000$ gap2=0.0e+00 (582.2s)
+mean|4|0.1|ON|tol100 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=+0.0000$ gap2=0.0e+00 (913.0s)
+mean|4|0.5|ON|tol100 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=+0.0000$ gap2=0.0e+00 (541.6s)
+mean|4|1|ON|tol100 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=+0.0000$ gap2=0.0e+00 (784.3s)
+mean|4|5|ON|tol100 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=+0.0000$ gap2=0.0e+00 (1472.3s)
+mean|4|10|ON|tol100 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=-0.0011$ gap2=0.0e+00 (1179.7s)
+mean|4|25|ON|tol100 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=+0.0000$ gap2=0.0e+00 (667.1s)
+
+== MAX day 1: Exp2 slopes s/24 = []
+-- delta=0.01: predicted c* = []
+max|1|0|ON|tol0.01 [base]: OPTIMAL events=13 R=21.48800 lines=l12,l13,l18,l20 dev=-0.0000$ gap2=0.0e+00 (1.4s)
+max|1|0.001|ON|tol0.01 [base]: OPTIMAL events=3 R=21.52680 lines=l13,l18,l22 dev=-0.0022$ gap2=0.0e+00 (66.9s)
+max|1|0.01|ON|tol0.01 [base]: OPTIMAL events=3 R=21.52680 lines=l12,l18,l22 dev=-0.0002$ gap2=0.0e+00 (86.4s)
+max|1|0.1|ON|tol0.01 [base]: OPTIMAL events=3 R=21.52680 lines=l12,l18,l22 dev=-0.0000$ gap2=0.0e+00 (80.5s)
+max|1|0.5|ON|tol0.01 [base]: OPTIMAL events=3 R=21.48800 lines=l12,l18,l20 dev=-0.0101$ gap2=0.0e+00 (66.9s)
+max|1|1|ON|tol0.01 [base]: OPTIMAL events=3 R=21.48800 lines=l12,l18,l20 dev=-0.0115$ gap2=0.0e+00 (58.4s)
+max|1|5|ON|tol0.01 [base]: OPTIMAL events=3 R=21.48800 lines=l13,l18,l20 dev=-0.0000$ gap2=0.0e+00 (62.3s)
+max|1|10|ON|tol0.01 [base]: OPTIMAL events=3 R=21.48800 lines=l13,l18,l20 dev=-0.0014$ gap2=0.0e+00 (62.5s)
+max|1|25|ON|tol0.01 [base]: OPTIMAL events=3 R=21.52680 lines=l12,l18,l22 dev=-0.0009$ gap2=0.0e+00 (66.3s)
+-- delta=0.1: predicted c* = []
+max|1|0|ON|tol0.1 [base]: OPTIMAL events=13 R=21.48800 lines=l12,l13,l18,l20 dev=-0.0000$ gap2=0.0e+00 (1.4s)
+max|1|0.001|ON|tol0.1 [base]: OPTIMAL events=3 R=21.52680 lines=l13,l18,l22 dev=-0.0004$ gap2=0.0e+00 (46.4s)
+max|1|0.01|ON|tol0.1 [base]: OPTIMAL events=3 R=21.52680 lines=l12,l18,l22 dev=-0.0000$ gap2=1.3e-10 (58.0s)
+max|1|0.1|ON|tol0.1 [base]: OPTIMAL events=3 R=21.48800 lines=l12,l18,l20 dev=-0.0000$ gap2=0.0e+00 (89.7s)
+max|1|0.5|ON|tol0.1 [base]: OPTIMAL events=3 R=21.48800 lines=l12,l18,l20 dev=-0.0101$ gap2=0.0e+00 (56.6s)
+max|1|1|ON|tol0.1 [base]: OPTIMAL events=3 R=21.48800 lines=l12,l18,l20 dev=-0.0000$ gap2=0.0e+00 (60.8s)
+max|1|5|ON|tol0.1 [base]: OPTIMAL events=3 R=21.48800 lines=l13,l18,l20 dev=-0.0028$ gap2=0.0e+00 (88.8s)
+max|1|10|ON|tol0.1 [base]: OPTIMAL events=3 R=21.48800 lines=l13,l18,l20 dev=-0.0055$ gap2=0.0e+00 (69.1s)
