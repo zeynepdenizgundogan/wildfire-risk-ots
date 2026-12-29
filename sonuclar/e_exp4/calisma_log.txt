@@ -260,3 +260,13 @@ Toplam weight     : 365
 == MEAN day 4: Exp2 slopes s/24 = []
 -- delta=0.01: predicted c* = []
 -- delta=0.1: predicted c* = []
+mean|4|0.01|ON|tol0.1 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=+0.0000$ gap2=0.0e+00 (711.6s)
+mean|4|0.1|ON|tol0.1 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=-0.0003$ gap2=0.0e+00 (1038.4s)
+mean|4|0.5|ON|tol0.1 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=-0.0037$ gap2=0.0e+00 (576.0s)
+mean|4|1|ON|tol0.1 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=+0.0000$ gap2=0.0e+00 (831.7s)
+mean|4|5|ON|tol0.1 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=+0.0000$ gap2=0.0e+00 (1440.7s)
+mean|4|10|ON|tol0.1 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=-0.0011$ gap2=0.0e+00 (1150.2s)
+mean|4|25|ON|tol0.1 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=+0.0000$ gap2=0.0e+00 (633.5s)
+-- delta=1: predicted c* = []
+mean|4|0|ON|tol1 [base]: OPTIMAL events=5 R=21.33454 lines=l12,l18,l20,l22 dev=+0.0015$ gap2=4.4e-11 (1.6s)
+mean|4|0.001|ON|tol1 [base]: OPTIMAL events=3 R=21.33297 lines=l12,l18,l22 dev=-0.0008$ gap2=0.0e+00 (693.6s)
