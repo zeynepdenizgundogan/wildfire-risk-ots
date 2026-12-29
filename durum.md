@@ -1,6 +1,6 @@
 # Test durumu
 
-Son güncelleme: 2026-12-28 23:40:46 UTC
+Son güncelleme: 2026-12-29 01:40:53 UTC
 
 | Aşama | Test | Açıklama | Durum | Süre | Karşılaştırma |
 |---|---|---|---|---|---|
@@ -17,6 +17,7 @@ Son güncelleme: 2026-12-28 23:40:46 UTC
 | 2 ε tanı testleri | `e_exp3` | Exp3: sw=0'da toplam event limiti maliyeti değiştiriyor mu | bitti | 52 dk | hepsi OPTIMAL; önceki yok |
 | 2 ε tanı testleri | `e_exp4` | Exp4ε: sw eşikleri δ ile ölçekleniyor mu | bitti (kısmi: CUME) | 113 dk | hepsi OPTIMAL; önceki ile aynı |
 | 2 ε tanı testleri | `e_exp6` | Exp6: δ × sw birlikte | koşuyor | 62 dk | hepsi OPTIMAL; önceki ile aynı |
+| 2 ε tanı testleri | `e_delta_sweep` | ε δ taraması (Pareto), sw=2000: δ ∈ {0 … 10⁵} × CUME g1-2, MAX g1, MEAN g4 | bekliyor |  |  |
 | 3 lex | `l_full` | lex ana deney | bitti | 34 dk | hepsi OPTIMAL; önceki ile aynı |
 | 3 lex | `l_robust` | lex robust | bitti | 10 dk | hepsi OPTIMAL; önceki ile aynı |
 | 3 lex | `l_k` | lex K duyarlılığı (önceki = ε sonucu: lex vs ε karşılaştırması) | bitti | 63 dk | 25 OPTIMAL değil; fark: Selected Lines |
