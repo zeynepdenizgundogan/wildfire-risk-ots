@@ -25,3 +25,39 @@ Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int6
 Toplam weight     : 365
 ==========================================
 [1/36] epsilon|cum|d1|sw2000|delta0 | lines=l21,l38 | events=2 | R=21.5856 | minRed=10.06% | cost-S1=0.0000$ | status=OPTIMAL | wall=78.02s
+[2/36] epsilon|cum|d1|sw2000|delta0.01 | lines=l21,l38 | events=2 | R=21.5856 | minRed=10.06% | cost-S1=0.0000$ | status=OPTIMAL | wall=93.7s
+[3/36] epsilon|cum|d1|sw2000|delta0.1 | lines=l21,l38 | events=2 | R=21.5856 | minRed=10.06% | cost-S1=0.0000$ | status=OPTIMAL | wall=98.1s
+[4/36] epsilon|cum|d1|sw2000|delta1 | lines=l21,l31 | events=2 | R=21.3611 | minRed=11.00% | cost-S1=0.0000$ | status=OPTIMAL | wall=92.04s
+[5/36] epsilon|cum|d1|sw2000|delta10 | lines=l21,l31 | events=2 | R=21.3611 | minRed=11.00% | cost-S1=0.0000$ | status=OPTIMAL | wall=82.59s
+[6/36] epsilon|cum|d1|sw2000|delta100 | lines=l21,l31 | events=2 | R=21.3611 | minRed=11.00% | cost-S1=0.0000$ | status=OPTIMAL | wall=84.86s
+[7/36] epsilon|cum|d1|sw2000|delta1000 | lines=l21,l31 | events=2 | R=21.3611 | minRed=11.00% | cost-S1=0.0000$ | status=OPTIMAL | wall=82.95s
+[8/36] epsilon|cum|d1|sw2000|delta10000 | lines=l21,l31 | events=2 | R=21.3611 | minRed=11.00% | cost-S1=0.0000$ | status=OPTIMAL | wall=81.7s
+[9/36] epsilon|cum|d1|sw2000|delta100000 | lines=l2,l21,l31 | events=3 | R=20.2906 | minRed=15.46% | cost-S1=2000.0000$ | status=OPTIMAL | wall=83.73s
+[10/36] epsilon|cum|d2|sw2000|delta0 | lines=l2,l12 | events=2 | R=21.1202 | minRed=12.00% | cost-S1=0.0004$ | status=OPTIMAL | wall=17.8s
+[11/36] epsilon|cum|d2|sw2000|delta0.01 | lines=l2,l12 | events=2 | R=21.1202 | minRed=12.00% | cost-S1=0.0004$ | status=OPTIMAL | wall=32.63s
+[12/36] epsilon|cum|d2|sw2000|delta0.1 | lines=l2,l12 | events=2 | R=21.1202 | minRed=12.00% | cost-S1=0.0004$ | status=OPTIMAL | wall=29.97s
+[13/36] epsilon|cum|d2|sw2000|delta1 | lines=l12,l21 | events=2 | R=20.8562 | minRed=13.10% | cost-S1=0.0004$ | status=OPTIMAL | wall=25.93s
+[14/36] epsilon|cum|d2|sw2000|delta10 | lines=l12,l21 | events=2 | R=20.8562 | minRed=13.10% | cost-S1=0.0004$ | status=OPTIMAL | wall=23.24s
+[15/36] epsilon|cum|d2|sw2000|delta100 | lines=l12,l21 | events=2 | R=20.8562 | minRed=13.10% | cost-S1=0.0004$ | status=OPTIMAL | wall=21.99s
+[16/36] epsilon|cum|d2|sw2000|delta1000 | lines=l12,l21 | events=2 | R=20.8562 | minRed=13.10% | cost-S1=0.0004$ | status=OPTIMAL | wall=24.62s
+[17/36] epsilon|cum|d2|sw2000|delta10000 | lines=l12,l21 | events=2 | R=20.8562 | minRed=13.10% | cost-S1=0.0004$ | status=OPTIMAL | wall=23.14s
+[18/36] epsilon|cum|d2|sw2000|delta100000 | lines=l12,l21,l31 | events=3 | R=19.5518 | minRed=18.53% | cost-S1=2000.0004$ | status=OPTIMAL | wall=17.38s
+[19/36] epsilon|max|d1|sw2000|delta0 | lines=l13,l18,l20 | events=3 | R=21.4880 | minRed=10.47% | cost-S1=0.0024$ | status=OPTIMAL | wall=30.91s
+[20/36] epsilon|max|d1|sw2000|delta0.01 | lines=l13,l18,l20 | events=3 | R=21.4880 | minRed=10.47% | cost-S1=0.0024$ | status=OPTIMAL | wall=48.83s
+[21/36] epsilon|max|d1|sw2000|delta0.1 | lines=l13,l18,l20 | events=3 | R=21.4880 | minRed=10.47% | cost-S1=0.0024$ | status=OPTIMAL | wall=46.94s
+[22/36] epsilon|max|d1|sw2000|delta1 | lines=l13,l18,l20 | events=3 | R=21.4880 | minRed=10.47% | cost-S1=0.0024$ | status=OPTIMAL | wall=41.8s
+[23/36] epsilon|max|d1|sw2000|delta10 | lines=l13,l18,l20 | events=3 | R=21.4880 | minRed=10.47% | cost-S1=0.0024$ | status=OPTIMAL | wall=40.76s
+[24/36] epsilon|max|d1|sw2000|delta100 | lines=l13,l18,l20 | events=3 | R=21.4880 | minRed=10.47% | cost-S1=0.0024$ | status=OPTIMAL | wall=42.15s
+[25/36] epsilon|max|d1|sw2000|delta1000 | lines=l13,l18,l20 | events=3 | R=21.4880 | minRed=10.47% | cost-S1=0.0024$ | status=OPTIMAL | wall=45.27s
+[26/36] epsilon|max|d1|sw2000|delta10000 | lines=l13,l18,l20 | events=3 | R=21.4880 | minRed=10.47% | cost-S1=0.0024$ | status=OPTIMAL | wall=46.62s
+[27/36] epsilon|max|d1|sw2000|delta100000 | lines=l13,l18,l20 | events=3 | R=21.4880 | minRed=10.47% | cost-S1=0.0024$ | status=OPTIMAL | wall=36.89s
+[28/36] epsilon|mean|d4|sw2000|delta0 | lines=l12,l18,l22 | events=3 | R=21.3330 | minRed=11.11% | cost-S1=0.0000$ | status=OPTIMAL | wall=31.81s
+[29/36] epsilon|mean|d4|sw2000|delta0.01 | lines=l12,l18,l22 | events=3 | R=21.3330 | minRed=11.11% | cost-S1=0.0000$ | status=OPTIMAL | wall=61.02s
+[30/36] epsilon|mean|d4|sw2000|delta0.1 | lines=l12,l18,l22 | events=3 | R=21.3330 | minRed=11.11% | cost-S1=-0.0000$ | status=OPTIMAL | wall=48.5s
+[31/36] epsilon|mean|d4|sw2000|delta1 | lines=l12,l18,l22 | events=3 | R=21.3330 | minRed=11.11% | cost-S1=0.0000$ | status=OPTIMAL | wall=56.87s
+[32/36] epsilon|mean|d4|sw2000|delta10 | lines=l12,l18,l22 | events=3 | R=21.3330 | minRed=11.11% | cost-S1=0.0000$ | status=OPTIMAL | wall=48.7s
+[33/36] epsilon|mean|d4|sw2000|delta100 | lines=l12,l18,l22 | events=3 | R=21.3330 | minRed=11.11% | cost-S1=0.0000$ | status=OPTIMAL | wall=45.99s
+[34/36] epsilon|mean|d4|sw2000|delta1000 | lines=l12,l18,l22 | events=3 | R=21.3330 | minRed=11.11% | cost-S1=0.0000$ | status=OPTIMAL | wall=45.04s
+[35/36] epsilon|mean|d4|sw2000|delta10000 | lines=l12,l18,l22 | events=3 | R=21.3330 | minRed=11.11% | cost-S1=0.0000$ | status=OPTIMAL | wall=41.95s
+[36/36] epsilon|mean|d4|sw2000|delta100000 | lines=l12,l18,l22 | events=3 | R=21.3330 | minRed=11.11% | cost-S1=0.0000$ | status=OPTIMAL | wall=33.94s
+done -> /home/user/wildfire-risk-ots/spatial_risk_ots_epsilon/results_diag_switching/exp7_delta_sw2000

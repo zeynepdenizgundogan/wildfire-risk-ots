@@ -177,12 +177,18 @@ def figures(ok: pd.DataFrame) -> None:
     for ax, c in zip(axes, CASES):
         d = ok[(ok["Risk Metric"] == c[0]) & (ok.RepDay == c[1])].sort_values("Delta $")
         if not d.empty:
-            ax.plot(d["Cost Above Stage-1 $"].clip(lower=0), d["Final Remaining Risk"],
-                    marker=CASE_MARK[c], color=CASE_COLOR[c], lw=1.2, ms=5)
-            for _, r in d.iterrows():
-                ax.annotate(f"{r['Delta $']:g}", (max(r["Cost Above Stage-1 $"], 0),
-                            r["Final Remaining Risk"]), fontsize=6.5, color=MUTED,
-                            xytext=(3, 3), textcoords="offset points")
+            # Aynı (maliyet, risk) noktasına düşen δ'lar tek etikette: "δ = a–b"
+            d = d.assign(_c=d["Cost Above Stage-1 $"].clip(lower=0).round(1),
+                         _r=d["Final Remaining Risk"].round(4))
+            g = (d.groupby(["_c", "_r"], sort=False)["Delta $"]
+                 .agg(["min", "max"]).reset_index())
+            ax.plot(g["_c"], g["_r"], marker=CASE_MARK[c], color=CASE_COLOR[c], lw=1.2, ms=6)
+            for _, r in g.iterrows():
+                lab = (f"δ = {r['min']:g}" if r["min"] == r["max"]
+                       else f"δ = {r['min']:g}–{r['max']:g}")
+                ax.annotate(lab, (r["_c"], r["_r"]), fontsize=7.5, color=MUTED,
+                            xytext=(6, 4), textcoords="offset points")
+        ax.set_xlim(-100, 2600)
         ax.set_title(f"{NAME[c[0]]} g{c[1]}", color=INK, fontsize=10)
         ax.set_xlabel("Stage-1 üstü maliyet ($/gün)", color=INK, fontsize=8)
         ax.set_ylabel("Kalan risk R", color=INK, fontsize=8)

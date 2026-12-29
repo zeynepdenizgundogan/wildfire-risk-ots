@@ -1,0 +1,35 @@
+{
+  "test": {
+    "id": "e_delta_sweep",
+    "asama": 2,
+    "klasor": "spatial_risk_ots_epsilon",
+    "komut": [
+      "run_eps_delta_sweep_sw2000.py"
+    ],
+    "env": {},
+    "cikti": "results_diag_switching/exp7_delta_sw2000",
+    "ana_csv": "runs.csv",
+    "onceki": null,
+    "anahtar": [
+      "Key"
+    ],
+    "karsilastir": [
+      "Selected Lines",
+      "Solver Status"
+    ],
+    "bagimli": [
+      "e_full"
+    ],
+    "tahmini_dk": 120,
+    "aciklama": "ε δ taraması (Pareto), sw=2000: δ ∈ {0 … 10⁵} × CUME g1-2, MAX g1, MEAN g4"
+  },
+  "baslangic": "2026-12-29 04:25:52 UTC",
+  "bitis": "2026-12-29 04:55:42 UTC",
+  "sure_dk": 29.85,
+  "cikis_kodu": 0,
+  "kod_surumu": "87f9ab6b98f8fa0f84e0cbaf235affa2a0f795b4",
+  "gurobi": "14.0.0",
+  "python": "3.13.18",
+  "isletim_sistemi": "Linux",
+  "cekirdek": 4
+}

@@ -144,8 +144,8 @@
     "ozet": "hepsi OPTIMAL; fark: Selected Lines"
   },
   "e_exp4": {
-    "durum": "bitti (kısmi: CUME)",
-    "baslangic": "2026-12-23 23:01:41 UTC",
+    "durum": "koşuyor",
+    "baslangic": "2026-12-29 04:55:52 UTC",
     "ozet": "hepsi OPTIMAL; önceki ile aynı",
     "sure_dk": 113.0
   },
@@ -165,10 +165,12 @@
     "durum": "bitti",
     "baslangic": "2026-12-29 03:41:01 UTC",
     "ozet": "hepsi OPTIMAL; önceki ile aynı",
-    "sure_dk": 347.0
+    "sure_dk": 44.6924347
   },
   "e_delta_sweep": {
-    "durum": "koşuyor",
-    "baslangic": "2026-12-29 04:25:52 UTC"
+    "durum": "bitti",
+    "baslangic": "2026-12-29 04:25:52 UTC",
+    "sure_dk": 29.845992966666664,
+    "ozet": "hepsi OPTIMAL; önceki yok"
   }
 }
