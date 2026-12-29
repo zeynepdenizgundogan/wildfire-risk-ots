@@ -24,3 +24,4 @@ Toplam satır      : 120
 Representative day: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
 Toplam weight     : 365
 ==========================================
+[1/36] epsilon|cum|d1|sw2000|delta0 | lines=l21,l38 | events=2 | R=21.5856 | minRed=10.06% | cost-S1=0.0000$ | status=OPTIMAL | wall=78.02s
